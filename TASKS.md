@@ -2,6 +2,43 @@
 
 Each task includes: what needs to be done, exactly how to do it, and why it matters.
 
+> **This table is the single source of truth for task status.** Every time a task is requested, started, blocked, or finished — update the matching row (or add a new one) right here. Don't let this drift out of sync with the detailed sections below.
+
+## Master Task Log
+
+| # | Task | Status | Blocker / Notes |
+|---|---|---|---|
+| 1 | App Screenshot | ✅ Done | `public/divisio.png` added and wired into the homepage. |
+| 2 | Demo Video | ⬜ Not started | No video embedded yet — placeholder was never replaced. |
+| 3 | Contact Form Backend | ⬜ Not started | No `/api/contact` route exists; forms still don't send anywhere. |
+| 4 | Email Address | ⏸️ Needs confirmation | Still `neeraj@divisio.in` everywhere — confirm this is the final address. |
+| 5 | LinkedIn URL | ⏸️ Needs confirmation | Still `linkedin.com/in/neerajraisinghani` — confirm slug is correct. |
+| 6 | App and Demo URLs | 🟡 Partially done | CTAs now point to `https://app.divisio.neerajraisinghani.com` (updated from placeholder), but not yet extracted into a shared `src/lib/config.ts` — still hardcoded in ~5 files. |
+| 7 | Brand Colors | ✅ Done | `--brand` is the real orange (`--color-orange-500`), not the placeholder indigo. |
+| 8 | Logo / Wordmark | ⏸️ Needs confirmation | Navbar/Footer still render `divisio` as styled text, no SVG logo. **Action: user to create the logo in Gemini**, then hand off the exported file for integration. |
+| 9 | Favicon | 🟡 Partially done | `favicon.ico` exists; `apple-touch-icon.png` / web manifest not confirmed. |
+| 10 | Per-page Metadata (SEO) | 🟡 Partially done | Most pages have `metadata` exports; `/contact` is a client component and still missing one. |
+| 11 | OG Image | ✅ Done (different method) | Implemented as a dynamic `src/app/opengraph-image.tsx` (Satori) instead of a static PNG — same outcome. |
+| 12 | Privacy Policy Page | ⬜ Not started | `/privacy` still 404s. Specific requirements now added (ghost-member consent disclosure, AI/LLM data-sharing disclosure) from the app's legal risk assessment — see full task entry. |
+| 13 | Terms of Use Page | ⬜ Not started | `/terms` still 404s. Specific disclaimer language now added (payment-processor confusion, dispute/liability) from the app's legal risk assessment — see full task entry. |
+| 14 | Sitemap | ✅ Done | `src/app/sitemap.ts` exists. |
+| 15 | Canonical Domain & metadataBase | ✅ Done | Set in `src/app/layout.tsx`. |
+| 16 | Vercel Analytics | ⬜ Not started | `@vercel/analytics` not in `package.json`. |
+| 17 | Mobile Nav Active States | ⬜ Not started | Mobile menu links still don't highlight the current page. |
+| 18 | Testimonials | ✅ Resolved (deferred honestly) | Fabricated-quote `TestimonialMarquee.tsx` deleted — never shipped real users' words as genuine. Replaced with an honest founder note (`FounderNote.tsx`) on the homepage. Revisit with real testimonials once actual users exist. |
+| 19 | Changelog — Keep It Updated | 🔁 Ongoing | Living task — update with every release. |
+| 20 | Custom 404 Pages per Subdomain | ⬜ Blocked | Needs the 3 subdomains confirmed before work can start. |
+| 21 | Add Sileo to the app | ⬜ Blocked | Needs confirmation of which repo "the app" refers to. |
+| 22 | Split Type Feature Pages | 🟡 Partially done | 4 of 7 nav-linked split types have real pages; 3 are live 404s; 5 more (income/headcount/usage/time/custom-formula) not started and not yet decided on. See section 22 below for the full breakdown. |
+| 23 | Group / App Feature Set (product decisions) | ✅ Decided (nothing built yet) | All 19 app-level feature candidates now resolved (approved / rejected / future / split-path) — see section 23 for the full log. Note: this repo is the marketing site only; actual build happens in the app repo. |
+| 24 | App Onboarding / First-Run Experience & Empty States | 🟡 Queued, not started | Surfaced in the round-2 senior-director gap audit (`PRODUCT_ROADMAP.md` decision #43) — what a brand-new user with zero groups/friends/expenses sees on first login was never designed, nor was an empty group's first-expense state. Needs a dedicated planning session (skeleton diagram + full journey), not an inline decision. |
+| 25 | Website Content Alignment with Product Roadmap | ⬜ Not started | Site content (homepage, use-cases, product pages) needs a full pass to match everything already decided in `PRODUCT_ROADMAP.md` — current site lags several app-level decisions. See section 25. |
+| 26 | Market Free-Text Expense Logging (channel-agnostic) | ⬜ Not started | Add a site section for "log an expense by just sending a text" — describe the capability generically, do not name Telegram or any specific channel/bot. See section 26. |
+| 27 | App Analytics Stack | ⬜ Not started | Decided: Google Analytics, Google Search Console, Google Tag Manager, and PostHog — all on the **app** (not this website). Surfaced in the round-4 senior-director gap audit (`PRODUCT_ROADMAP.md` decision #49) — adding any analytics tool reopens the legal risk assessment (#42), since user behavior data now goes to additional third parties not covered in the existing Privacy Policy draft language. |
+| 28 | Redis Infrastructure | ⬜ Not started | Decided: Redis will be set up for the app (`PRODUCT_ROADMAP.md` decision #62). No tech-stack doc exists in this repo (website only) — tracked here since there's nowhere else to check it against. Exact usage (caching, rate-limiting, etc.) to be detailed at implementation time. |
+
+**Legend:** ✅ Done · 🟡 Partially done · ⏸️ Needs confirmation/decision · ⬜ Not started · 🔁 Ongoing · 🚫 Blocked
+
 ---
 
 ## 1. App Screenshot
@@ -209,6 +246,8 @@ The team reviewed the font and confirmed Bricolage Grotesque is the right choice
 
 **What:** The navbar and footer currently render `divisio` as plain text. Replace with a proper SVG logo or styled wordmark when ready.
 
+**Next step (owner: user):** Create the logo in Gemini. Once generated, export/save it and hand it off here so it can be wired into the navbar, footer, favicon, and OG image.
+
 **Why:** A text-only wordmark works for launch but an actual logo — even a simple typographic lockup — signals a more finished product. It also allows for a favicon and OG image that carry a consistent mark.
 
 **How:**
@@ -370,6 +409,13 @@ export const metadata = {
 3. Use a privacy policy generator (e.g. https://www.iubenda.com or https://privacypolicygenerator.info) as a starting point, then customise for Divisio's specific stack.
 4. Once the page exists, the footer link will resolve automatically (the `href="/privacy"` is already in `Footer.tsx`).
 
+**Updated requirements from the app-level legal risk assessment** (`PRODUCT_ROADMAP.md` decision #42 — full scoring there), specific to how the Divisio **app** actually works, not just the generic website boilerplate above:
+- **Ghost-member data disclosure (scored High risk):** a person added as a ghost/placeholder member (via phone/email, before they've ever signed up — see app roadmap #13) has their personal data collected without having agreed to anything yet. This needs its own disclosure — not just buried in the general Privacy Policy a non-user would never see — delivered **inside the ghost-member invite email itself**: "You've been added to a shared expense. [Adder]'s account added your [email] to track a shared cost. Create an account to manage this, or request your data be removed if you don't want to be included."
+- **Third-party AI data-sharing disclosure (scored Critical risk):** expense data (amounts, descriptions, names) is sent to a free-tier third-party LLM (OpenRouter) for AI Insights and Telegram-bot parsing. The Privacy Policy must explicitly disclose this, and — before launch — each specific free model actually in use needs its own data-retention/training policy checked individually (not assumed to be safe because it's "just AI").
+- **Flagged for real legal review, not a generic generator template:** the ghost-member consent question and broader India DPDP Act compliance, given the combination of financial data + non-consenting third-party data involved. The generator mentioned in step 3 above is a fine starting point for the generic boilerplate sections, but these two specific points should get a professional pass before this goes live.
+- **Analytics third-party disclosure (added — `PRODUCT_ROADMAP.md` decision #50):** the app uses Google Analytics, Google Search Console, Google Tag Manager, and PostHog — each sends user behavior data to a third party and needs its own disclosure line, same treatment as the AI/LLM one above. Not yet drafted.
+- **Invite-link expiry email disclosure (added — `PRODUCT_ROADMAP.md` decision #56):** when a group invite link expires, the person who generated it receives an email with a one-click regenerate option — worth a brief mention in the policy alongside the other transactional-email disclosures (ghost-invite emails, reminders), since it's another case of the app emailing a user automatically based on account activity.
+
 ---
 
 ## 13. Terms of Use Page
@@ -387,6 +433,10 @@ export const metadata = {
    - Limitation of liability
    - Governing law (India)
 3. Use a terms of service generator as a starting point. Keep it plain English — the target audience is Indian consumers, not enterprise legal teams.
+
+**Updated requirements from the app-level legal risk assessment** (`PRODUCT_ROADMAP.md` decision #42 — full scoring there):
+- **Payment-processor confusion disclaimer (scored High risk):** "Divisio is a record-keeping tool only. We do not process, hold, or transfer money. 'Settling' a debt is a self-reported record of a payment that happened outside the app — we do not verify it occurred."
+- **Dispute/liability disclaimer (scored Medium risk, but a clause worth having regardless):** "Divisio does not verify, adjudicate, or guarantee any debt, balance, or payment recorded by users. All amounts are self-reported. Disputes between users are the users' own responsibility; Divisio provides a flagging tool (see app roadmap decision #40) for visibility only and does not mediate disputes."
 
 ---
 
@@ -594,6 +644,150 @@ Keep the language user-facing ("You can now split by percentage") rather than te
 3. Style each variant to match its context — app 404 uses the app shell colours, marketing 404 uses the site's design system tokens.
 
 **Blocked on:** Confirm the three subdomains and what each 404 should say / link to before building.
+
+---
+
+## 21. Add Sileo to the app
+
+**What:** Add the `sileo` package to the Divisio **app** (not this marketing website repo).
+
+**How:**
+```
+npm install sileo
+```
+Reference: https://sileo.aaryan.design/
+
+**Note:** This repo is the marketing site — confirm which repo "the app" refers to before installing, and check what Sileo actually does/its docs before wiring it in.
+
+---
+
+## 22. Split Type Feature Pages
+
+**What:** Build dedicated `/product/*` pages for every split type listed in the nav bar's "Splitting" category, and decide whether to build and ship the additional split types that exist in planning but aren't on the site anywhere yet.
+
+**Why:** The nav bar dropdown lists 15 product-area links total, but only 4 have real page content (bundled together on the `flexible-splits` page). The other 11 are live links that 404 (corrected count from a senior copy audit — this section previously under-counted it as 3). A visitor who clicks any unbuilt link today hits a broken page — worse than not listing the link at all.
+
+**Decision:** All sub-product pages will be built from a single shared template/layout (same structure, styling, and section pattern throughout) rather than bespoke pages per split type. **Nav dropdown cleanup is explicitly deferred** — fix the links only after all the pages behind them exist, not before.
+
+| # | Split type | On nav bar? | Page built? | Status | Blocker / Why |
+|---|---|---|---|---|---|
+| 1 | Equal Split | Yes | Yes (`flexible-splits`) | Done | — |
+| 2 | Exact Amount Split | Yes | Yes (`flexible-splits`) | Done | — |
+| 3 | Percentage Split | Yes | Yes (`flexible-splits`) | Done | — |
+| 4 | Shares / Weight-Based Split | Yes | Yes (`flexible-splits`) | Done | — |
+| 5 | Adjustment Split | Yes (`/product/adjustment-split`) | No | **Not done — 404 live** | Nav link exists, page was never built. Needs a dedicated page or a redirect into `flexible-splits` until one is written. |
+| 6 | Itemized Split | Yes (`/product/itemized-split`) | No | **Not done — 404 live** | Same as above. |
+| 7 | Reimbursement / Refund Split | Yes (`/product/reimbursement-refunds`) | No | **Not done — 404 live** | Same as above. |
+| 8 | Income-Based Split | No | No | Not started | Not linked anywhere yet. Needs a product decision first — see "Worth building?" below. |
+| 9 | Headcount Split | No | No | Not started | Same — needs a product decision first. |
+| 10 | Usage-Based Split | No | No | Not started | Same — needs a product decision first. |
+| 11 | Time-Based Split | No | No | Not started | Same — needs a product decision first. |
+| 12 | Custom Formula Split | No | No | Not started | Biggest lift of the five (needs a rule engine). Lowest priority — build only if users actually ask for it. |
+
+**Worth building (8–12)?** Recommendation: hold off. Finish rows 5–7 first (they're already promised via the nav and currently broken), then revisit 8–12 based on real user requests rather than building ahead of demand — especially #12, which needs a custom rule engine for what is likely a very small slice of users.
+
+**How (for rows 5–7, once prioritized):**
+1. Copy the structure of `src/app/product/flexible-splits/page.tsx` (hero + card list with example numbers).
+2. Create `src/app/product/adjustment-split/page.tsx`, `src/app/product/itemized-split/page.tsx`, `src/app/product/reimbursement-refunds/page.tsx`.
+3. Use the worked examples already provided (see chat history / this doc) for each page's example numbers.
+4. Add matching `metadata` exports per page 10 above.
+
+---
+
+## 23. Group / App Feature Set (product decisions)
+
+**What:** This is a decision log for app-level (not website) features proposed from a Splitwise-style feature comparison. These belong in the actual Divisio **app**, not this marketing site — tracked here only so the decisions aren't lost. Confirm which repo "the app" is (same open question as Task 21) before any of these get built.
+
+| # | Feature | Decision | Why / Notes |
+|---|---|---|---|
+| 1 | Group Dashboard | ✅ Approved — will build | Confirmed: total expenses, pending, balances, top spender etc. |
+| 2 | Group Categories | ❌ Rejected (replaced) | No category at the group level — only **expense categories** (per-expense, not per-group). |
+| 3 | Simplified Settlements | ✅ Already core | This is the debt-simplification engine — already the product's main feature. |
+| 4 | Expense Approval | ❌ Rejected | Adds too much complexity for the value it brings. |
+| 5 | Group Roles (Admin/Member/Viewer) | ❌ Rejected | Same reason as Expense Approval — unnecessary complexity. |
+| 6 | Attach Bills & Receipts | ✅ Approved | Allowed when entering an expense (photo/PDF attach on expense entry). |
+| 7 | Recurring Expenses | ✅ Already planned | Already on the nav bar (Insights) — page not built yet (see Task 22). |
+| 8 | Settlement Reminders | ✅ Already planned | Already on the nav bar as "Payment Reminders" — page not built yet (see Task 22). |
+| 9 | Group Budget | ❌ Rejected | Question raised: "why do we need this?" — no clear use case, dropped. |
+| 10 | Event / Trip Mode | ❌ Rejected | Question raised: "why do we need trip as a feature?" — dropped; trips remain a *use case*, not a dedicated mode. |
+| 11 | Pairwise Balances | ✅ Already covered | Clarified: opening any single expense (e.g. "Dinner ₹1,000") shows the per-person split within that expense — this is core expense-view behavior, not a separate feature to build. |
+| 12 | Multi-Currency | ✅ Already planned | Already on the nav bar (Groups) — page not built yet (see Task 22). |
+| 13 | Settle via UPI | ❌ Rejected — do not mention | Explicit instruction: do not mention UPI anywhere. Consistent with the India-branding removal done earlier this session. |
+| 14 | Expense Templates | ✅ Covered by core Add Expense flow | Clarified: logging an expense is a modal with title, description, amount, split method, group selector, and file attach — no separate "template" feature needed beyond this standard flow. |
+| 15 | Family Mode | ❌ Rejected | Question raised: "why we need this?" — dropped, no clear use case. |
+| 16 | Housemate Mode | ❌ Rejected | Question raised: "why we have to highlight this as a separate feature?" — dropped; flatmates stay a use case, not a distinct mode. |
+| 17 | AI Insights | ✅ Approved — will build | Confirmed: "we will AI insights for sure." |
+| 18 | Group Goals | 🔮 Future / backlog | Confirmed as "a future feature we might be building" — not now, keep on the radar. |
+| 19 | Group Lending | 🟡 Split into two paths | **In-group lending**: no new work needed — it's already just a normal expense where the payer is the lender and the split is 100% to the borrower (one person, zero others). **Standalone lending** (no group context, e.g. "I lent ₹X to Y" with no group): needs new logic — a separate lightweight ledger (lender, borrower, amount, date, note, optional attachment) outside the group/expense model. Recommendation: ship in-group lending for free now; build the standalone ledger only if users actually ask for it. |
+
+**Legend:** ✅ Approved/already planned · ❌ Rejected · ⏸️ Needs decision · 🔮 Future/backlog · 🟡 Partially decided
+
+---
+
+## 24. App Onboarding / First-Run Experience & Empty States
+
+**What:** Design the first-run experience for a brand-new Divisio user — what they see the moment they sign up with zero groups, zero friends, and zero expenses — plus the empty state for a newly-created group before its first expense is logged.
+
+**Why:** Surfaced in a round-2 senior-director gap audit (`PRODUCT_ROADMAP.md` decision #43). Decision #41 already fixed *reactivation* (a reminder email when a group goes fully dormant), but *activation* — the very first thing a new user experiences — was never designed at all. A blank dashboard on day one is a bigger risk to whether someone ever becomes a real user than anything that happens after they've already succeeded once with the product.
+
+**How:** Needs a dedicated planning session — a skeleton diagram of the full first-run journey (signup → first action → first success moment), not something to define inline alongside other decisions. Queued, not started.
+
+**Status:** 🟡 Queued for a dedicated planning session whenever the user is ready.
+
+---
+
+## 27. App Analytics Stack
+
+**What:** Instrument the Divisio app with Google Analytics, Google Search Console, Google Tag Manager, and PostHog.
+
+**Why:** Surfaced in the round-4 senior-director gap audit (`PRODUCT_ROADMAP.md` decision #49). Several strategy decisions (a proposed north-star metric, a 15–20%/60-day feature kill-criteria rule) assume something is measuring usage, but nothing was ever instrumented. Also important: adding any analytics tool means user behavior data now flows to additional third parties — this **reopens the legal risk assessment (#42)** and needs its own disclosure added to the Privacy Policy draft language (Task 12), the same way the AI/LLM data-sharing disclosure was handled.
+
+**How:** Wire up the four tools on the app (not this marketing website, which already has its own separate Vercel Analytics task — Task 16). Add the corresponding third-party disclosure to the Privacy Policy once instrumented.
+
+**Status:** ⬜ Not started — decided which tools to use; implementation and the Privacy Policy update are still pending.
+
+---
+
+## 25. Website Content Alignment with Product Roadmap
+
+**What:** Review the entire marketing site against `PRODUCT_ROADMAP.md` and update content so it reflects what's actually been decided at the app level (dashboard, AI Insights, recurring expenses, settlement reminders, multi-currency, receipt attachments, etc.), not just the original 5-feature set.
+
+**Why:** Surfaced during a senior-director brainstorm session — the roadmap has evolved well past what the site currently markets. Several approved features (section 23) have no presence on the site at all.
+
+**Status:** Not started. No beachhead/segment change — use-cases stay generic across trips/flatmates/groups per existing product decision (no single wedge use case).
+
+---
+
+## 26. Market Free-Text Expense Logging (channel-agnostic)
+
+**What:** Add a section to the site describing the ability to log an expense by sending a simple text message — framed generically ("just text us your expense"), with no mention of Telegram or any specific bot/channel by name.
+
+**Why:** Surfaced during the same brainstorm session — this capability exists in the product roadmap as a near-term priority (the de facto answer to "no native mobile app") but has no presence on the marketing site at all.
+
+**Status:** Not started.
+
+---
+
+## Terminology Standard (Locked)
+
+**"Settle up"** is the standard verb phrase for the user action across all marketing copy (CTAs, body copy, FAQ). **"Settle Summary"** stays reserved strictly as the capitalized feature/page name. Avoid "settle" / "settlement" as loose synonyms in marketing copy going forward — "settlement" is fine in technical/roadmap docs only. Set during a senior copy audit, 2026-11-21.
+
+---
+
+### Session: 2026-11-21 — Senior copy audit against PRODUCT_ROADMAP.md
+
+**What was fixed (copy now matches `PRODUCT_ROADMAP.md` as the single source of truth):**
+- `src/components/FAQAccordion.tsx` — removed the false "deleted" claim (roadmap decision #6 is edit-only, append-only history) and corrected who can edit an expense (participants in that expense's split, not "anyone, any time")
+- `src/components/FAQAccordion.tsx` + `src/app/page.tsx` (FAQ schema.org block) — multi-currency FAQ answer now promotes it as a shipping-plan feature (roadmap decisions #22/#30/#32 are fully spec'd) instead of a vague "on the roadmap" hedge
+- `src/app/page.tsx` — FAQ schema.org `mainEntity` was out of sync with the visible `FAQAccordion` content (different text, missing 2 of 5 questions) — now mirrors it exactly
+- `src/app/changelog/page.tsx` — removed "deleted" from the real-time balance update entry, same reason as above
+- `src/app/about/page.tsx` — stats row "5 Core features" was stale (nav alone lists 15 product areas); replaced with "0 Spreadsheets needed" so it won't go stale as scope grows
+- `src/components/Footer.tsx` — Privacy Policy / Website Terms are now real clickable links to `/privacy` and `/terms`. They currently 404 — acceptable for now since the site is in development phase with noindex/nofollow active
+
+**Deferred / not fixed (explicit calls, not oversights):**
+- Nav dropdown's 11 dead product links — fix only once all split-type sub-pages exist (single shared template, per decision logged in section 22)
+- The unexplained "45 transfers → 9" stat on the homepage bento — revisit once those pages are built
+- `src/app/product/flexible-splits/page.tsx` being orphaned from nav — same, resolve alongside the nav cleanup
 
 ---
 

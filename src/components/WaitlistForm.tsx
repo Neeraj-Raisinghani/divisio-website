@@ -21,7 +21,11 @@ export default function WaitlistForm() {
     return (
       <div
         className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium"
-        style={{ background: "rgba(108,71,255,0.12)", color: "var(--brand-light)", border: "1px solid rgba(108,71,255,0.3)" }}
+        style={{
+          background: "color-mix(in srgb, var(--color-purple-500) 12%, transparent)",
+          color: "var(--color-purple-700)",
+          border: "1px solid color-mix(in srgb, var(--color-purple-500) 30%, transparent)",
+        }}
       >
         ✓ You&apos;re on the list  |  we&apos;ll reach out soon!
       </div>
@@ -46,7 +50,7 @@ export default function WaitlistForm() {
       <button
         type="submit"
         className="px-6 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 whitespace-nowrap"
-        style={{ background: "var(--brand)", color: "#fff" }}
+        style={{ background: "var(--brand)", color: "var(--on-brand)" }}
       >
         Join waitlist
       </button>

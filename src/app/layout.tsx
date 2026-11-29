@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -18,6 +19,14 @@ const inter = Inter({
   display: "swap",
 });
 
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-cta-serif",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://divisio.in"),
   title: {
@@ -25,18 +34,17 @@ export const metadata: Metadata = {
     template: "%s | Divisio",
   },
   description:
-    "Track shared expenses and settle up with the fewest transactions possible. Built for Indian friend groups, trips, and flatmates.",
+    "Track shared expenses and settle up with the fewest transactions possible. Built for friend groups, trips, and flatmates.",
   keywords: [
     "expense splitting",
     "split expenses",
-    "group expenses India",
+    "group expenses",
     "shared expenses app",
     "trip expense tracker",
     "flatmate expenses",
     "debt simplification",
     "settle up",
-    "UPI expense tracker",
-    "Splitwise alternative India",
+    "Splitwise alternative",
   ],
   authors: [{ name: "Neeraj Raisinghani", url: "https://neerajraisinghani.com" }],
   creator: "Neeraj Raisinghani",
@@ -49,10 +57,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Divisio | Split expenses, not friendships.",
     description:
-      "Track shared expenses and settle up with the fewest transactions possible. Built for Indian friend groups, trips, and flatmates.",
+      "Track shared expenses and settle up with the fewest transactions possible. Built for friend groups, trips, and flatmates.",
     url: "https://divisio.in",
     siteName: "Divisio",
-    locale: "en_IN",
+    locale: "en_US",
     type: "website",
     images: [
       {
@@ -67,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Divisio | Split expenses, not friendships.",
     description:
-      "Track shared expenses and settle up with the fewest transactions possible. Built for Indian friend groups, trips, and flatmates.",
+      "Track shared expenses and settle up with the fewest transactions possible. Built for friend groups, trips, and flatmates.",
     images: ["/og-image.png"],
     creator: "@neerajraisinghani",
   },
@@ -80,11 +88,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${inter.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${inter.variable} ${instrumentSerif.variable}`}>
       <body>
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <Script src="https://instant.page/5.2.0" type="module" integrity="sha384-jnZyxPjiipYXnSU0ygqeac2q7CVYMbh84q0uHVRRxEtvFPiQYbXWUorga2aqZJ0z" strategy="afterInteractive" />
       </body>
     </html>
   );

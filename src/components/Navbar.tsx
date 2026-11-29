@@ -1,36 +1,126 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import Button from "@/components/Button";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  DivideIcon,
+  ReceiptIcon,
+  PercentCircleIcon,
+  PieChart01Icon,
+  SlidersHorizontalIcon,
+  ShoppingBag01Icon,
+  CardExchange01Icon,
+  UserGroup02Icon,
+  TrendingUpIcon,
+  CopyLinkIcon,
+  Globe02Icon,
+  GitBranchIcon,
+  WhatsappIcon,
+  FileExportIcon,
+  BellIcon,
+  Comment01Icon,
+  Activity01Icon,
+  AnalyticsUpIcon,
+  RepeatIcon,
+} from "@hugeicons/core-free-icons";
 
-const productFeatures = [
-  { href: "/features/debt-simplification", label: "Debt Simplification", desc: "Minimum payments to clear all group debts" },
-  { href: "/features/flexible-splits", label: "Flexible Splits", desc: "Equal, exact, percentage, or shares" },
-  { href: "/features/real-time-balances", label: "Real-time Balances", desc: "Live updates the moment an expense is added" },
-  { href: "/features/group-management", label: "Group Management", desc: "Separate groups for trips, flats, squads" },
-  { href: "/features/settle-summary", label: "Settle Summary", desc: "One-tap view of who pays whom" },
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const productCategories = [
+  {
+    title: "Splitting",
+    items: [
+      { href: "/product/equal-split", label: "Equal Split", icon: DivideIcon },
+      { href: "/product/exact-amounts", label: "Exact Amounts", icon: ReceiptIcon },
+      { href: "/product/percentage-split", label: "Percentage Split", icon: PercentCircleIcon },
+      { href: "/product/split-by-shares", label: "Split by Shares", icon: PieChart01Icon },
+      { href: "/product/adjustment-split", label: "Adjustment Split", icon: SlidersHorizontalIcon },
+      { href: "/product/itemized-split", label: "Itemized Split", icon: ShoppingBag01Icon },
+      { href: "/product/reimbursement-refunds", label: "Reimbursement & Refunds", icon: CardExchange01Icon },
+    ],
+  },
+  {
+    title: "Groups",
+    items: [
+      { href: "/product/group-management", label: "Group Management", icon: UserGroup02Icon },
+      { href: "/product/real-time-balances", label: "Real-time Balances", icon: TrendingUpIcon },
+      { href: "/product/invite-via-link", label: "Invite via Link", icon: CopyLinkIcon },
+      { href: "/product/multi-currency-support", label: "Multi-currency Support", icon: Globe02Icon },
+    ],
+  },
+  {
+    title: "Settling Up",
+    items: [
+      { href: "/product/debt-simplification", label: "Debt Simplification", icon: GitBranchIcon },
+      { href: "/product/settle-summary", label: "Settle Summary", icon: WhatsappIcon },
+      { href: "/product/export-reports", label: "Export & Reports", icon: FileExportIcon },
+      { href: "/product/payment-reminders", label: "Payment Reminders", icon: BellIcon },
+    ],
+  },
+  {
+    title: "Insights",
+    items: [
+      { href: "/product/spending-insights", label: "Spending Insights", icon: AnalyticsUpIcon },
+      { href: "/product/expense-comments", label: "Expense Comments", icon: Comment01Icon },
+      { href: "/product/activity-feed", label: "Activity Feed", icon: Activity01Icon },
+      { href: "/product/recurring-expenses", label: "Recurring Expenses", icon: RepeatIcon },
+    ],
+  },
 ];
+
+const productFeatures = productCategories.flatMap((c) => c.items);
+
+const aboutLink = { label: "About", href: "/about" };
 
 const topLinks = [
   { label: "Use Cases", href: "/use-cases" },
-  { label: "About", href: "/about" },
   { label: "Changelog", href: "/changelog" },
   { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
   const dropRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+  const openProduct = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setProductOpen(true);
+  };
+  const closeProduct = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setProductOpen(false), 200);
+  };
+
+  // Scroll-scrubbed pill formation: a single --nav-progress var (0→1 over the
+  // first 90px of scroll) drives every property via CSS calc(), instead of a
+  // boolean `scrolled` flag that snapped all properties at once.
+  useGSAP(() => {
+    const progress = { value: 0 };
+    const quickSet = gsap.quickSetter(navRef.current, "--nav-progress");
+
+    ScrollTrigger.create({
+      start: 0,
+      end: 90,
+      onUpdate: (self) => {
+        gsap.to(progress, {
+          value: self.progress,
+          duration: 0.35,
+          ease: "power2.out",
+          overwrite: true,
+          onUpdate: () => quickSet(progress.value),
+        });
+      },
+    });
+  }, { scope: navRef });
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -40,34 +130,75 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  const isProductActive = pathname.startsWith("/features");
+  const isProductActive = pathname.startsWith("/product");
 
   return (
-    <nav style={{
-      position: "fixed", top: 0, insetInline: 0, zIndex: 50,
-      transition: "background 0.2s, border-color 0.2s",
-      background: scrolled ? "rgba(255,255,255,0.94)" : "transparent",
-      backdropFilter: scrolled ? "blur(16px)" : "none",
-      WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
-      borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
-    }}>
-      <div style={{ maxWidth: 1160, margin: "0 auto", padding: "0 clamp(24px, 5vw, 64px)", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <Link href="/" style={{ fontFamily: "var(--font-display)", fontWeight: "var(--font-weight-bold)", fontSize: "var(--font-size-md)", letterSpacing: "-0.03em", color: "var(--text)" }}>
-          divisio
+    <nav
+      ref={navRef}
+      style={{
+        position: "fixed", top: 0, insetInline: 0, zIndex: 50,
+        padding: "calc(var(--nav-progress) * 12px) calc(var(--nav-progress) * 16px) 0",
+        ...( { "--nav-progress": 0 } as CSSProperties ),
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "calc(var(--container-width) - var(--nav-progress) * 440px)",
+          margin: "0 auto",
+          position: "relative",
+          borderRadius: "calc(var(--nav-progress) * var(--radius-full))",
+          padding: "0 calc(var(--spacing-12) + var(--nav-progress) * 16px)",
+        }}
+      >
+        {/* Backdrop layer — fully styled at full strength, opacity alone is scrubbed by scroll so no color-mix/blur interpolation is needed */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute", inset: 0,
+            borderRadius: "inherit",
+            border: "1px solid var(--border)",
+            background: "color-mix(in srgb, var(--surface) 70%, transparent)",
+            backdropFilter: "blur(16px)",
+            WebkitBackdropFilter: "blur(16px)",
+            boxShadow: "var(--shadow-md)",
+            opacity: "var(--nav-progress)",
+            pointerEvents: "none",
+          }}
+        />
+      <div style={{ height: 60, display: "flex", alignItems: "center", justifyContent: "space-between", position: "relative" }}>
+        <Link href="/" style={{ display: "flex", alignItems: "center", gap: "var(--spacing-3)" }}>
+          <span style={{
+            display: "inline-flex", alignItems: "center", justifyContent: "center",
+            width: 28, height: 28, borderRadius: "var(--radius-2)", background: "var(--brand)", flexShrink: 0,
+          }}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--on-brand)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </span>
+          <span style={{ fontFamily: "var(--font-display)", fontWeight: "var(--font-weight-bold)", fontSize: "var(--font-size-md)", letterSpacing: "-0.03em", color: "var(--text)" }}>
+            divisio
+          </span>
         </Link>
 
-        {/* Desktop */}
-        <div style={{ display: "flex", alignItems: "center", gap: 28 }} className="hidden md:flex">
+        {/* Desktop nav links — centered independent of logo/CTA */}
+        <div
+          style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", alignItems: "center", gap: "var(--spacing-14)", whiteSpace: "nowrap" }}
+          className="hidden md:flex"
+        >
+          <Link href={aboutLink.href} style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: "var(--text)", transition: "color 0.15s", whiteSpace: "nowrap", flexShrink: 0 }}>
+            {aboutLink.label}
+          </Link>
+
           {/* Product dropdown */}
-          <div style={{ position: "relative" }} ref={dropRef} onMouseEnter={() => setProductOpen(true)} onMouseLeave={() => setProductOpen(false)}>
+          <div style={{ position: "relative" }} ref={dropRef} onMouseEnter={openProduct} onMouseLeave={closeProduct}>
             <button
-              onFocus={() => setProductOpen(true)}
-              onBlur={() => setProductOpen(false)}
+              onFocus={openProduct}
+              onBlur={closeProduct}
               style={{
                 background: "none", border: "none", cursor: "pointer",
                 fontSize: "var(--font-size-sm)", fontFamily: "var(--font-body)", fontWeight: "var(--font-weight-medium)",
-                color: isProductActive ? "var(--text)" : "var(--text-2)",
-                display: "flex", alignItems: "center", gap: 4, padding: 0,
+                color: "var(--text)",
+                display: "flex", alignItems: "center", gap: "var(--spacing-2)", padding: "var(--spacing-0)",
                 transition: "color 0.15s",
               }}
             >
@@ -78,42 +209,72 @@ export default function Navbar() {
             </button>
 
             {productOpen && (
-              <div style={{ position: "absolute", top: "100%", left: "50%", transform: "translateX(-50%)", paddingTop: 10 }}>
+              <div
+                style={{ position: "fixed", top: "52px", left: "50%", transform: "translateX(-50%)" }}
+                onMouseEnter={openProduct}
+                onMouseLeave={closeProduct}
+              >
               <div style={{
-                background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-4)",
-                padding: 6, minWidth: 260, boxShadow: "var(--shadow-lg)",
+                background: "var(--surface)",
+                border: "1px solid var(--border)", borderRadius: "var(--radius-4)",
+                padding: "var(--spacing-10)", width: "min(90vw, 880px)", boxShadow: "var(--shadow-lg)",
+                whiteSpace: "normal",
               }}>
-                <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-3)", padding: "8px 12px 6px" }}>
-                  Features
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--spacing-8)" }}>
+                  {productCategories.map((cat) => (
+                    <div key={cat.title}>
+                      <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--brand)", padding: "0 var(--spacing-3)", marginBottom: "var(--spacing-3)" }}>
+                        {cat.title}
+                      </div>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                        {cat.items.map((f) => (
+                          <Link
+                            key={f.label} href={f.href}
+                            onClick={() => setProductOpen(false)}
+                            className="product-link"
+                            style={{ display: "flex", alignItems: "center", gap: "var(--spacing-3)", padding: "var(--spacing-3)", borderRadius: "var(--radius-2)" }}
+                          >
+                            <span className="product-link-icon" style={{
+                              display: "inline-flex", alignItems: "center", justifyContent: "center",
+                              width: 26, height: 26, borderRadius: "var(--radius-2)", flexShrink: 0,
+                              background: "var(--brand-dim)", color: "var(--brand)",
+                            }}>
+                              <HugeiconsIcon icon={f.icon} size={15} strokeWidth={2} />
+                            </span>
+                            <div className="product-link-text" style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: pathname === f.href ? "var(--brand)" : "var(--text)", whiteSpace: "nowrap" }}>{f.label}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                {productFeatures.map((f) => (
-                  <Link
-                    key={f.href} href={f.href}
-                    onClick={() => setProductOpen(false)}
-                    style={{ display: "block", padding: "10px 12px", borderRadius: "var(--radius-2)", transition: "background 0.1s" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = "var(--surface-2)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-                  >
-                    <div style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: pathname === f.href ? "var(--brand)" : "var(--text)" }}>{f.label}</div>
-                    <div style={{ fontSize: "var(--font-size-xs)", color: "var(--text-2)", marginTop: 2 }}>{f.desc}</div>
-                  </Link>
-                ))}
+                <style>{`
+                  .product-link { transition: background 0.18s ease, transform 0.18s ease; }
+                  .product-link:hover { background: var(--surface-2); transform: translateX(2px); }
+                  .product-link-icon { transition: background 0.18s ease, color 0.18s ease; }
+                  .product-link:hover .product-link-icon { background: var(--brand); color: var(--on-brand); }
+                  .product-link-text { transition: color 0.18s ease; }
+                  .product-link:hover .product-link-text { color: var(--brand); }
+                `}</style>
               </div>
               </div>
             )}
           </div>
 
           {topLinks.map((l) => (
-            <Link key={l.href} href={l.href} style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: pathname === l.href ? "var(--text)" : "var(--text-2)", transition: "color 0.15s" }}>
+            <Link key={l.href} href={l.href} style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: "var(--text)", transition: "color 0.15s", whiteSpace: "nowrap", flexShrink: 0 }}>
               {l.label}
             </Link>
           ))}
+        </div>
 
-          <Button href="https://app.divisio.in" size="sm" hierarchy="primary" shape="rounded">Try it free</Button>
+        {/* Desktop CTA — stays right-aligned while links float centered */}
+        <div className="hidden md:flex" style={{ alignItems: "center" }}>
+          <Button href="https://app.divisio.neerajraisinghani.com" size="sm" hierarchy="primary" shape="rounded">Get started</Button>
         </div>
 
         {/* Mobile toggle */}
-        <button className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)} style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--text)" }} aria-label="Toggle menu">
+        <button className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)} style={{ background: "none", border: "none", cursor: "pointer", padding: "var(--spacing-2)", color: "var(--text)" }} aria-label="Toggle menu">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             {mobileOpen
               ? <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -122,20 +283,22 @@ export default function Navbar() {
           </svg>
         </button>
       </div>
+      </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", padding: "16px 24px 20px", display: "flex", flexDirection: "column", gap: 2 }}>
-          <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-3)", padding: "8px 0 4px" }}>Product</div>
+        <div style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", padding: "var(--spacing-8) var(--spacing-12) var(--spacing-10)", display: "flex", flexDirection: "column", gap: "var(--spacing-1)" }}>
+          <Link href={aboutLink.href} style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", padding: "7px 0" }} onClick={() => setMobileOpen(false)}>{aboutLink.label}</Link>
+          <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-3)", padding: "var(--spacing-4) 0 var(--spacing-2)" }}>Product</div>
           {productFeatures.map((f) => (
-            <Link key={f.href} href={f.href} style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", padding: "7px 0" }} onClick={() => setMobileOpen(false)}>{f.label}</Link>
+            <Link key={f.label} href={f.href} style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", padding: "7px 0" }} onClick={() => setMobileOpen(false)}>{f.label}</Link>
           ))}
-          <div style={{ borderTop: "1px solid var(--border)", marginTop: 8, paddingTop: 8, display: "flex", flexDirection: "column", gap: 2 }}>
+          <div style={{ borderTop: "1px solid var(--border)", marginTop: "var(--spacing-4)", paddingTop: "var(--spacing-4)", display: "flex", flexDirection: "column", gap: "var(--spacing-1)" }}>
             {topLinks.map((l) => (
               <Link key={l.href} href={l.href} style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", padding: "7px 0" }} onClick={() => setMobileOpen(false)}>{l.label}</Link>
             ))}
           </div>
-          <Button href="https://app.divisio.in" size="md" hierarchy="primary" shape="rounded" style={{ marginTop: 10, width: "100%", justifyContent: "center" }}>Try it free</Button>
+          <Button href="https://app.divisio.neerajraisinghani.com" size="md" hierarchy="primary" shape="rounded" style={{ marginTop: "var(--spacing-5)", width: "100%", justifyContent: "center" }}>Get started</Button>
         </div>
       )}
     </nav>

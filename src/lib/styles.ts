@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 
-export const wrap: CSSProperties = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" };
+export const wrap: CSSProperties = { maxWidth: "var(--container-width)", margin: "0 auto", padding: "0 var(--spacing-12)", boxSizing: "content-box" };
 
-export const section: CSSProperties = { padding: "80px 24px" };
-export const heroSection: CSSProperties = { padding: "120px 24px 80px" };
-export const divSection: CSSProperties = { padding: "80px 24px", borderTop: "1px solid var(--border)" };
+export const section: CSSProperties = { padding: "var(--section-spacing) var(--spacing-12)" };
+export const heroSection: CSSProperties = { padding: "120px var(--spacing-12) var(--section-spacing)" };
+export const divSection: CSSProperties = { padding: "var(--section-spacing) var(--spacing-12)", borderTop: "1px solid var(--border)" };
 
 export const eyebrow: CSSProperties = {
   fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.08em",

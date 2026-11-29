@@ -1,79 +1,92 @@
 @import "tailwindcss";
 
 /*
-  Layout: full-bleed light canvas, content constrained to 1120px
+  Layout: full-bleed light canvas, content constrained to var(--container-width)
   Type: Bricolage Grotesque (display) + Inter (body) — matches web app
   Color: light grey base, near-black brand, blue accent — matches web app design system
 */
 
 :root {
-  /* ── Primary scale ── */
-  --color-primary-50:  #FFFFFF;
-  --color-primary-100: #F8F8F8;
-  --color-primary-200: #EDEDED;
-  --color-primary-300: #E0E0E0;
-  --color-primary-400: #BFBFBF;
-  --color-primary-500: #999999;
-  --color-primary-600: #666666;
-  --color-primary-700: #444444;
-  --color-primary-800: #2A2A2A;
-  --color-primary-900: #121212;
+  /* ── Container widths (shared by navbar, footer, and every page section so edges align) ── */
+  --container-width:  1280px;
+  --container-narrow: 740px;
 
-  /* ── Blue ── */
-  --color-blue-100: #E8F0FC;
-  --color-blue-200: #C6D8F8;
-  --color-blue-300: #94B8F0;
-  --color-blue-400: #5E8FE3;
-  --color-blue-500: #1055C9;
-  --color-blue-600: #0E4BB4;
-  --color-blue-700: #0C429D;
-  --color-blue-800: #083374;
-  --color-blue-900: #061F47;
+  /* ── Section-to-section vertical spacing, shared by every page ── */
+  --section-spacing: 64px;
 
-  /* ── Green ── */
-  --color-green-100: #EBF9EB;
-  --color-green-200: #BDF3C3;
-  --color-green-300: #8AE995;
-  --color-green-400: #4FDA5D;
-  --color-green-500: #10CB29;
-  --color-green-600: #0EB523;
-  --color-green-700: #0C9E1E;
-  --color-green-800: #097C17;
-  --color-green-900: #064E0F;
+  /* ── Primary scale (Cloudflare's --color-neutral-* light-mode values) ── */
+  --color-primary-50:  color-mix(in srgb, #FFFAF3 88%, white);
+  --color-primary-100: color-mix(in srgb, #FFFAF3 94%, black);
+  --color-primary-200: color-mix(in srgb, #FFFAF3 80%, black);
+  --color-primary-300: oklch(87%   0 0);
+  --color-primary-400: oklch(70.8% 0 0);
+  --color-primary-500: oklch(55.6% 0 0);
+  --color-primary-600: oklch(43.9% 0 0);
+  --color-primary-700: oklch(37.1% 0 0);
+  --color-primary-800: oklch(26.9% 0 0);
+  --color-primary-900: oklch(20.5% 0 0);
 
-  /* ── Orange ── */
+  /* ── Blue (Cloudflare's --color-sky-* & --color-blue-*) ── */
+  --color-blue-100: oklch(95.1% .026 236.824);
+  --color-blue-200: oklch(80.9% .105 251.813);
+  --color-blue-300: oklch(74.6% .16  232.661);
+  --color-blue-400: oklch(68.5% .169 237.323);
+  --color-blue-500: oklch(62.3% .214 259.815);
+  --color-blue-600: oklch(58.8% .158 241.966);
+  --color-blue-700: oklch(54.6% .245 262.881);
+  --color-blue-800: oklch(48.8% .243 264.376);
+  --color-blue-900: oklch(42.4% .199 265.638);
+
+  /* ── Green (Cloudflare's --color-green-* & --color-emerald-*) ── */
+  --color-green-100: oklch(96.2% .044 156.743);
+  --color-green-200: oklch(95%   .052 163.051);
+  --color-green-300: oklch(84.5% .143 164.978);
+  --color-green-400: oklch(79.2% .209 151.711);
+  --color-green-500: oklch(69.6% .17  162.48);
+  --color-green-600: oklch(62.7% .194 149.214);
+  --color-green-700: oklch(50.8% .118 165.612);
+  --color-green-800: oklch(44.8% .119 151.328);
+  --color-green-900: oklch(43.2% .095 166.913);
+
+  /* ── Orange (Cloudflare's --color-orange-* & --color-amber-*, 500 is their real --color-accent-100) ── */
   --color-orange-100: #FBEEE8;
-  --color-orange-200: #F6D0BB;
-  --color-orange-300: #EEA988;
-  --color-orange-400: #E2784E;
-  --color-orange-500: #CB4810;
+  --color-orange-200: oklch(90.1% .076 70.697);
+  --color-orange-300: oklch(75%   .183 55.934);
+  --color-orange-400: oklch(64.6% .222 41.116);
+  --color-orange-500: #FF5E1F;
 
-  /* ── Red ── */
-  --color-red-100: #FBEAE8;
-  --color-red-300: #EE9188;
-  --color-red-400: #E25C4E;
-  --color-red-500: #CB2910;
-  --color-red-600: #B3240E;
-  --color-red-700: #991E0C;
-  --color-red-800: #6F1609;
-  --color-red-900: #470E06;
+  /* ── Red (Cloudflare's --color-red-*) ── */
+  --color-red-100: oklch(93.6% .032 17.717);
+  --color-red-300: oklch(80.8% .114 19.571);
+  --color-red-400: oklch(70.4% .191 22.216);
+  --color-red-500: oklch(63.7% .237 25.331);
+  --color-red-600: oklch(57.7% .245 27.325);
+  --color-red-700: oklch(50.5% .213 27.518);
+  --color-red-800: oklch(44.4% .177 26.899);
+  --color-red-900: oklch(39.6% .141 25.723);
 
-  /* ── Yellow ── */
-  --color-yellow-100: #FCFBE8;
-  --color-yellow-200: #F8F5BD;
-  --color-yellow-300: #F3ED8A;
-  --color-yellow-400: #EFE55A;
-  --color-yellow-500: #ECE519;
-  --color-yellow-600: #D0CA17;
-  --color-yellow-700: #B3AE14;
-  --color-yellow-800: #88840F;
-  --color-yellow-900: #59580A;
+  /* ── Yellow (Cloudflare's --color-yellow-* & --color-amber-*) ── */
+  --color-yellow-100: oklch(97.3% .071 103.193);
+  --color-yellow-200: oklch(92.4% .12  95.746);
+  --color-yellow-300: oklch(87.9% .169 91.605);
+  --color-yellow-400: oklch(85.2% .199 91.936);
+  --color-yellow-500: oklch(79.5% .184 86.047);
+  --color-yellow-600: oklch(68.1% .162 75.834);
+  --color-yellow-700: oklch(55.4% .135 66.442);
+  --color-yellow-800: oklch(47.6% .114 61.907);
+  --color-yellow-900: oklch(42.1% .095 57.708);
 
-  /* ── Purple ── */
-  --color-purple-100: #F7E8FB;
+  /* ── Purple (Cloudflare's --color-violet-* & --color-purple-*) ── */
+  --color-purple-100: oklch(94.3% .029 294.588);
+  --color-purple-200: oklch(81.1% .111 293.571);
+  --color-purple-300: oklch(70.2% .183 293.541);
+  --color-purple-400: oklch(71.4% .203 305.504);
+  --color-purple-500: oklch(62.7% .265 303.9);
+  --color-purple-600: oklch(55.8% .288 302.321);
+  --color-purple-700: oklch(49.6% .265 301.924);
 
   /* ── Semantic tokens mapped from scale ── */
-  --bg:        var(--color-primary-100);
+  --bg:        #FFFAF3;
   --surface:   var(--color-primary-50);
   --surface-2: var(--color-primary-200);
   --border:    var(--color-primary-300);
@@ -81,15 +94,23 @@
   --text-2:    var(--color-primary-500);
   --text-3:    var(--color-primary-600);
 
-  --brand:        var(--color-blue-500);
-  --brand-dim:    var(--color-blue-100);
-  --brand-border: var(--color-blue-200);
+  --brand:         var(--color-orange-500);
+  --brand-dim:     var(--color-orange-100);
+  --brand-border:  var(--color-orange-200);
+  --brand-light:   var(--color-orange-100);
+  --brand-strong:  color-mix(in srgb, var(--color-orange-500) 100%, black 15%);
 
-  --settle:    var(--color-orange-500);
-  --settle-dim: var(--color-orange-100);
+  --settle:    var(--color-yellow-600);
+  --settle-dim: var(--color-yellow-100);
+
+  --on-brand: var(--color-primary-50);
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body:    'Inter', system-ui, sans-serif;
+
+  /* Scoped exception: serif headline for the GlassCTA panel only — never use
+     elsewhere, --font-display stays the one display face for the rest of the site. */
+  --font-cta-serif: 'Instrument Serif', Georgia, serif;
 
   /* Font sizes — exact from design system */
   --font-size-xs:   12px;
@@ -201,10 +222,12 @@ body {
   letter-spacing: -0.01em;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  text-wrap: balance;
-  margin: 0;
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    margin: 0;
+  }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
 }
-p { margin: 0; }
-a { color: inherit; text-decoration: none; }

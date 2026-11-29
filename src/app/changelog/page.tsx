@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { wrap, heroSection, divSection, eyebrow } from "@/lib/styles";
+import { wrap } from "@/lib/styles";
+import AppScreenshot from "@/components/AppScreenshot";
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -8,71 +9,148 @@ export const metadata: Metadata = {
   openGraph: { title: "Changelog | Divisio", description: "Every release documented. We ship fast and tell you what changed.", url: "https://divisio.in/changelog" },
 };
 
-const entries = [
+type Tag = "Launch" | "Feature" | "Improvement";
+
+const tagConfig: Record<Tag, { dot: string; color: string }> = {
+  Launch:      { dot: "var(--color-orange-500)", color: "var(--color-orange-500)" },
+  Feature:     { dot: "var(--color-blue-500)",    color: "var(--color-blue-600)" },
+  Improvement: { dot: "var(--color-green-500)",   color: "var(--color-green-700)" },
+};
+
+const entries: {
+  version: string;
+  date: string;
+  tag: Tag;
+  title: string;
+  summary: string;
+  items: { heading: string; body: string }[];
+}[] = [
   {
-    version: "0.1.0",
+    version: "v0.1",
     date: "October 2025",
-    label: "Alpha",
-    labelColor: "var(--color-orange-500)",
-    labelBg: "var(--color-orange-100)",
-    labelBorder: "var(--color-orange-200)",
-    dotColor: "var(--color-blue-500)",
-    changes: [
-      { text: "Group creation, expense logging, equal splits", color: "var(--color-blue-500)" },
-      { text: "Debt simplification algorithm — minimum transactions via graph reduction", color: "var(--color-blue-500)" },
-      { text: "Real-time balance updates via Supabase Realtime", color: "var(--color-green-600)" },
-      { text: "Invite members via shareable link", color: "var(--color-green-600)" },
-      { text: "Edit and delete expenses with instant recalculation", color: "var(--color-green-600)" },
+    tag: "Launch",
+    title: "Alpha release",
+    summary:
+      "Divisio ships. Create a group, log an expense, and get the split handled with the minimum number of transactions, not just the equal division.",
+    items: [
+      { heading: "Group creation & expense logging", body: "Start a group, invite everyone with a shareable link, and log expenses with equal splits in seconds." },
+      { heading: "Debt simplification algorithm", body: "A graph-reduction algorithm collapses every IOU in a group down to the minimum number of transfers needed to settle up." },
+      { heading: "Real-time balance updates", body: "Balances recalculate the moment an expense is added or edited. Everyone in the group sees the same numbers, instantly." },
     ],
   },
 ];
 
 export default function ChangelogPage() {
   return (
-    <>
-      <section style={heroSection}>
-        <div style={wrap}>
-          <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(34px, 5vw, 58px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.03em", lineHeight: 1.06, maxWidth: 560 }}>
-            What&apos;s shipped.
+    <main>
+      {/* ── HERO ── */}
+      <section style={{ padding: "120px var(--spacing-12) var(--section-spacing)" }}>
+        <div style={{ ...wrap, textAlign: "center" }}>
+          <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(34px, 5vw, 58px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.03em", lineHeight: 1.06, maxWidth: 560, margin: "0 auto" }}>
+            Product <span style={{ color: "var(--brand)", fontStyle: "italic" }}>changelog</span>
           </h1>
-          <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", marginTop: 20, maxWidth: 440 }}>
-            Every release documented. We ship fast and tell you what changed.
+          <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", marginTop: "var(--spacing-10)", maxWidth: 480, margin: "var(--spacing-10) auto 0", lineHeight: 1.65 }}>
+            Every shipped feature, algorithm change, and fix, documented in the open and updated with every release.
           </p>
         </div>
       </section>
 
-      <section style={divSection}>
-        <div style={wrap}>
-          <div style={{ maxWidth: 680 }}>
-            <div style={{ position: "relative", borderLeft: "2px solid var(--color-blue-200)", paddingLeft: 32 }}>
-              {entries.map((e) => (
-                <div key={e.version} style={{ marginBottom: 56, position: "relative" }}>
-                  <div style={{ position: "absolute", left: -38, top: 4, width: 12, height: 12, borderRadius: "50%", background: e.dotColor, border: "2px solid var(--bg)" }} />
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "var(--font-size-lg)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.02em" }}>v{e.version}</span>
-                    <span style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", padding: "4px 10px", borderRadius: "var(--radius-1)", background: e.labelBg, color: e.labelColor, border: `1px solid ${e.labelBorder}` }}>{e.label}</span>
+      {/* ── ENTRIES ── */}
+      <section style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}>
+        {entries.map((entry) => (
+          <article key={entry.version} id={entry.version} className="cl-entry" style={{ borderBottom: "1px solid var(--border)" }}>
+            <div style={{ ...wrap }}>
+              <div className="cl-grid" style={{ display: "grid", gridTemplateColumns: "180px 2px 1fr", gap: "var(--spacing-24)", padding: "56px 0 72px", alignItems: "start" }}>
+
+                {/* Left meta, sticky */}
+                <div style={{ position: "sticky", top: 120, display: "flex", flexDirection: "column", gap: "var(--spacing-8)" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "var(--spacing-5)" }}>
+                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: tagConfig[entry.tag].dot, flexShrink: 0 }} />
+                    <span style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: tagConfig[entry.tag].color }}>
+                      {entry.tag}
+                    </span>
                   </div>
-                  <div style={{ fontSize: "var(--font-size-sm)", color: "var(--text-3)", marginBottom: 20 }}>{e.date}</div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    {e.changes.map((c) => (
-                      <div key={c.text} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-                        <span style={{ color: c.color, marginTop: 2, flexShrink: 0 }}>
-                          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5L5.5 10L11 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                        </span>
-                        <span style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", lineHeight: 1.6 }}>{c.text}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <p style={{ fontFamily: "var(--font-display)", fontSize: "var(--font-size-2xl)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.02em", lineHeight: 1, margin: 0, color: "var(--text)" }}>
+                    {entry.version}
+                  </p>
+                  <p style={{ fontSize: "var(--font-size-sm)", color: "var(--text-3)", margin: 0 }}>
+                    {entry.date}
+                  </p>
                 </div>
-              ))}
-              <div style={{ position: "relative" }}>
-                <div style={{ position: "absolute", left: -37, top: 4, width: 10, height: 10, borderRadius: "50%", background: "var(--surface-2)", border: "1px solid var(--border)" }} />
-                <p style={{ fontSize: "var(--font-size-sm)", color: "var(--text-3)" }}>More coming soon.</p>
+
+                {/* Vertical progress rail between date and heading */}
+                <div className="cl-rail" style={{ alignSelf: "stretch", width: 2, borderRadius: "var(--radius-full)", background: "var(--border)", position: "relative", overflow: "hidden", minHeight: "100%" }}>
+                  <span className="cl-fill" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "38%", borderRadius: "var(--radius-full)", background: tagConfig[entry.tag].dot }} />
+                </div>
+
+                {/* Right content */}
+                <div>
+                  <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(24px, 3vw, 36px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "var(--text)", margin: "0 0 var(--spacing-10)" }}>
+                    {entry.title}
+                  </h2>
+                  <p style={{ fontSize: "var(--font-size-base)", lineHeight: 1.7, color: "var(--text-2)", margin: "0 0 var(--spacing-20)", maxWidth: 560 }}>
+                    {entry.summary}
+                  </p>
+
+                  {/* Banner */}
+                  <div style={{
+                    width: "100%", maxWidth: 640, aspectRatio: "16 / 9", overflow: "hidden",
+                    marginBottom: "var(--spacing-24)", borderRadius: "var(--radius-3)", border: "1px solid var(--border)",
+                    background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center",
+                  }}>
+                    <div style={{ transform: "scale(0.72)" }}>
+                      <AppScreenshot />
+                    </div>
+                  </div>
+
+                  {/* Change items */}
+                  <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column" }}>
+                    {entry.items.map((item, j) => (
+                      <li key={item.heading} style={{ padding: "var(--spacing-14) 0", borderBottom: j < entry.items.length - 1 ? "1px solid var(--border)" : "none" }}>
+                        <div style={{ display: "flex", gap: "var(--spacing-6)", alignItems: "center", marginBottom: "var(--spacing-4)" }}>
+                          <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--brand)", flexShrink: 0 }} />
+                          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "var(--font-size-md)", fontWeight: "var(--font-weight-semibold)", color: "var(--text)", margin: 0 }}>{item.heading}</h3>
+                        </div>
+                        <p style={{ fontSize: "var(--font-size-sm)", lineHeight: 1.65, color: "var(--text-2)", margin: 0, paddingLeft: 16 }}>{item.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
+          </article>
+        ))}
+
+        <div style={{ ...wrap, padding: "var(--spacing-24) 24px" }}>
+          <p style={{ fontSize: "var(--font-size-sm)", color: "var(--text-3)" }}>More coming soon.</p>
         </div>
       </section>
-    </>
+
+      <style>{`
+        @media (max-width: 767px) {
+          .cl-grid { grid-template-columns: 1fr !important; gap: var(--spacing-12) !important; }
+          .cl-grid > div:first-child { position: static !important; flex-direction: row !important; align-items: center !important; flex-wrap: wrap; gap: var(--spacing-12) !important; }
+          .cl-rail { display: none; }
+        }
+
+        .cl-entry { view-timeline-name: --cl-entry-progress; view-timeline-axis: block; }
+
+        @keyframes cl-rail-fill {
+          from { height: 0%; }
+          to   { height: 100%; }
+        }
+
+        @supports (animation-timeline: view()) {
+          .cl-fill {
+            height: 0%;
+            animation-name: cl-rail-fill;
+            animation-timeline: --cl-entry-progress;
+            animation-range: cover 0% cover 100%;
+            animation-fill-mode: both;
+            animation-duration: 1ms; /* driven by scroll, duration is irrelevant but required */
+          }
+        }
+      `}</style>
+    </main>
   );
 }

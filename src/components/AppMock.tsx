@@ -24,24 +24,24 @@ export default function AppMock() {
         width: "100%", maxWidth: 400,
         boxShadow: "var(--shadow-xl), 0 0 0 1px var(--border)",
       }}>
-        <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ padding: "var(--spacing-7) var(--spacing-9)", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
             <div style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "-0.01em", fontFamily: "var(--font-display)" }}>Goa Trip 2025</div>
             <div style={{ fontSize: "var(--font-size-xs)", color: "var(--text-3)", marginTop: 1 }}>6 members · 4 expenses</div>
           </div>
           <Tag color="green" variant="solid">Active</Tag>
         </div>
-        <div style={{ padding: "4px 18px" }}>
+        <div style={{ padding: "var(--spacing-2) var(--spacing-9)" }}>
           {expenses.map((e, i) => (
             <motion.div
               key={e.label}
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5 + i * 0.1, duration: 0.4, ease: "easeOut" }}
-              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid var(--border)" }}
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "var(--spacing-5) 0", borderBottom: "1px solid var(--border)" }}
             >
               <div style={{ fontSize: "var(--font-size-xs)", color: "var(--text-2)" }}>{e.label}</div>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "var(--spacing-4)" }}>
                 <span style={{ fontSize: "var(--font-size-xs)", color: "var(--text-3)", fontVariantNumeric: "tabular-nums" }}>{e.split}</span>
                 <span style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", fontVariantNumeric: "tabular-nums" }}>{e.amount}</span>
               </div>
@@ -52,9 +52,9 @@ export default function AppMock() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1.0, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          style={{ margin: "12px 14px 14px", borderRadius: "var(--radius-3)", background: "var(--settle-dim)", border: "1px solid var(--settle-dim)", padding: "12px 14px" }}
+          style={{ margin: "var(--spacing-6) var(--spacing-7) var(--spacing-7)", borderRadius: "var(--radius-3)", background: "var(--settle-dim)", border: "1px solid var(--settle-dim)", padding: "var(--spacing-6) var(--spacing-7)" }}
         >
-          <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-bold)", letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--settle)", marginBottom: 8 }}>
+          <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-bold)", letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--settle)", marginBottom: "var(--spacing-4)" }}>
             3 payments clear all debts
           </div>
           {[

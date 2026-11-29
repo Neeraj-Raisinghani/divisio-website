@@ -7,7 +7,7 @@ export default function HomeContactForm() {
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ email: "", msg: "" });
   const field: React.CSSProperties = {
-    padding: "11px 14px", borderRadius: "var(--radius-2)",
+    padding: "11px var(--spacing-7)", borderRadius: "var(--radius-2)",
     background: "transparent", border: "1px solid var(--border)",
     color: "var(--text)", fontSize: "var(--font-size-sm)", outline: "none",
     fontFamily: "var(--font-body)", width: "100%", transition: "border-color 0.15s",
@@ -15,13 +15,13 @@ export default function HomeContactForm() {
   if (sent) return (
     <motion.p
       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-      style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", paddingTop: 8 }}
+      style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", paddingTop: "var(--spacing-4)", textAlign: "center" }}
     >
       Got it. We&apos;ll get back to you soon.
     </motion.p>
   );
   return (
-    <form onSubmit={e => { e.preventDefault(); setSent(true); }} style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 480 }}>
+    <form onSubmit={e => { e.preventDefault(); setSent(true); }} style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-5)", maxWidth: 480 }}>
       <input type="email" placeholder="Your email" value={form.email}
         onChange={e => setForm({ ...form, email: e.target.value })} required style={field}
         onFocus={e => (e.target.style.borderColor = "var(--brand)")}

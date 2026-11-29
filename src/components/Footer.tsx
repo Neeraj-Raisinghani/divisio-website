@@ -1,79 +1,103 @@
 import Link from "next/link";
+import Button from "./Button";
+import TextPressure from "./TextPressure";
+
+const productLinks = [
+  { href: "/product/debt-simplification", label: "Debt Simplification" },
+  { href: "/product/flexible-splits", label: "Flexible Splits" },
+  { href: "/product/real-time-balances", label: "Real-time Balances" },
+  { href: "/product/group-management", label: "Group Management" },
+  { href: "/product/settle-summary", label: "Settle Summary" },
+];
+
+const companyLinks = [
+  { href: "/use-cases", label: "Use Cases" },
+  { href: "/about", label: "About" },
+  { href: "/changelog", label: "Changelog" },
+  { href: "/faq", label: "FAQs" },
+  { href: "/contact", label: "Contact" },
+];
+
+function Column({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.1em", textTransform: "uppercase", color: "color-mix(in srgb, var(--on-brand) 65%, transparent)", marginBottom: "var(--spacing-8)" }}>
+        {label}
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-6)" }}>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer style={{ borderTop: "1px solid var(--border)", padding: "clamp(48px, 7vw, 80px) clamp(24px, 5vw, 64px) clamp(36px, 5vw, 60px)" }}>
-      <div style={{ maxWidth: 1160, margin: "0 auto" }}>
-        <div style={{ display: "grid", gap: 40, marginBottom: 48 }} className="footer-grid">
-          {/* Brand */}
-          <div>
-            <div style={{ fontFamily: "var(--font-display)", fontWeight: "var(--font-weight-bold)", fontSize: "var(--font-size-md)", letterSpacing: "-0.03em", marginBottom: 12 }}>divisio</div>
-            <p style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", lineHeight: 1.7, maxWidth: 260, marginBottom: 16 }}>
-              Shared expense tracking with minimum-transaction settlement. Built for Indian friend groups, trips, and flatmates.
-            </p>
-          </div>
+    <footer style={{ background: "var(--brand)", color: "var(--on-brand)", overflow: "hidden" }}>
+      <div style={{ maxWidth: "var(--container-width)", margin: "0 auto", padding: "clamp(32px, 5vw, 48px) var(--spacing-12) 0", boxSizing: "content-box" }}>
+        {/* CTA band (2-column: headline left, button right) */}
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "var(--spacing-10)", paddingBottom: "clamp(32px, 5vw, 48px)" }}>
+          <h2 style={{ fontFamily: "var(--font-display)", fontWeight: "var(--font-weight-bold)", fontSize: "clamp(26px, 3vw, 38px)", letterSpacing: "-0.025em", lineHeight: 1.15, color: "var(--on-brand)", margin: 0 }}>
+            Ready to stop<br />chasing payments?
+          </h2>
+          <Button href="https://app.divisio.neerajraisinghani.com" size="lg" hierarchy="primary" shape="rounded" style={{ background: "var(--on-brand)", color: "var(--brand)" }}>
+            Get started
+          </Button>
+        </div>
 
-          {/* Product */}
-          <div>
-            <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: 16 }}>Product</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {[
-                { href: "/features/debt-simplification", label: "Debt Simplification" },
-                { href: "/features/flexible-splits", label: "Flexible Splits" },
-                { href: "/features/real-time-balances", label: "Real-time Balances" },
-                { href: "/features/group-management", label: "Group Management" },
-                { href: "/features/settle-summary", label: "Settle Summary" },
-              ].map((l) => (
-                <Link key={l.href} href={l.href} style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)" }}>{l.label}</Link>
+        <div style={{ borderTop: "1px solid color-mix(in srgb, var(--on-brand) 25%, transparent)" }} />
+
+        {/* Nav columns */}
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "var(--spacing-20)", padding: "clamp(32px, 5vw, 48px) 0" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "clamp(40px, 6vw, 96px)" }}>
+            <Column label="Product">
+              {productLinks.map((l) => (
+                <Link key={l.href} href={l.href} style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: "var(--on-brand)" }}>{l.label}</Link>
               ))}
-            </div>
-          </div>
-
-          {/* Company */}
-          <div>
-            <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: 16 }}>Company</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {[
-                { href: "/use-cases", label: "Use Cases" },
-                { href: "/about", label: "About" },
-                { href: "/changelog", label: "Changelog" },
-                { href: "/contact", label: "Contact" },
-              ].map((l) => (
-                <Link key={l.href} href={l.href} style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)" }}>{l.label}</Link>
+            </Column>
+            <Column label="About">
+              {companyLinks.map((l) => (
+                <Link key={l.href} href={l.href} style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: "var(--on-brand)" }}>{l.label}</Link>
               ))}
-            </div>
+            </Column>
+            <Column label="Legal">
+              <Link href="/privacy" style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: "var(--on-brand)" }}>Privacy Policy</Link>
+              <Link href="/terms" style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: "var(--on-brand)" }}>Terms of Service</Link>
+            </Column>
           </div>
 
-          {/* Builder */}
-          <div>
-            <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: 16 }}>Builder</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <a href="https://neerajraisinghani.com" target="_blank" rel="noopener noreferrer" style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)" }}>neerajraisinghani.com</a>
-              <a href="mailto:neeraj@divisio.in" style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)" }}>neeraj@divisio.in</a>
-              <a href="https://linkedin.com/in/neerajraisinghani" target="_blank" rel="noopener noreferrer" style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)" }}>LinkedIn</a>
-            </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "clamp(40px, 6vw, 96px)" }}>
+            <Column label="Contact">
+              <a href="mailto:divisio@neerajraisinghani.com" style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)", color: "var(--on-brand)" }}>divisio@neerajraisinghani.com</a>
+              <a href="https://linkedin.com/in/neerajraisinghani" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ display: "inline-flex", width: 28, height: 28, borderRadius: "var(--radius-1)", background: "color-mix(in srgb, var(--on-brand) 15%, transparent)", alignItems: "center", justifyContent: "center" }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--on-brand)"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+              </a>
+            </Column>
           </div>
         </div>
 
-        <div style={{ borderTop: "1px solid var(--border)", paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-          <span style={{ fontSize: "var(--font-size-xs)", color: "var(--text-3)" }}>
-            © {new Date().getFullYear()} Divisio. Built by{" "}
-            <a href="https://neerajraisinghani.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-2)", textDecoration: "underline", textUnderlineOffset: 3 }}>
-              Neeraj Raisinghani
-            </a>
-          </span>
-          <div style={{ display: "flex", gap: 20 }}>
-            <span style={{ fontSize: "var(--font-size-xs)", color: "var(--text-3)" }}>Privacy Policy</span>
-            <span style={{ fontSize: "var(--font-size-xs)", color: "var(--text-3)" }}>Terms of Use</span>
+        {/* Wordmark */}
+        <div style={{ display: "flex", alignItems: "center", gap: "clamp(8px, 2vw, 24px)", marginTop: "clamp(8px, 2vw, 24px)" }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <TextPressure
+              text="divisio"
+              idle="none"
+              clickRipple
+              textColor="var(--on-brand)"
+              minFontSize={64}
+            />
           </div>
+        </div>
+
+        <div style={{ borderTop: "1px solid color-mix(in srgb, var(--on-brand) 25%, transparent)", padding: "var(--spacing-10) 0", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "var(--spacing-8)", textAlign: "center" }}>
+          <span style={{ fontSize: "var(--font-size-xs)", color: "color-mix(in srgb, var(--on-brand) 75%, transparent)" }}>
+            © {new Date().getFullYear()} <a href="https://divisio.neerajraisinghani.com" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Divisio</a>. All rights reserved.
+          </span>
+          <a href="https://neerajraisinghani.com" target="_blank" rel="noopener noreferrer" style={{ fontSize: "var(--font-size-xs)", color: "color-mix(in srgb, var(--on-brand) 75%, transparent)" }}>
+            Shipped by Neeraj Raisinghani
+          </a>
         </div>
       </div>
-
-      <style>{`
-        .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
-        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > *:first-child { grid-column: 1 / -1; } }
-        @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
-      `}</style>
     </footer>
   );
 }
