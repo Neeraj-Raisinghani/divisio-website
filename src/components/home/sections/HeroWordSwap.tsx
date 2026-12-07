@@ -198,7 +198,6 @@ export default function HeroWordSwap() {
             See how it works
           </Button>
         </motion.div>
-
       </div>
     </section>
   );

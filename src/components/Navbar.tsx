@@ -148,6 +148,7 @@ export default function Navbar() {
           position: "relative",
           borderRadius: "calc(var(--nav-progress) * var(--radius-full))",
           padding: "0 calc(var(--spacing-12) + var(--nav-progress) * 16px)",
+          boxSizing: "content-box",
         }}
       >
         {/* Backdrop layer — fully styled at full strength, opacity alone is scrubbed by scroll so no color-mix/blur interpolation is needed */}
@@ -191,13 +192,15 @@ export default function Navbar() {
 
           {/* Product dropdown */}
           <div style={{ position: "relative" }} ref={dropRef} onMouseEnter={openProduct} onMouseLeave={closeProduct}>
-            <button
+            <Link
+              href="/product"
               onFocus={openProduct}
               onBlur={closeProduct}
+              onClick={() => setProductOpen(false)}
               style={{
                 background: "none", border: "none", cursor: "pointer",
                 fontSize: "var(--font-size-sm)", fontFamily: "var(--font-body)", fontWeight: "var(--font-weight-medium)",
-                color: "var(--text)",
+                color: isProductActive ? "var(--brand)" : "var(--text)",
                 display: "flex", alignItems: "center", gap: "var(--spacing-2)", padding: "var(--spacing-0)",
                 transition: "color 0.15s",
               }}
@@ -206,7 +209,7 @@ export default function Navbar() {
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ transition: "transform 0.15s", transform: productOpen ? "rotate(180deg)" : "rotate(0deg)" }}>
                 <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </button>
+            </Link>
 
             {productOpen && (
               <div
@@ -289,7 +292,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", padding: "var(--spacing-8) var(--spacing-12) var(--spacing-10)", display: "flex", flexDirection: "column", gap: "var(--spacing-1)" }}>
           <Link href={aboutLink.href} style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", padding: "7px 0" }} onClick={() => setMobileOpen(false)}>{aboutLink.label}</Link>
-          <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-3)", padding: "var(--spacing-4) 0 var(--spacing-2)" }}>Product</div>
+          <Link href="/product" style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.08em", textTransform: "uppercase", color: isProductActive ? "var(--brand)" : "var(--text-3)", padding: "var(--spacing-4) 0 var(--spacing-2)" }} onClick={() => setMobileOpen(false)}>Product</Link>
           {productFeatures.map((f) => (
             <Link key={f.label} href={f.href} style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", padding: "7px 0" }} onClick={() => setMobileOpen(false)}>{f.label}</Link>
           ))}

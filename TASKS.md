@@ -36,6 +36,10 @@ Each task includes: what needs to be done, exactly how to do it, and why it matt
 | 26 | Market Free-Text Expense Logging (channel-agnostic) | ⬜ Not started | Add a site section for "log an expense by just sending a text" — describe the capability generically, do not name Telegram or any specific channel/bot. See section 26. |
 | 27 | App Analytics Stack | ⬜ Not started | Decided: Google Analytics, Google Search Console, Google Tag Manager, and PostHog — all on the **app** (not this website). Surfaced in the round-4 senior-director gap audit (`PRODUCT_ROADMAP.md` decision #49) — adding any analytics tool reopens the legal risk assessment (#42), since user behavior data now goes to additional third parties not covered in the existing Privacy Policy draft language. |
 | 28 | Redis Infrastructure | ⬜ Not started | Decided: Redis will be set up for the app (`PRODUCT_ROADMAP.md` decision #62). No tech-stack doc exists in this repo (website only) — tracked here since there's nowhere else to check it against. Exact usage (caching, rate-limiting, etc.) to be detailed at implementation time. |
+| 29 | About Page — Use Cases Section Real Images | ⬜ Not started | `src/components/about/UseCasesTabs.tsx` currently uses placeholder `picsum.photos` images (24 total, one per scenario across 6 tabs: Friend trips, Flatmates, Friend groups, Couples, Events, Work groups). User is generating the real images via their own AI agent. See section 29 for the exact spec to follow. |
+| 30 | Logging Capabilities Section — Replace Image | ⬜ Not started | `src/components/product/LoggingCapabilitiesSection.tsx` currently uses `/divisio.png` at a fixed 4:3 (`aspectRatio: "4 / 3"`) aspect ratio. User is planning to swap it for a new image. See section 30 for the exact spec to follow. |
+| 31 | "Find Your Way Around" Cards — Replace Placeholder Images | ⬜ Not started | `src/components/product/SubPagesSection.tsx`'s `ChromaGrid` feature cards (product page). All 20 features use a seeded `picsum.photos` placeholder (same approach as section 29's `UseCasesTabs.tsx`). User will swap in real images later. See section 31 for the exact spec to follow. |
+| 32 | Run the Whole Site Through the Anti-Slop Skill | ⬜ Not started | Every page needs a pass through the `design-taste-frontend` (anti-slop) skill to catch generic/templated patterns site-wide, not just section by section. See section 32. |
 
 **Legend:** ✅ Done · 🟡 Partially done · ⏸️ Needs confirmation/decision · ⬜ Not started · 🔁 Ongoing · 🚫 Blocked
 
@@ -745,6 +749,63 @@ Reference: https://sileo.aaryan.design/
 **How:** Wire up the four tools on the app (not this marketing website, which already has its own separate Vercel Analytics task — Task 16). Add the corresponding third-party disclosure to the Privacy Policy once instrumented.
 
 **Status:** ⬜ Not started — decided which tools to use; implementation and the Privacy Policy update are still pending.
+
+---
+
+## 29. About Page — Use Cases Section Real Images
+
+**What:** Replace the 24 placeholder `picsum.photos` images in the About page's "Use cases" section (`src/components/about/UseCasesTabs.tsx`) with real generated images — one per scenario, 4 scenarios across each of the 6 tabs (Friend trips, Flatmates, Friend groups, Couples, Events, Work groups).
+
+**Why:** The visual panel's size is locked to a fixed ratio so every image crops identically regardless of which tab/scenario is active — placeholders are there only to hold that layout until real art exists.
+
+**Exact spec for the replacement images:**
+- **Aspect ratio: 4:3 (fixed)** — the right-hand visual panel is locked to `aspectRatio: "4 / 3"` in the component, so anything other than 4:3 gets center-cropped via `object-fit: cover`.
+- **Resolution: 1200×900 minimum**, landscape orientation (matches the current placeholder dimensions already wired in).
+- **Composition: subject centered** — cropping is symmetric from the middle of the frame.
+
+**How:** Each scenario object in the `TABS` array has an `image: "https://picsum.photos/seed/.../1200/900"` field — swap each URL for the real asset's path (e.g. `/images/use-cases/trips-1.jpg`) once generated. No other code changes needed; the render logic already swaps in whatever `scenario.image` points to.
+
+**Status:** ⬜ Not started — user generating images via their own AI agent.
+
+---
+
+## 30. Logging Capabilities Section — Replace Image
+
+**What:** Replace the current image (`public/divisio.png`) used in the "Logging capabilities" product section with a new image.
+
+**Why:** User wants to swap the current screenshot for a different visual now that the surrounding section copy has been tightened.
+
+**Exact spec for the replacement image:**
+- **Aspect ratio: 4:3 (fixed)** — the visual panel is locked to `aspectRatio: "4 / 3"` in `src/components/product/LoggingCapabilitiesSection.tsx:144`, so anything other than 4:3 gets center-cropped via `object-fit: cover; object-position: left center`.
+- Currently referenced via `<img src="/divisio.png" ... />` at `src/components/product/LoggingCapabilitiesSection.tsx:149`.
+
+**How:** Once the new asset is ready, drop it into `public/` and update the `src` (and `alt` text if the image content changes) at that line. No other code changes needed.
+
+**Status:** ⬜ Not started — new image not yet provided.
+
+---
+
+## 31. "Find Your Way Around" Cards — Replace Placeholder Images
+
+**What:** `src/components/product/SubPagesSection.tsx` renders the product page's "Find your way around." section as a `ChromaGrid` of feature cards (`src/components/reactbits/ChromaGrid.tsx`), one tab per category (Settling, Balances, Insights, Logging, Groups), 20 features total.
+
+**Current state:** All 20 features use a seeded `picsum.photos` placeholder (`placeholderImage(title)` in `SubPagesSection.tsx`, seeded off the feature title so each card gets a stable-but-random photo) — user explicitly asked for this (matches the same placeholder approach used in `UseCasesTabs.tsx`, see section 29).
+
+**How:** Once real art exists per feature, set that feature's `image` field directly in the `categories` array in `SubPagesSection.tsx` and have the render use `item.image ?? placeholderImage(item.title)` instead of always calling `placeholderImage`.
+
+**Status:** ⬜ Not started — picsum placeholders in place, real images to be generated later.
+
+---
+
+## 32. Run the Whole Site Through the Anti-Slop Skill
+
+**What:** Run every page of the marketing site through the `design-taste-frontend` skill (the anti-slop frontend skill) to check for generic, templated, AI-slop visual patterns — not a one-off section fix, the entire site.
+
+**Why:** Individual sections have been built and restyled piecemeal across many sessions. A full-site pass catches cross-page inconsistencies and leftover generic patterns (purple gradients, glossy blobs, uneven spacing, templated card layouts, etc.) that a section-by-section approach misses.
+
+**How:** Invoke the `design-taste-frontend` skill against the site's pages (homepage, product, about, use-cases, etc.) and apply its checker/finish gate to each.
+
+**Status:** ⬜ Not started.
 
 ---
 

@@ -1,7 +1,7 @@
 "use client";
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { useReducedMotion } from "framer-motion";
-import AppMock from "@/components/AppMock";
+import AppFrameDashboard from "@/components/about/AppFrameDashboard";
 
 const MAX_TILT = 7; // degrees — subtle, not gimmicky
 
@@ -46,13 +46,36 @@ export default function TiltAppMock() {
       onPointerLeave={handlePointerLeave}
       style={{
         width: "100%",
-        maxWidth: 420,
         margin: "0 auto",
         transition: "transform 0.3s ease-out",
         transformStyle: "preserve-3d",
       }}
     >
-      <AppMock />
+      <div
+        style={{
+          borderRadius: "var(--radius-4)",
+          overflow: "hidden",
+          border: "1px solid var(--border)",
+          boxShadow: "var(--shadow-2xl)",
+          background: "var(--surface)",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--spacing-6)",
+            padding: "var(--spacing-8) var(--spacing-12)",
+            borderBottom: "1px solid var(--border)",
+            background: "var(--surface)",
+          }}
+        >
+          <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#FF5F57" }} />
+          <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#FEBC2E" }} />
+          <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#28C840" }} />
+        </div>
+        <AppFrameDashboard />
+      </div>
     </div>
   );
 }

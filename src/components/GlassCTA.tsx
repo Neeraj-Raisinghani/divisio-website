@@ -17,7 +17,23 @@ const INK = "#2A2A28";
  * centered serif headline with a filled + outline button pair, both using
  * the same specular shimmer as the rest of the site's primary CTAs.
  */
-export default function GlassCTA() {
+interface GlassCTAProps {
+  headline?: string;
+  description?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+export default function GlassCTA({
+  headline = "Stop doing the math.",
+  description = "Add expenses as they happen. Divisio works out who pays whom, with the fewest transfers possible.",
+  primaryLabel = "Get started",
+  primaryHref = "https://app.divisio.neerajraisinghani.com",
+  secondaryLabel = "See how it works",
+  secondaryHref = "/#how-it-works",
+}: GlassCTAProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -86,7 +102,7 @@ export default function GlassCTA() {
                 marginBottom: "var(--spacing-4)",
               }}
             >
-              Stop doing the math.
+              {headline}
             </h2>
             <p
               style={{
@@ -97,13 +113,13 @@ export default function GlassCTA() {
                 maxWidth: 420,
               }}
             >
-              Add expenses as they happen. Divisio works out who pays whom, with the fewest transfers possible.
+              {description}
             </p>
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "flex-end", gap: "var(--spacing-5)", flexShrink: 0 }}>
             <SpecularButton
-              href="https://app.divisio.neerajraisinghani.com"
+              href={primaryHref}
               size="lg"
               radius={8}
               tint={CREAM}
@@ -114,11 +130,11 @@ export default function GlassCTA() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Get started
+              {primaryLabel}
             </SpecularButton>
 
             <SpecularButton
-              href="/#how-it-works"
+              href={secondaryHref}
               size="lg"
               radius={8}
               tint={CREAM}
@@ -128,7 +144,7 @@ export default function GlassCTA() {
               baseColor="#FF5E1F"
               style={{ border: "1px solid color-mix(in srgb, var(--bg) 45%, transparent)" }}
             >
-              See how it works
+              {secondaryLabel}
             </SpecularButton>
           </div>
         </div>

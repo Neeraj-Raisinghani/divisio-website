@@ -3,15 +3,22 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion, useInView, MotionValue } from "framer-motion";
 
-const STEPS = [
-  { title: "Expenses logged", body: "Every expense gets added to the group ledger.", threshold: 0.33 },
-  { title: "Net balances computed", body: "Divisio nets out who owes who in the group.", threshold: 0.66 },
-  { title: "Graph reduced", body: "The minimum set of payments is calculated.", threshold: 1.0 },
-];
-
 // Node x positions along a 1000-wide viewBox, roughly in a horizontal row.
 const NODE_X = [120, 500, 880];
 const NODE_Y = [100, 60, 100];
+
+// Tick thresholds must match each node's actual fractional position along the
+// drawn path (not evenly spaced), or the path visibly passes a node before it
+// ticks. The path runs from NODE_X[0] to NODE_X[last], so a node's threshold
+// is its x-distance from the start over the total span.
+const pathSpan = NODE_X[NODE_X.length - 1] - NODE_X[0];
+const nodeThreshold = (i: number) => Math.max(0.04, (NODE_X[i] - NODE_X[0]) / pathSpan);
+
+const STEPS = [
+  { title: "Expenses logged", body: "Every expense gets added to the group ledger.", threshold: nodeThreshold(0) },
+  { title: "Net balances computed", body: "Divisio nets out who owes who in the group.", threshold: nodeThreshold(1) },
+  { title: "Graph reduced", body: "The minimum set of payments is calculated.", threshold: nodeThreshold(2) },
+];
 
 function buildPath() {
   const [x1, x2, x3] = NODE_X;
@@ -117,7 +124,7 @@ export default function PathDraw() {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.8", "end 0.3"],
+    offset: ["start end", "start 0.3"],
   });
 
   const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);

@@ -4,9 +4,11 @@
   "description": "Split expenses, not friendships.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0C0C14",
-  "theme_color": "#4F6EF7",
+  "background_color": "#FFFAF3",
+  "theme_color": "#FF5E1F",
   "icons": [
-    { "src": "/favicon.ico", "sizes": "48x48", "type": "image/x-icon" }
+    { "src": "/favicon.ico", "sizes": "48x48", "type": "image/x-icon" },
+    { "src": "/icon", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-icon", "sizes": "180x180", "type": "image/png" }
   ]
 }
