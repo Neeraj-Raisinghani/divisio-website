@@ -12,7 +12,7 @@ export default function NotificationsPage() {
   return (
     <ProductPageTemplate
       category="Groups"
-      title={<>Nothing changes <span style={{ color: "var(--brand)" }}>silently</span>.</>}
+      title={<><span style={{ color: "var(--brand)" }}>Notifications</span>.</>}
       lead="Every expense logged and every payment made shows up for the whole group, not only the two people involved."
       problem={[
         "A group chat only tells you about a new expense if someone remembers to type it out, and a payment made outside the app often goes completely unmentioned. Balances quietly drift out of sync with what people actually believe they owe, and there's no shared record either person can point back to later.",
@@ -26,6 +26,29 @@ export default function NotificationsPage() {
         { n: "4", title: "Delivered where you'll see it", body: "Notifications arrive by email and inside an in-app panel, so you don't need the tab open the moment something happens to find out later.", color: "var(--brand)", bg: "var(--brand-dim)" },
         { n: "5", title: "The feed stays scoped to active members", body: "Only members currently active in the group see new entries, keeping the feed relevant to whoever's actually still part of it.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Leaving stops new notifications", body: "The moment someone exits a group, new notifications for it stop immediately, while everything from before they left stays untouched in their history.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Dinner split, settled a week later",
+        total: "1,800.00",
+        shares: [
+          { name: "Expense logged, notification sent", amount: "1,800.00" },
+          { name: "Repayment settled, notification sent", amount: "1,800.00" },
+        ],
+      }}
+      example={[
+        <>
+          A friend settles their <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,800</span> share
+          of last week's dinner outside the app, a bank transfer, nothing typed. The moment it's recorded in Divisio,
+          all <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>2</span> directions,
+          logged and repaid, show in the activity feed and the whole group gets notified.
+        </>,
+        <>
+          Nobody has to send a message announcing it happened. The same acknowledgment fires both times, once
+          when the <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,800</span> expense
+          was logged and again when all <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,800</span> of
+          it was repaid, delivered by email and an in-app panel either way.
+        </>,
       ]}
       details={[
         { title: "Two-way notifications", body: "Notified when an expense is added, and notified again when a repayment happens. Neither direction is quieter than the other." },

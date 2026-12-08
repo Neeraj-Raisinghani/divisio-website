@@ -27,6 +27,30 @@ export default function BillsReceiptsPage() {
         { n: "5", title: "Useful when the split is itemized", body: "Seeing what was actually ordered makes an itemized split easy to check against the receipt.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Stays there if the amount is questioned later", body: "If someone questions a total weeks later, the receipt is still sitting right on the expense.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Grocery total confirmed by the photo",
+        total: "2,150.00",
+        shares: [
+          { name: "Meera", amount: "1,075.00" },
+          { name: "Kabir", amount: "1,075.00" },
+        ],
+      }}
+      example={[
+        <>
+          A grocery run comes to <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,150</span>, split{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>2</span> ways at{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,075</span> each,
+          a total nobody remembers agreeing to. Opening the expense shows the attached photo of the receipt, line by
+          line, instead of a group chat argument three weeks later.
+        </>,
+        <>
+          Whoever added the <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,150</span> expense
+          can edit or remove the photo if it's wrong; everyone else in the{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>2</span>-person split can
+          open and check it whenever they want, without asking.
+        </>,
+      ]}
       details={[
         { title: "Attached, not separate", body: "The photo lives on the expense itself. No separate attachments screen to dig through." },
         { title: "Viewable by the whole split", body: "Anyone included in the expense can open the receipt, whether or not they added it." },

@@ -12,7 +12,7 @@ export default function FlexibleSplitsPage() {
   return (
     <ProductPageTemplate
       category="Splitting"
-      title={<>Split the way your group <span style={{ color: "var(--brand)" }}>actually</span> works.</>}
+      title={<>Flexible <span style={{ color: "var(--brand)" }}>splits</span>.</>}
       lead="Groups don't always split evenly. Divisio supports six split types, covering every real-world scenario without workarounds or awkward rounding."
       problem={[
         "A dinner where everyone ordered the same thing splits cleanly down the middle. Almost no other bill does. Someone had the biryani and someone had the thali, one person's covering a bigger share of the rent, one friend fronted the deposit and wants it back exactly, not approximately.",
@@ -24,6 +24,31 @@ export default function FlexibleSplitsPage() {
         { n: "2", title: "Pick the split type", body: "Switch from the equal default to exact amounts, percentage, shares, adjustment, or itemized, whichever matches how the bill actually breaks down.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "3", title: "Divisio runs the math", body: "Whatever numbers are entered, ratios, percentages, or line items, Divisio converts them into exact amounts owed and checks that they add up.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
         { n: "4", title: "Change it later if needed", body: "Switch the split type on an existing expense at any time, the amounts recalculate and the original version stays visible in the edit history.", color: "var(--brand)", bg: "var(--brand-dim)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Same dinner, four different split methods at once",
+        total: "4,000.00",
+        shares: [
+          { name: "Kabir (equal)", amount: "1,000.00" },
+          { name: "Arjun (adjustment, +₹150)", amount: "1,150.00" },
+          { name: "Priya (exact amount)", amount: "900.00" },
+          { name: "Dev (percentage, 24%)", amount: "950.00" },
+        ],
+      }}
+      example={[
+        <>
+          A group dinner of <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹4,000</span> is
+          mostly equal at <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,000</span> each,
+          except one friend who skipped the biryani, another covering the whole deposit upfront, and a fourth who
+          agreed to a fixed <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>24%</span> share
+          instead. The same expense screen handles equal, adjustment, exact amount, and percentage all on one bill.
+        </>,
+        <>
+          Switching a split type on an existing <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹4,000</span> expense recalculates
+          all <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>4</span> amounts instantly, and the original
+          version stays visible in the edit history, nothing silently overwritten.
+        </>,
       ]}
       details={[
         { title: "Equal split", body: "Everyone pays the same amount, divided at full fractional precision so no paise gets rounded away. The default for most expenses." },

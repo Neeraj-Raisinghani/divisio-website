@@ -32,7 +32,7 @@ export default function ExactAmountsPage() {
         billLabel: "Shared cab, paid partly in cash",
         total: "900.00",
         shares: [
-          { name: "You", amount: "450.00" },
+          { name: "Dev", amount: "450.00" },
           { name: "Arjun", amount: "300.00" },
           { name: "Priya", amount: "150.00" },
         ],
@@ -40,12 +40,15 @@ export default function ExactAmountsPage() {
       example={[
         <>
           Arjun already handed over <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹100 in cash</span> toward
-          the cab before it was logged, and Priya&apos;s stop was shorter than everyone else&apos;s. An even three-way split would
+          the cab before it was logged, and Priya&apos;s stop was shorter than everyone else&apos;s. An even{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span>-way split would
           ignore both of those facts. Instead, each person&apos;s{" "}
           <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>exact amount</span> is entered directly.
         </>,
         <>
-          ₹450 + ₹300 + ₹150 comes to exactly{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹450</span> +{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹300</span> +{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹150</span> comes to exactly{" "}
           <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹900</span>. If it hadn&apos;t,
           Divisio would have blocked the save until the numbers matched the bill.
         </>,

@@ -12,7 +12,7 @@ export default function ExpenseCommentsPage() {
   return (
     <ProductPageTemplate
       category="Groups"
-      title={<>Ask about the <span style={{ color: "var(--brand)" }}>expense</span>, on the expense.</>}
+      title={<>Expense <span style={{ color: "var(--brand)" }}>comments</span>.</>}
       lead="A question about what a charge was for shouldn't need its own group chat message that nobody can find again later."
       problem={[
         "Something about an expense is unclear often enough to matter: what the ₹1,200 \"Misc\" entry actually covered, whether a person was supposed to be included in a split, or whether a claimed payment ever actually arrived. Today that question gets asked in a group chat, days or weeks after the expense was logged, disconnected from the entry it's actually about, and the answer, if it comes, lives there too, not next to the number it explains.",
@@ -26,6 +26,31 @@ export default function ExpenseCommentsPage() {
         { n: "4", title: "Flag it as disputed if needed", body: "If a comment is actually a disagreement, a mistaken amount, a wrongly included person, a repayment that never arrived, it can be marked as a flag, which adds a visible disputed marker without changing any numbers.", color: "var(--brand)", bg: "var(--brand-dim)" },
         { n: "5", title: "The flag posts to the activity feed too", body: "A disputed expense doesn't just sit quietly on its own page, it also shows up in the group's shared activity feed, so the whole group knows it's contested rather than silently assuming it's correct.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Resolve it however makes sense", body: "A participant still active in the group can edit the expense directly to fix it, or the group can agree informally and adjust elsewhere. Nothing requires approval or an admin to step in.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: '"Misc" entry, split three ways, now in question',
+        total: "1,200.00",
+        shares: [
+          { name: "Kabir", amount: "400.00" },
+          { name: "Arjun", amount: "400.00" },
+          { name: "Priya", amount: "400.00" },
+        ],
+      }}
+      example={[
+        <>
+          A <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,200</span> "Misc" entry,
+          split <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> ways at{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹400</span> each, confuses Priya.
+          Instead of a side message in a group chat, a comment on the expense itself asks what it covered, and the answer
+          lands right next to the number it explains.
+        </>,
+        <>
+          If one of those <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> people's
+          claimed <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹400</span> repayment
+          never actually arrives, the same thread lets it be flagged, which adds a visible marker and an activity feed
+          entry, no admin approval needed to resolve it.
+        </>,
       ]}
       details={[
         { title: "Open to every participant", body: "Commenting isn't limited to whoever added the expense. Anyone included in its split can leave a comment, the same group that can see the expense in the first place." },

@@ -12,7 +12,7 @@ export default function RealTimeBalancesPage() {
   return (
     <ProductPageTemplate
       category="Tracking"
-      title={<>Everyone sees the <span style={{ color: "var(--brand)" }}>same number</span>, instantly.</>}
+      title={<>Real-time <span style={{ color: "var(--brand)" }}>balances</span>.</>}
       lead="The moment someone logs an expense, every member's balance updates. No refreshing, no syncing, no one working off an old screenshot."
       problem={[
         "A balance that's out of date is worse than no balance at all, because it looks authoritative. Someone checks their phone, sees a number, and plans around it, not realizing a roommate added an expense twenty minutes ago that already changed what they owe.",
@@ -28,21 +28,23 @@ export default function RealTimeBalancesPage() {
       exampleHeading="Live balances, Goa Trip 2025"
       receipt={{
         billLabel: "Group balances after the latest expense",
-        total: "0.00",
+        total: "6,780.00",
         shares: [
-          { name: "You", amount: "2,150.00" },
-          { name: "Arjun", amount: "1,400.00" },
-          { name: "Priya", amount: "640.00" },
-          { name: "Rohan", amount: "950.00" },
-          { name: "Sneha", amount: "600.00" },
-          { name: "Dev", amount: "1,040.00" },
+          { name: "Meera (owed)", amount: "2,150.00" },
+          { name: "Arjun (owed)", amount: "1,400.00" },
+          { name: "Priya (owes)", amount: "640.00" },
+          { name: "Rohan (owes)", amount: "950.00" },
+          { name: "Sneha (owes)", amount: "600.00" },
+          { name: "Dev (owed)", amount: "1,040.00" },
         ],
       }}
       example={[
         <>
-          Six people on a trip, each with a different balance, positive for whoever&apos;s owed money, negative for
-          whoever owes. The instant any one of them logs a new expense, every other member&apos;s screen{" "}
-          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>updates on its own</span>,
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>6</span> people on a trip
+          splitting <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹6,780</span>,
+          each with a different balance, positive for whoever&apos;s owed money, negative for whoever owes. The instant
+          any one of them logs a new expense, the other <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>5</span> members&apos;
+          screens <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>update on their own</span>,
           nobody has to ask what changed.
         </>,
       ]}

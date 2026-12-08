@@ -12,7 +12,7 @@ export default function DebtSimplificationPage() {
   return (
     <ProductPageTemplate
       category="Settling up"
-      title={<>The fewest <span style={{ color: "var(--brand)" }}>payments</span> to settle everyone.</>}
+      title={<>Debt <span style={{ color: "var(--brand)" }}>simplification</span>.</>}
       lead="Most expense apps show who paid what and leave the math to you. Divisio works out the minimum number of transfers needed to clear every balance."
       problem={[
         "A group of ten people splitting expenses over a trip can end up with debts running in every direction, nine or ten separate IOUs criss-crossing the group. Settling that by hand usually means everyone paying everyone they owe individually, which is slow, easy to get wrong, and leaves several small transfers that could have cancelled each other out.",
@@ -27,22 +27,29 @@ export default function DebtSimplificationPage() {
         { n: "5", title: "Mark payments as done", body: "Once a transfer happens outside the app, UPI, cash, or a bank transfer, mark it settled and the balance clears for the whole group.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
       ]}
       exampleHeading="A worked example"
+      receipt={{
+        billLabel: "A ten-person trip, nine debts netted into three payments",
+        total: "4,650.00",
+        shares: [
+          { name: "Kabir pays Meera", amount: "1,800.00" },
+          { name: "Dev pays Priya", amount: "1,350.00" },
+          { name: "Arjun pays Priya", amount: "1,500.00" },
+        ],
+      }}
       example={[
         <>
-          A ten-person trip with nine separate debts running between members would normally take{" "}
+          A <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>10</span>-person trip with{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>9</span> separate debts running
+          between members would normally take{" "}
           <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>9 individual payments</span>{" "}
           to settle, everyone paying everyone they owe.
         </>,
         <>
-          Divisio nets those balances down and finds that the same group can clear fully in{" "}
+          Divisio nets those balances down and finds that the same group can clear all{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹4,650</span> in{" "}
           <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3 payments</span>, no
           more, no fewer. The group owes the same amounts either way, it just takes far less back-and-forth to get there.
         </>,
-      ]}
-      comparison={[
-        { label: "Payments for a 10-person group", manual: "Up to 45, if everyone pays everyone they owe", divisio: "As few as the math allows, often 3 to 9" },
-        { label: "Who works out the math", manual: "Whoever's willing to sit down with a calculator", divisio: "Calculated automatically, every time a balance changes" },
-        { label: "What happens when a balance changes", manual: "The whole settlement plan gets redone by hand", divisio: "The plan updates instantly for everyone" },
       ]}
       details={[
         { title: "Automatic, not manual", body: "The settlement plan recalculates itself every time an expense is added or edited. Nobody has to re-run the math." },

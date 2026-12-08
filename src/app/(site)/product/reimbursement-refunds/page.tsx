@@ -35,7 +35,7 @@ export default function ReimbursementRefundsPage() {
         billLabel: "Hotel stay, split 3 ways, one night refunded",
         total: "4,500.00",
         shares: [
-          { name: "You", amount: "1,500.00" },
+          { name: "Dev", amount: "1,500.00" },
           { name: "Arjun", amount: "1,500.00" },
           { name: "Priya", amount: "1,500.00" },
         ],
@@ -60,11 +60,6 @@ export default function ReimbursementRefundsPage() {
         { title: "Full or partial", body: "Reverse the entire expense or just part of it, like one night off a multi-night stay, the same way a payment can be full or partial." },
         { title: "Recalculates every share", body: "Whatever split type the original expense used, equal, exact, percentage, or itemized, every participant's share is recomputed from the corrected total automatically." },
         { title: "Nothing about the original is hidden", body: "The original amount and the refund both stay visible on the expense's history, exactly as they happened, for everyone in the split." },
-      ]}
-      comparison={[
-        { label: "A merchant refund arrives", manual: "Log a second expense or a negative entry to cancel part of the first", divisio: "Log the refund against the original bill directly" },
-        { label: "Keeping the group's numbers accurate", manual: "Balances quietly drift from what actually happened", divisio: "Every share recalculates from the corrected total" },
-        { label: "Tracking why a number changed", manual: "No link between the refund and the bill it corrects", divisio: "Both amounts stay on the same expense's history" },
       ]}
       related={[
         { label: "Record a Payment", href: "/product/record-a-payment", description: "A settle-up between people in the group, not money from outside it." },

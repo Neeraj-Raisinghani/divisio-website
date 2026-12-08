@@ -35,7 +35,7 @@ export default function AdjustmentSplitPage() {
         billLabel: "Dinner for 4, Arjun had extra drinks, Priya skipped dessert",
         total: "4,000.00",
         shares: [
-          { name: "You", amount: "1,000.00" },
+          { name: "Kabir", amount: "1,000.00" },
           { name: "Arjun", amount: "1,150.00" },
           { name: "Priya", amount: "900.00" },
           { name: "Dev", amount: "950.00" },
@@ -51,7 +51,7 @@ export default function AdjustmentSplitPage() {
         </>,
         <>
           That net <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>+₹50</span> is spread back
-          across you and Dev, so the bill still lands on exactly{" "}
+          across Kabir and Dev, so the bill still lands on exactly{" "}
           <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹4,000</span>, without anyone typing
           four separate totals from scratch.
         </>,
@@ -61,11 +61,6 @@ export default function AdjustmentSplitPage() {
         { title: "Adjust up or down", body: "Add a positive adjustment for someone who owes more, or a negative one for someone who owes less. Both work the same way, from the same control." },
         { title: "The remainder is never dropped", body: "Whatever an adjustment adds or removes is redistributed across the rest of the group, so the total always ties back to the actual bill." },
         { title: "Switch split types without starting over", body: "Change an expense from equal to adjustment, or back again, and Divisio recalculates from the current participant list instead of asking for everything to be re-entered." },
-      ]}
-      comparison={[
-        { label: "Fix one person's share", manual: "Recalculate everyone's total from scratch on paper", divisio: "Nudge just the one share, rest adjusts automatically" },
-        { label: "Keeping the total accurate", manual: "Easy to mistype a total that no longer matches the bill", divisio: "Locked to the actual bill amount, can't drift" },
-        { label: "Reviewing before sending", manual: "No single view of who owes what until it's all re-typed", divisio: "Every adjusted share shown side by side before saving" },
       ]}
       related={[
         { label: "Equal Split", href: "/product/equal-split", description: "The even baseline that adjustment split starts from." },

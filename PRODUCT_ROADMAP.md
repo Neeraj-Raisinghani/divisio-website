@@ -793,6 +793,15 @@ These are the questions worth answering to push Divisio past feature-parity thin
 
 ---
 
+### 64. Telegram Bot — Receipt Photo Upload — ✅ FINALIZED
+**Decided:** the bot accepts a photo of a bill/receipt sent as a message, in addition to free-text (#18). It reuses the same OCR/parsing pipeline already built for Expense Upload (#17) rather than building a second parser, pulling the amount (and merchant, where readable) off the image. From there it follows the exact same flow already specified for text: the bot shows a confirmation ("Logged ₹600 — Dinner, split 3 ways, confirm?") before finalizing, and falls back to a targeted follow-up question (per #18's parse-failure handling) if anything's unclear from the image, such as who to split it with.
+
+**Why this needed no new engineering decision:** the bot already has a working confirm-before-finalizing loop (#18) and the receipt-OCR pipeline already exists (#17) for the web app's Expense Upload. This is wiring the second into the first, not inventing new parsing logic.
+
+**Status:** ✅ Finalized.
+
+---
+
 ### 60. Slack Integration — ⬜ OPEN
 **Status:** Flagged by the founder as an upcoming channel, alongside the existing Telegram bot (#46). No spec has been written yet.
 

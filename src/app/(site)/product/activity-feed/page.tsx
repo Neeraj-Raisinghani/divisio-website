@@ -12,7 +12,7 @@ export default function ActivityFeedPage() {
   return (
     <ProductPageTemplate
       category="Groups"
-      title={<>Everything that <span style={{ color: "var(--brand)" }}>happened</span>, in order.</>}
+      title={<>Activity <span style={{ color: "var(--brand)" }}>feed</span>.</>}
       lead="Not an alert for one event, the whole timeline: every expense, every edit, every payment, every join, laid out chronologically for the group."
       problem={[
         "A notification tells you about the one thing that just happened. It doesn't tell you what happened last Tuesday, or whether that ₹2,000 payment someone mentioned actually got recorded, or whether an expense from the trip got edited after the fact. Reconstructing that picture from memory, or from a group chat scattered with unrelated messages, is exactly the kind of thing nobody actually does, so the group's shared history quietly stays nowhere.",
@@ -27,16 +27,34 @@ export default function ActivityFeedPage() {
         { n: "5", title: "Scroll back as far as the group goes", body: "The feed isn't limited to recent activity, it's the group's full chronological record, from the first expense logged to whatever happened an hour ago.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Scoped to active members", body: "Only members currently active in the group see new entries land. Leaving stops new entries from appearing, while everything from before stays untouched in personal history.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Dinner expense, logged then quietly edited",
+        total: "2,400.00",
+        shares: [
+          { name: "Original amount logged", amount: "2,000.00" },
+          { name: "Corrected to", amount: "2,400.00" },
+        ],
+      }}
+      example={[
+        <>
+          A group's balance looks off compared to last week. Instead of asking around, scrolling the feed shows
+          exactly what changed: Tuesday's dinner edited from <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,000</span> to{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,400</span>, and a payment Rahul recorded on Thursday.
+        </>,
+        <>
+          Both of those <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>2</span> entries
+          sit in the same chronological timeline as every one of the{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>4</span> event types, every
+          expense and every join, so the group never has to reconstruct what happened from memory or a scattered chat
+          thread.
+        </>,
+      ]}
       details={[
         { title: "Four event types, one timeline", body: "Expenses added, expenses edited, payments recorded, and members joining all write into the same chronological feed, instead of being scattered across separate screens." },
         { title: "Whole-group visibility", body: "Every active member sees the same feed, not a version filtered down to just the people involved in each individual entry." },
         { title: "A permanent record, not a dismissible alert", body: "Unlike a notification you clear and forget, the feed stays scrollable indefinitely, the group's actual history rather than a momentary ping." },
         { title: "Disputed expenses show up here too", body: "If an expense gets flagged, that shows as its own feed entry as well, so a contested charge is visible in the group's timeline instead of only on the expense itself." },
-      ]}
-      comparison={[
-        { label: "Finding out what happened last week", manual: "Scroll a group chat full of unrelated messages", divisio: "Scroll the feed, every event in order" },
-        { label: "Confirming a payment actually got recorded", manual: "Ask and hope someone remembers", divisio: "It's a feed entry the moment it's settled" },
-        { label: "Seeing who joined and when", manual: "Not tracked anywhere", divisio: "Logged as its own feed entry" },
       ]}
       related={[
         { label: "Notifications & Activity Feed", href: "/product/notifications", description: "The push and email alerts for a new event; this page covers the feed those alerts write into." },

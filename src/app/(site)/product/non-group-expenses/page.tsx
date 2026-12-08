@@ -12,7 +12,7 @@ export default function NonGroupExpensesPage() {
   return (
     <ProductPageTemplate
       category="Groups"
-      title={<>Not every split needs a <span style={{ color: "var(--brand)" }}>group</span>.</>}
+      title={<>Non-group <span style={{ color: "var(--brand)" }}>expenses</span>.</>}
       lead="A quick dinner, a one-off gift, a cab shared with someone you'll probably never split with again. Log it, split it, done."
       problem={[
         "Most apps force every expense through a group, even a single dinner split with a coworker you'll never log another bill with. Setting up a group for a cost that happens once means naming it, adding people to it, and leaving it sitting there afterward as dead weight in everyone's group list.",
@@ -26,6 +26,28 @@ export default function NonGroupExpensesPage() {
         { n: "4", title: "Balances show up where they belong", body: "Each person's share appears in your overall balance and in the friend ledger between you, right alongside anything you owe inside actual groups.", color: "var(--brand)", bg: "var(--brand-dim)" },
         { n: "5", title: "Move it into a group if it needs one", body: "Decide afterward that it really belongs to a trip or a flat, move it into an existing group or a brand-new one, and every participant is auto-added if they aren't already a member.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "The old entry stays as a breadcrumb", body: "The original non-group listing isn't deleted, it's marked Moved to [Group Name] with a link, so the history is never lost even though the live balance now lives in the group.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Cab split, no group created for it",
+        total: "280.00",
+        shares: [
+          { name: "Dev", amount: "140.00" },
+          { name: "Coworker", amount: "140.00" },
+        ],
+      }}
+      example={[
+        <>
+          A <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹280</span> cab shared
+          once with a coworker, <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹140</span> each,
+          gets logged without creating a group for it. Amount, split, done, no leftover container sitting in anyone's
+          group list afterward.
+        </>,
+        <>
+          If that same <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹280</span> expense,
+          split <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>2</span> ways,
+          later turns out to belong to a work trip, it can simply move into a group, auto-adding anyone involved.
+        </>,
       ]}
       details={[
         { title: "Full split methods, no group required", body: "Equal, exact, percent, and itemized splits all work the same whether or not the expense is inside a group." },

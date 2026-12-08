@@ -32,21 +32,24 @@ export default function PercentageSplitPage() {
         billLabel: "Rent, split by income share",
         total: "60,000.00",
         shares: [
-          { name: "You (60%)", amount: "36,000.00" },
+          { name: "Kabir (60%)", amount: "36,000.00" },
           { name: "Priya (40%)", amount: "24,000.00" },
         ],
       }}
       example={[
         <>
-          A couple agreed rent gets split{" "}
-          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>60/40</span>, roughly matching their
-          incomes. Instead of recalculating ₹36,000 and ₹24,000 by hand every month, the{" "}
-          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>percentage</span> is set once.
+          A couple agreed rent of <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹60,000</span> gets
+          split <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>60/40</span>, roughly
+          matching their incomes. Instead of recalculating{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹36,000</span> and{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹24,000</span> by hand
+          every month, the percentage is set once.
         </>,
         <>
-          If rent goes up next year, the same{" "}
-          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>60/40 ratio</span> applies to the new
-          total automatically, no re-deriving the rupee figures from scratch.
+          If rent goes up to <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹65,000</span> next
+          year, the same{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>60/40 ratio</span> applies
+          automatically, no re-deriving the rupee figures from scratch.
         </>,
       ]}
       details={[

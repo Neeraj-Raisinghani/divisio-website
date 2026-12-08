@@ -12,7 +12,7 @@ export default function SpendingInsightsPage() {
   return (
     <ProductPageTemplate
       category="Insights"
-      title={<>The <span style={{ color: "var(--brand)" }}>breakdown</span>, beyond the balance.</>}
+      title={<>Spending <span style={{ color: "var(--brand)" }}>insights</span>.</>}
       lead="A balance says who owes whom. It doesn't say where the money actually went. Spending insights fills in that other half."
       problem={[
         "A group's balance screen answers one question well: who pays whom to get to zero. It doesn't answer the questions that actually explain a month, like whether groceries or takeout ate the bigger share this time, whether this month cost more than last month, or which person on the trip quietly outspent everyone else. Getting those answers by hand means scrolling a list of expenses and adding things up in your head, so most people just never bother, and the pattern stays invisible even though every number needed to see it is already sitting in the ledger.",
@@ -27,16 +27,36 @@ export default function SpendingInsightsPage() {
         { n: "5", title: "Personal totals roll up across groups", body: "The same breakdown exists at the personal level too, aggregating every group and every non-group expense into one picture of where your own money goes.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Check it inside the Insights tab", body: "The breakdown lives inside the existing group and account dashboards, not a separate analytics screen to learn or a spreadsheet to export first.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "A trip group's spend this month, by category",
+        total: "18,600.00",
+        shares: [
+          { name: "Food & Drink (takeout)", amount: "7,400.00" },
+          { name: "Groceries", amount: "4,200.00" },
+          { name: "Travel & Transport", amount: "7,000.00" },
+        ],
+      }}
+      example={[
+        <>
+          A trip group's <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹18,600</span> balance
+          screen only says who owes whom. The Insights tab shows that{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹7,400</span> in takeout quietly
+          outpaced the <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹4,200</span> spent
+          on groceries this month, and that one person's spend was double everyone else's average.
+        </>,
+        <>
+          None of it was configured. Every one of those category figures, from the{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹7,000</span> in travel
+          to the rest of the <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹18,600</span> total,
+          was already sitting in the expenses already logged, recomputed the moment each one landed.
+        </>,
+      ]}
       details={[
         { title: "Category breakdown", body: "Every expense is tagged against a short, deliberately simple category list, auto-suggested from the title and overridable by hand, so the breakdown stays meaningful without forcing a choice between dozens of near-duplicate options." },
         { title: "Spend-over-time trend", body: "A month-over-month percentage shows whether spending is climbing or easing off, computed directly from logged expenses rather than estimated after the fact." },
         { title: "Per-person totals", body: "Top spender, biggest single expense, and average expense size are broken out for each group, separate from the who-owes-whom balance list." },
         { title: "Day-of-week and currency breakdowns", body: "For groups that log across multiple days or currencies, the same breakdown splits by day of week and by currency, so a multi-currency trip's spending is still legible." },
-      ]}
-      comparison={[
-        { label: "Seeing the category breakdown", manual: "Scroll the expense list and add it up by hand", divisio: "Computed automatically, updates with every new expense" },
-        { label: "Spotting an expensive month", manual: "Only obvious once the balance is already large", divisio: "A month-over-month trend flags it as it happens" },
-        { label: "Finding the top spender", manual: "Guesswork, or re-reading the whole list", divisio: "Shown directly in the group's Insights tab" },
       ]}
       related={[
         { label: "AI Insights", href: "/product/ai-insights", description: "A plain-language digest written on top of these same computed numbers." },

@@ -35,7 +35,7 @@ const detailColors = [
   { color: "var(--brand)", bg: "var(--brand-dim)" },
 ];
 
-function CountUp({ value, prefix = "", duration = 2400 }: { value: string; prefix?: string; duration?: number }) {
+export function CountUp({ value, prefix = "", duration = 2400 }: { value: string; prefix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState(() => formatLike(value, 0));
 
@@ -91,10 +91,10 @@ export type ProductDetail = { title: string; body: string };
 export type ProductFaqItem = { q: string; a: string };
 export type ProductStat = { value: string; label: string };
 export type ProductUseCase = { title: string; body: string };
-export type ComparisonRow = { label: string; manual: string; divisio: string };
 export type RelatedLink = { label: string; href: string; description?: string };
 export type ReceiptShare = { name: string; amount: string };
 export type ExampleReceipt = { billLabel: string; total: string; currency?: string; shares: ReceiptShare[] };
+export type ExampleStat = { label: string; value: string; prefix?: string };
 
 export type ProductPageTemplateProps = {
   category: string;
@@ -117,6 +117,7 @@ export type ProductPageTemplateProps = {
   exampleHeading?: string;
   example?: ReactNode[];
   receipt?: ExampleReceipt;
+  exampleStat?: ExampleStat;
 
   // 7. What's included
   detailsHeading?: string;
@@ -131,8 +132,6 @@ export type ProductPageTemplateProps = {
   edgeCases?: ProductDetail[];
 
   // 10. Comparison
-  comparisonHeading?: string;
-  comparison?: ComparisonRow[];
 
   // 11. Who it's for
   useCasesHeading?: string;
@@ -174,14 +173,13 @@ export default function ProductPageTemplate({
   exampleHeading = "A worked example",
   example = [],
   receipt,
+  exampleStat,
   detailsHeading = "What's included",
   details = [],
   validationHeading = "Built-in safeguards",
   validation = [],
   edgeCasesHeading = "Edge cases we've thought through",
   edgeCases = [],
-  comparisonHeading = "Doing this without Divisio",
-  comparison = [],
   useCasesHeading = "Who this is for",
   useCases = [],
   relatedHeading = "Related features",
@@ -211,7 +209,7 @@ export default function ProductPageTemplate({
                     fontWeight: "var(--font-weight-bold)",
                     letterSpacing: "-0.03em",
                     lineHeight: 1.06,
-                    maxWidth: 560,
+                    maxWidth: 900,
                     margin: "0 auto",
                   }}
                 >
@@ -302,10 +300,30 @@ export default function ProductPageTemplate({
       )}
 
       {/* 6. Worked example */}
-      {(receipt || example.length > 0) && (
+      {(receipt || exampleStat || example.length > 0) && (
         <section style={{ ...sectionPad, ...sectionPadTop, background: "var(--brand-dim)" }}>
           <div style={{ ...wrap, textAlign: "center" }}>
             <h2 style={h2Style}>{exampleHeading}</h2>
+
+            {exampleStat && (
+              <div style={{ margin: "0 auto var(--spacing-16)" }}>
+                <div style={{ fontSize: "var(--font-size-sm)", color: "var(--text-3)" }}>{exampleStat.label}</div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "clamp(44px, 7vw, 72px)",
+                    fontWeight: "var(--font-weight-bold)",
+                    letterSpacing: "-0.03em",
+                    lineHeight: 1,
+                    fontVariantNumeric: "tabular-nums",
+                    margin: "var(--spacing-3) 0 0",
+                    color: "var(--brand)",
+                  }}
+                >
+                  <CountUp value={exampleStat.value} prefix={exampleStat.prefix ?? ""} />
+                </div>
+              </div>
+            )}
 
             {receipt && (
               <div style={{ margin: "0 auto var(--spacing-16)" }}>
@@ -322,7 +340,7 @@ export default function ProductPageTemplate({
                     color: "var(--brand)",
                   }}
                 >
-                  <CountUp value={receipt.total} prefix={receipt.currency || "₹"} />
+                  <CountUp value={receipt.total} prefix={receipt.currency ?? "₹"} />
                 </div>
 
                 <div
@@ -349,7 +367,7 @@ export default function ProductPageTemplate({
                           fontVariantNumeric: "tabular-nums",
                         }}
                       >
-                        <CountUp value={s.amount} prefix={receipt.currency || "₹"} />
+                        <CountUp value={s.amount} prefix={receipt.currency ?? "₹"} />
                       </div>
                       <div style={{ fontSize: "var(--font-size-sm)", color: "var(--text-3)", marginTop: "var(--spacing-2)" }}>{s.name}</div>
                     </div>
@@ -358,9 +376,20 @@ export default function ProductPageTemplate({
               </div>
             )}
 
-            {example.map((paragraph, i) => (
-              <p key={i} style={{ ...pStyle, margin: `0 0 ${i < example.length - 1 ? "var(--spacing-5)" : "0"}`, textAlign: "center" }}>{paragraph}</p>
-            ))}
+            <div style={{ maxWidth: 680, margin: "0 auto" }}>
+              {example.map((paragraph, i) => (
+                <motion.p
+                  key={i}
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.5, delay: i * 0.15 }}
+                  style={{ ...pStyle, margin: `0 0 ${i < example.length - 1 ? "var(--spacing-5)" : "0"}`, textAlign: "center" }}
+                >
+                  {paragraph}
+                </motion.p>
+              ))}
+            </div>
           </div>
         </section>
       )}
@@ -534,35 +563,6 @@ export default function ProductPageTemplate({
                   <div style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", lineHeight: 1.65 }}>{e.body}</div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 10. Comparison */}
-      {comparison.length > 0 && (
-        <section style={{ ...sectionPad, ...sectionPadTop, background: "var(--surface-tan)" }}>
-          <div style={{ ...wrap, maxWidth: 680, margin: "0 auto" }}>
-            <h2 style={h2Style}>{comparisonHeading}</h2>
-            <div style={{ border: "1px solid var(--border)", borderRadius: "var(--radius-3)", overflow: "hidden" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "var(--font-size-sm)" }}>
-                <thead>
-                  <tr>
-                    <th style={{ textAlign: "left", padding: "var(--spacing-4) var(--spacing-5)", background: "var(--brand)", color: "var(--on-brand, #fff)", border: "1px solid var(--brand)" }}> </th>
-                    <th style={{ textAlign: "left", padding: "var(--spacing-4) var(--spacing-5)", background: "var(--brand)", color: "var(--on-brand, #fff)", border: "1px solid var(--brand)" }}>Manually</th>
-                    <th style={{ textAlign: "left", padding: "var(--spacing-4) var(--spacing-5)", background: "var(--brand)", color: "var(--on-brand, #fff)", border: "1px solid var(--brand)" }}>With Divisio</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparison.map((row) => (
-                    <tr key={row.label}>
-                      <td style={{ padding: "var(--spacing-4) var(--spacing-5)", border: "1px solid var(--border)", fontWeight: "var(--font-weight-medium)" }}>{row.label}</td>
-                      <td style={{ padding: "var(--spacing-4) var(--spacing-5)", border: "1px solid var(--border)", color: "var(--text-2)" }}>{row.manual}</td>
-                      <td style={{ padding: "var(--spacing-4) var(--spacing-5)", border: "1px solid var(--border)", color: "var(--text-2)" }}>{row.divisio}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </div>
           </div>
         </section>

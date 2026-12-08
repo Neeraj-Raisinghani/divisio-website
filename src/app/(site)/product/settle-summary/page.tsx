@@ -27,6 +27,15 @@ export default function SettleSummaryPage() {
         { n: "5", title: "Mark transfers as paid", body: "Once a transfer happens outside the app, mark it settled and the summary updates for everyone immediately.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
       ]}
       exampleHeading="A worked example"
+      receipt={{
+        billLabel: "A six-person Goa trip, nine debts netted into three transfers",
+        total: "2,950.00",
+        shares: [
+          { name: "Arjun pays Meera", amount: "1,400.00" },
+          { name: "Rohan pays Priya", amount: "950.00" },
+          { name: "Dev pays Sneha", amount: "600.00" },
+        ],
+      }}
       example={[
         <>
           A six-person Goa trip logs a month of shared expenses totalling{" "}
@@ -36,7 +45,9 @@ export default function SettleSummaryPage() {
         <>
           Divisio&apos;s settle summary nets all of it down to{" "}
           <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>three transfers</span>:
-          Arjun pays You ₹1,400, Rohan pays Priya ₹950, and Dev pays Sneha ₹600. Once those three happen, the whole
+          Arjun pays Meera <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,400</span>,
+          Rohan pays Priya <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹950</span>,
+          and Dev pays Sneha <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹600</span>. Once those three happen, the whole
           group is at ₹0.
         </>,
       ]}

@@ -12,7 +12,7 @@ export default function ExpenseUploadPage() {
   return (
     <ProductPageTemplate
       category="Logging"
-      title={<>Snap it, <span style={{ color: "var(--brand)" }}>don't type it</span>.</>}
+      title={<>Expense <span style={{ color: "var(--brand)" }}>upload</span>.</>}
       lead="A photo of the bill is usually faster than finding the total and typing it in by hand, especially mid-meal."
       problem={[
         "Typing in a total sounds trivial, but it's one more small bit of friction at the exact moment someone's deciding whether logging this expense is worth the effort right now. Multiply that by every bill on a trip and it adds up to expenses that just never get logged, which is the actual competitor here, not another app.",
@@ -26,6 +26,31 @@ export default function ExpenseUploadPage() {
         { n: "4", title: "Pick who's in", body: "Choose from the group, or add someone new on the spot by name, phone, or email; they're included the instant they're tagged.", color: "var(--brand)", bg: "var(--brand-dim)" },
         { n: "5", title: "Split it however it's owed", body: "Equal by default, or switch to exact, percentage, or itemized per line if the bill doesn't divide evenly.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Save, receipt attached", body: "The expense saves with the original photo attached, viewable by anyone in the split for as long as the expense exists.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Dinner bill read straight off the photo, split by item",
+        total: "1,460.00",
+        shares: [
+          { name: "Meera (steak)", amount: "520.00" },
+          { name: "Arjun (pasta)", amount: "380.00" },
+          { name: "Priya (salad + shared starter)", amount: "320.00" },
+          { name: "Dev (drinks + shared starter)", amount: "240.00" },
+        ],
+      }}
+      example={[
+        <>
+          A dinner bill for <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,460</span> arrives
+          mid-meal for a table of <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>4</span>. A
+          photo of it reads the total automatically, no typing required, and shows it next to the image for a quick
+          glance check instead of a blind trust.
+        </>,
+        <>
+          Splitting it per item across <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>4</span> people
+          is just as fast: the receipt stays visible while assigning each of the{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>4</span> shares to whoever
+          actually ordered it, instead of working from memory after the table's already been cleared.
+        </>,
       ]}
       details={[
         { title: "Faster than typing, most of the time", body: "A clear photo is usually quicker than finding the total on a cluttered bill and typing it in, especially mid-meal or mid-trip." },

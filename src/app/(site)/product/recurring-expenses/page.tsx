@@ -27,6 +27,31 @@ export default function RecurringExpensesPage() {
         { n: "5", title: "A departing participant pauses the series", body: "If anyone in it exits the group, the series pauses rather than silently continuing without them.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "A remaining member resumes or closes it", body: "Anyone still active can update the split and resume the series, or close it permanently.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Rent, same ₹18,000 expense, firing on its own each month",
+        total: "54,000.00",
+        shares: [
+          { name: "January", amount: "18,000.00" },
+          { name: "February", amount: "18,000.00" },
+          { name: "March", amount: "18,000.00" },
+        ],
+      }}
+      example={[
+        <>
+          Rent of <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹18,000</span> gets
+          set up once as a monthly recurring expense. No one has to re-enter it each of the{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> months, and no
+          one has to confirm it, on the first of the month, every time.
+        </>,
+        <>
+          By <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>March</span>, the{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> occurrences
+          already total <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹54,000</span>.
+          If a flatmate moves out mid-month, the series pauses automatically rather than quietly continuing to split
+          their share, until someone still active updates it and resumes.
+        </>,
+      ]}
       details={[
         { title: "No tap required each cycle", body: "A deliberate exception to the usual confirm-before-logging pattern. Recurring expenses fire on their own." },
         { title: "Keeps its original context", body: "Group or non-group, each recurrence stays wherever the first one was set up." },

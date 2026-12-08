@@ -32,7 +32,7 @@ export default function SplitByShares() {
         billLabel: "Family groceries, 2 shares each for two adults, 1 for the kid",
         total: "2,500.00",
         shares: [
-          { name: "You (2 shares)", amount: "1,000.00" },
+          { name: "Meera (2 shares)", amount: "1,000.00" },
           { name: "Partner (2 shares)", amount: "1,000.00" },
           { name: "Kid (1 share)", amount: "500.00" },
         ],

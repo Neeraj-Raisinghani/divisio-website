@@ -27,6 +27,30 @@ export default function AiInsightsPage() {
         { n: "5", title: "Get a periodic digest", body: "A short natural-language summary lands weekly or monthly, written on top of the same computed numbers above, so the pattern gets spelled out instead of needing to be spotted manually.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Non-group expenses count too", body: "A one-off dinner split with a friend outside any group still feeds into personal insights, so the picture isn't limited to formal groups alone.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "A group's spend last month, by category",
+        total: "28,400.00",
+        shares: [
+          { name: "Food & Drink", amount: "12,800.00" },
+          { name: "Travel", amount: "9,600.00" },
+          { name: "Rent", amount: "6,000.00" },
+        ],
+      }}
+      example={[
+        <>
+          A group spent <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹28,400</span> last
+          month, <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹12,800</span> of
+          it on food, <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹9,600</span> on
+          travel, and the rest on rent. The dashboard shows that split by category without anyone opening a spreadsheet.
+        </>,
+        <>
+          A short digest lands on top of those same <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹28,400</span> numbers:
+          food was up <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>20%</span> from
+          the month before, and one person is currently carrying most of the group's outstanding balance. The sentence describes
+          the data; it never invents it.
+        </>,
+      ]}
       details={[
         { title: "Numbers computed, never guessed", body: "Category totals, top spender, and trend percentages come from direct computation over the ledger. A model is never asked to produce a figure, only to describe one that already exists." },
         { title: "Group and personal, both covered", body: "Group-level insights (biggest expense, who's carrying the most balance) sit alongside personal ones (who you've spent the most with, lifetime totals settled) in the same dashboard." },

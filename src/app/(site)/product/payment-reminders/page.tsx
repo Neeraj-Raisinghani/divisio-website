@@ -27,16 +27,33 @@ export default function PaymentRemindersPage() {
         { n: "5", title: "It leads straight to settling", body: "Whoever receives the reminder can go directly into recording their payment from it, instead of a separate trip to find the right balance.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Turn it off for a specific balance", body: "Don't want to keep nudging about one particular amount? Switch that reminder off without affecting any other balance in the group.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Rent balance, nudged two different ways",
+        total: "12,000.00",
+        shares: [
+          { name: "Automatic reminder, every 30 days", amount: "12,000.00" },
+          { name: "Manual \"Send Reminder\", anytime", amount: "12,000.00" },
+        ],
+      }}
+      example={[
+        <>
+          A flatmate's <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹12,000</span> rent
+          balance sits open past the <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>30</span>-day
+          monthly cycle. A reminder fires on its own, naming the current amount, no one has to bring it up at dinner.
+        </>,
+        <>
+          A trip group has scattered back to their own cities. Rather than wait out the rest of the{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>30</span>-day cycle, a
+          manual "Send Reminder" goes out for the same <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹12,000</span> balance
+          the moment it's convenient to settle up.
+        </>,
+      ]}
       details={[
         { title: "Automatic, every month", body: "A balance that's still open gets a reminder sent on its own monthly cycle, no action needed to keep it from being forgotten." },
         { title: "Manual, anytime", body: "A \"Send Reminder\" button is available whenever you don't want to wait, whether that's the day after an expense or right before you're about to leave a group." },
         { title: "Always the current amount", body: "A reminder reflects the live balance at the time it's sent, so a partial payment made since the last reminder is already accounted for." },
         { title: "Switch off per balance", body: "Turning off reminders for one balance doesn't touch reminders for anything else you're owed, in that group or any other." },
-      ]}
-      comparison={[
-        { label: "Nudging someone who owes you", manual: "Ask directly, or let it ride and hope it gets paid", divisio: "A reminder goes out automatically, or on demand" },
-        { label: "Keeping track of who still owes what", manual: "Easy to lose track across several groups and friends", divisio: "Each open balance gets its own monthly reminder cycle" },
-        { label: "Following up right before you leave a group", manual: "No built-in way to nudge people on your way out", divisio: "Send Reminder is available from the pre-exit screen" },
       ]}
       useCases={[
         { title: "Flatmates splitting recurring bills", body: "Keeps a monthly rent or utility balance from quietly going unpaid across a whole household." },

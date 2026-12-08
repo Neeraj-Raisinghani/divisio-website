@@ -27,6 +27,32 @@ export default function AddExpensePage() {
         { n: "5", title: "Mark it recurring or backdate it", body: "Toggle a repeat schedule for rent or subscriptions, or set the date to any point in the past for catching up after a trip.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Save, and balances update instantly", body: "The moment it's saved, every participant's balance updates for everyone in the group, no refreshing and no waiting on anyone else to confirm it.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Dinner split three ways, one person had just a drink",
+        total: "900.00",
+        shares: [
+          { name: "Meera", amount: "350.00" },
+          { name: "Arjun", amount: "350.00" },
+          { name: "Priya", amount: "200.00" },
+        ],
+      }}
+      example={[
+        <>
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> friends split a{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹900</span> dinner at{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹300</span> each.
+          Typing the amount and tagging the other two takes under ten seconds, equal split applied by default.
+        </>,
+        <>
+          One of them only had a drink, not the main course. Switching to exact amounts turns the even{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹300</span> share
+          into <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹200</span>,
+          with the other two absorbing the difference at{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹350</span> each, one
+          more tap, no separate screen, no restarting the entry.
+        </>,
+      ]}
       details={[
         { title: "Category auto-suggestion", body: "The title is matched against a keyword list first (\"dinner\" to Food & Drink, \"uber\" to Travel) and only falls back to AI for titles that don't match anything confidently. A manual override is always available." },
         { title: "Any split method, same screen", body: "Equal, exact amounts, percentages, or itemized per line, all chosen from the same add-expense flow, not a separate page per split type." },

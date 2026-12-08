@@ -12,7 +12,7 @@ export default function GroupManagementPage() {
   return (
     <ProductPageTemplate
       category="Organizing"
-      title={<>A group for every <span style={{ color: "var(--brand)" }}>context</span>.</>}
+      title={<>Group <span style={{ color: "var(--brand)" }}>management</span>.</>}
       lead="A Goa trip, a flat, a college friend circle, a work lunch group. Each one gets its own space, its own history, and its own settlement state."
       problem={[
         "Shared expenses rarely belong to just one context. A flatmate might also be on a trip with some of the same people and in a separate work lunch group with none of them, and mixing those expenses together makes it impossible to tell what belongs where or who actually owes what in each one.",
@@ -25,6 +25,30 @@ export default function GroupManagementPage() {
         { n: "3", title: "Log expenses as they happen", body: "Every expense is recorded against that group alone, searchable later and never mixed with any other group's history.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
         { n: "4", title: "Edit or manage members anytime", body: "Fix a mistaken expense, or add and remove members as the group changes, balances recalculate automatically either way.", color: "var(--brand)", bg: "var(--brand-dim)" },
         { n: "5", title: "Archive when it's done", body: "Once a trip or project wraps, archive the group. The full history stays intact and searchable, it just stops cluttering the active list.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Same person, same day, 3 separate groups",
+        total: "3",
+        currency: "",
+        shares: [
+          { name: "Flatmates", amount: "1" },
+          { name: "Goa Trip 2025", amount: "1" },
+          { name: "Work Lunch Club", amount: "1" },
+        ],
+      }}
+      example={[
+        <>
+          The same person is a flatmate in 1 group, on a trip with 2 of those flatmates in a 2nd group, and in a
+          separate work lunch group with neither in a <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3rd</span>.{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> groups,{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> separate balances, nothing bleeds into another.
+        </>,
+        <>
+          Once the trip wraps, that <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>1</span> group
+          gets archived. Its full expense history stays searchable, it just stops cluttering the active list alongside
+          the other <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>2</span>.
+        </>,
       ]}
       details={[
         { title: "Unlimited groups", body: "Create as many groups as actually reflect your life, a trip, a flat, a team. There's no per-group limit." },

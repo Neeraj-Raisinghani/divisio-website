@@ -27,6 +27,28 @@ export default function ExpenseEditHistoryPage() {
         { n: "5", title: "The whole group sees it inline", body: "History sits directly on the expense itself, not buried in a separate activity log somewhere else in the app.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Someone who left loses edit rights", body: "If a participant exits the group, they can no longer touch that expense going forward; everything they changed before stays exactly as recorded.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Dinner expense, checked against its own edit history",
+        total: "2,200.00",
+        shares: [
+          { name: "Kabir logged it at ₹1,800", amount: "1,800.00" },
+          { name: "Meera corrected it to ₹2,200", amount: "2,200.00" },
+        ],
+      }}
+      example={[
+        <>
+          Kabir logs dinner at <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,800</span>. Meera notices a
+          missed item and corrects it to <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,200</span>. The
+          old figure stays visible right next to the new one, nothing quietly overwritten.
+        </>,
+        <>
+          Kabir, who isn't in the split anymore, checks the expense's history and sees exactly who turned{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,800</span> into{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,200</span>, and when,
+          without a separate activity log to go dig through.
+        </>,
+      ]}
       details={[
         { title: "Append-only, always", body: "A past history entry can never be edited or deleted, only added to. That's what makes the record actually trustworthy." },
         { title: "Old value next to new", body: "An edit shows both numbers side by side rather than only the final one. No guessing what changed." },
@@ -42,7 +64,7 @@ export default function ExpenseEditHistoryPage() {
         { q: "Can an old entry in the history be deleted?", a: "No. The history is append-only; a past entry can never be edited or removed, only added to by a new entry on top of it." },
         { q: "Who's allowed to edit an expense after it's logged?", a: "Anyone who was included in that expense's split, not only the person who originally added it." },
         { q: "What happens if someone leaves the group after editing an expense?", a: "Everything they changed before they left stays exactly as recorded. They just can't make any further edits to it going forward." },
-        { q: "Does editing an expense notify anyone?", a: "The change shows up directly on the expense itself, visible to everyone in the split, rather than as a separate notification to track down." },
+        { q: "Does editing an expense notify anyone?", a: "Yes. Everyone in the split gets notified when an expense is edited, and the change also shows up directly on the expense itself, so nobody has to go dig for it separately." },
         { q: "Is the edit history visible to the whole group or just the people in the split?", a: "It's visible to everyone included in that expense's split, inline on the expense itself." },
         { q: "Can I see exactly what an amount used to be before an edit?", a: "Yes. Each history entry shows the old value next to the new one, rather than only the final number." },
         { q: "Does changing the split type count as an edit too?", a: "Yes. Changing the amount, the participants, or the split type all get recorded the same way, as a new entry in that expense's history." },

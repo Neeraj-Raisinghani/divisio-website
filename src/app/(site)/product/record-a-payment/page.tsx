@@ -27,6 +27,29 @@ export default function RecordAPaymentPage() {
         { n: "5", title: "Attach proof if you want to", body: "Add a screenshot of the payment as optional supporting evidence. It's never required: the record stands on its own either way.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Balance updates for everyone instantly", body: "The moment it's recorded, the new balance is visible to everyone involved, in the group history and in the person-to-person ledger.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Flatmate balance, partially settled by UPI",
+        total: "4,200.00",
+        shares: [
+          { name: "Paid this week", amount: "2,000.00" },
+          { name: "Still open", amount: "2,200.00" },
+        ],
+      }}
+      example={[
+        <>
+          A flatmate owes <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹4,200</span> across
+          rent and a few shared bills. They pay back <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,000</span> this
+          week by UPI. The settle screen records exactly that, and the remaining{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,200</span> stays correctly open.
+        </>,
+        <>
+          No wizard, no separate adjustment step. The{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,000</span> payment
+          and the <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,200</span> left
+          open are both part of the same single number, recalculated the instant a partial payment lands.
+        </>,
+      ]}
       details={[
         { title: "Full or partial, your call", body: "Settle the whole amount in one tap, or record just what was actually paid. The remaining balance is always recalculated, never assumed to be zero." },
         { title: "Every payment method, one screen", body: "UPI, bank transfer, or a plain mark-as-paid for cash. The payer sees whatever the recipient has configured, with copy buttons for the details." },

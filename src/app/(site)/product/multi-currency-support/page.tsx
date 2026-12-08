@@ -12,7 +12,7 @@ export default function MultiCurrencyPage() {
   return (
     <ProductPageTemplate
       category="Groups"
-      title={<>Any currency, <span style={{ color: "var(--brand)" }}>one balance</span>.</>}
+      title={<>Multi-currency <span style={{ color: "var(--brand)" }}>support</span>.</>}
       lead="Spend in whatever currency the bill actually arrived in. Divisio converts and nets it all into one number per group."
       problem={[
         "A trip across three countries means expenses land in three different currencies, and most apps either force everyone to convert manually or apply today's exchange rate to a payment made weeks ago, silently inflating or shrinking what's actually owed. Nobody notices until the final settle-up looks wrong and nobody can explain why.",
@@ -38,14 +38,18 @@ export default function MultiCurrencyPage() {
       }}
       example={[
         <>
-          A $10 expense entered when the rate was 90, and a $19 expense entered when the rate was 95, convert and{" "}
-          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>sum individually</span> to{" "}
+          A <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>$10</span> expense
+          entered at a rate of <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>90</span>,
+          and a <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>$19</span> expense
+          entered at a rate of <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>95</span>,
+          convert and <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>sum individually</span> to{" "}
           <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,705</span>.
         </>,
         <>
           That&apos;s not the same as adding{" "}
           <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>$10 and $19</span>{" "}
-          and applying one later settlement-day rate, which would silently create or destroy value depending on how
+          to get <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>$29</span> and
+          applying one later settlement-day rate, which would silently create or destroy value depending on how
           rates moved in between.
         </>,
       ]}

@@ -12,7 +12,7 @@ export default function GhostMemberInvitesPage() {
   return (
     <ProductPageTemplate
       category="Groups"
-      title={<>Split with them <span style={{ color: "var(--brand)" }}>before</span> they sign up.</>}
+      title={<>Ghost member <span style={{ color: "var(--brand)" }}>invites</span>.</>}
       lead="Add a friend to an expense the moment the bill happens. Their account can come later, their share doesn't wait for it."
       problem={[
         "Most splitting apps make everyone install the app and create an account before a single bill can be split fairly, which means the person adding the expense either fronts the whole thing themselves or sends an awkward message asking everyone to sign up first, just so the math can start.",
@@ -26,6 +26,33 @@ export default function GhostMemberInvitesPage() {
         { n: "4", title: "They sign up with that exact email", body: "Claiming the invite only works with the email address it was sent to, so there's no ambiguity about which account the history belongs to.", color: "var(--brand)", bg: "var(--brand-dim)" },
         { n: "5", title: "The Inactive badge clears", body: "The moment they create the account, every expense they were already part of shows up waiting for them, with nothing to re-enter and nothing to reconcile.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Everyone's friend lists update together", body: "They and every other current member of the group are added to each other's friend lists at the same time, not one pairwise connection at a time.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Dinner split, one friend invited by phone alone",
+        total: "1,600.00",
+        shares: [
+          { name: "Meera", amount: "400.00" },
+          { name: "Arjun", amount: "400.00" },
+          { name: "Priya", amount: "400.00" },
+          { name: "Ravi (Inactive)", amount: "400.00" },
+        ],
+      }}
+      example={[
+        <>
+          A friend joins a <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,600</span> dinner
+          split across <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>4</span> people
+          by phone number alone, no account yet. Their{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹400</span> share starts accruing
+          the moment the bill is logged, and an email goes out naming what they owe and to whom.
+        </>,
+        <>
+          Weeks later, they sign up with that exact email. Their{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹400</span> share and every other
+          expense they were already part of is sitting there waiting, nothing to re-enter, and they're added to all{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> other members'
+          friend lists at once.
+        </>,
       ]}
       details={[
         { title: "Balances start from day one", body: "Nothing waits on a signup. The share is recorded the moment the expense is split, and it's already correct by the time they claim it." },

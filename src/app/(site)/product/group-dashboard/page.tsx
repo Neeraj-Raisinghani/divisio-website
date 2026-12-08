@@ -12,7 +12,7 @@ export default function GroupDashboardPage() {
   return (
     <ProductPageTemplate
       category="Balances"
-      title={<>Five numbers that <span style={{ color: "var(--brand)" }}>actually</span> matter.</>}
+      title={<>Group <span style={{ color: "var(--brand)" }}>dashboard</span>.</>}
       lead="Open any group and see exactly where it stands, nothing buried, nothing you have to go dig for."
       problem={[
         "A lot of dashboards fill the screen with every stat they can compute, top spender, category breakdown, spending trend, day-of-week patterns, because more numbers feel like more value. Most of it answers questions nobody actually has the moment they open a group.",
@@ -26,6 +26,30 @@ export default function GroupDashboardPage() {
         { n: "4", title: "Total spent, all-time", body: "Scale and context for the group: how much has actually moved through it since it started.", color: "var(--brand)", bg: "var(--brand-dim)" },
         { n: "5", title: "Most recent activity", body: "A quick signal for a group that's gone quiet, so a stale group doesn't sit forgotten without anyone noticing.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Everything else lives in Insights instead", body: "Top spender, category breakdown, and trend percentages are genuinely useful, just not decision-driving, so they're a tab away rather than competing for space here.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "A ten-person trip, filtered to who you actually owe",
+        total: "2,990.00",
+        shares: [
+          { name: "Arjun", amount: "1,200.00" },
+          { name: "Priya", amount: "850.00" },
+          { name: "Dev", amount: "940.00" },
+        ],
+      }}
+      example={[
+        <>
+          A <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>10</span>-person trip
+          group, owing <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,990</span> in
+          total, only has <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> people
+          you actually owe money to. The dashboard shows just those 3 relationships, not a full matrix against all 9
+          other members.
+        </>,
+        <>
+          A quiet flat-sharing group that hasn't logged anything in{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> weeks shows its
+          last activity right there, an obvious signal instead of a group that's silently gone stale.
+        </>,
       ]}
       details={[
         { title: "Filtered, not a full matrix", body: "In a ten-person group, if you only owe three of the other nine, only those three relationships show up for you, nothing else." },

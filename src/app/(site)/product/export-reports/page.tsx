@@ -27,6 +27,31 @@ export default function ExportReportsPage() {
         { n: "5", title: "Overall summary tab", body: "Top-line numbers for the whole group: total spent, total settled, and the headline figures someone skimming the file would want first.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Download and share freely", body: "The file is a standard Excel workbook. Forward it, archive it, or open it in any spreadsheet tool, it isn't locked to Divisio.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "One trip, exported as a three-tab workbook",
+        total: "42,500.00",
+        shares: [
+          { name: "Group Balance tab: outstanding", amount: "6,200.00" },
+          { name: "Friends tab: owed to Priya", amount: "3,100.00" },
+          { name: "Summary tab: total spent", amount: "42,500.00" },
+        ],
+      }}
+      example={[
+        <>
+          Any member of the trip group, not just whoever created it, opens the group menu and taps Export. All{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> tabs of the
+          workbook generate on the spot and download straight to their device, no email, no waiting, no asking the
+          creator to do it for them.
+        </>,
+        <>
+          The trip's <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹42,500</span> total
+          spend, the <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹6,200</span> still
+          outstanding, and what each person owes are all already sitting across those{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3</span> tabs, no app
+          required to open it, just Excel, Google Sheets, or any spreadsheet tool.
+        </>,
+      ]}
       details={[
         { title: "Group Balance tab", body: "Every member's net position in the group, matching exactly what the in-app balance view shows at the moment of export." },
         { title: "Friends tab", body: "Breaks the same balances down person to person, so it's clear exactly who owes whom, rather than a single net figure per member." },

@@ -27,6 +27,31 @@ export default function FullAccountExportPage() {
         { n: "5", title: "Download the file directly", body: "It's a direct download, not an email attachment sent somewhere else. The copy stays in your own hands.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Then delete the account if ready", body: "Deletion flips the account to Inactive rather than erasing it outright, since other members still rely on the shared history. Exporting first means a personal copy exists either way.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
       ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "A closing account, pulled into one download",
+        total: "12",
+        currency: "",
+        shares: [
+          { name: "Groups exported", amount: "12" },
+          { name: "Years of history", amount: "6" },
+          { name: "Files produced", amount: "1" },
+        ],
+      }}
+      example={[
+        <>
+          Someone who's split expenses across <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>12</span> groups
+          over <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>6</span> years decides to close their
+          account. <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>1</span> download pulls every group,
+          plus every non-group expense, into a single file instead of exporting each one separately.
+        </>,
+        <>
+          The account then flips to Inactive rather than vanishing outright, since the history still matters to
+          everyone else across those <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>12</span> groups,
+          but a personal copy of all <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>6</span> years
+          already exists either way.
+        </>,
+      ]}
       details={[
         { title: "Every group, one file", body: "Covers every group the account has ever belonged to, in a single export, instead of requiring a separate download per group." },
         { title: "Non-group expenses included", body: "One-off expenses logged outside any formal group are pulled into the same export, so nothing personal gets left behind." },

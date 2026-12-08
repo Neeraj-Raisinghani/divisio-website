@@ -32,7 +32,7 @@ export default function EqualSplitPage() {
         billLabel: "Dinner, split 3 ways",
         total: "1,000.00",
         shares: [
-          { name: "You", amount: "333.33" },
+          { name: "Meera", amount: "333.33" },
           { name: "Arjun", amount: "333.33" },
           { name: "Priya", amount: "333.34" },
         ],

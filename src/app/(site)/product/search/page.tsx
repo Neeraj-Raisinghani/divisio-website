@@ -12,7 +12,7 @@ export default function SearchPage() {
   return (
     <ProductPageTemplate
       category="Insights"
-      title={<>Find anything, <span style={{ color: "var(--brand)" }}>instantly</span>.</>}
+      title={<><span style={{ color: "var(--brand)" }}>Search</span>.</>}
       lead="Every expense, group, friend, and amount, searchable the moment you start typing."
       problem={[
         "Most expense apps bury the one bill you're trying to find behind a group you half-remember and a date you don't. You end up scrolling through months of history for something that should take three keystrokes, and if you don't remember which group it was in, there's often no way to search across all of them at once.",
@@ -26,6 +26,29 @@ export default function SearchPage() {
         { n: "4", title: "Search spans everything", body: "Expenses, groups, friends, and amounts all show up in the same list, not four separate search boxes to try one at a time.", color: "var(--brand)", bg: "var(--brand-dim)" },
         { n: "5", title: "Pick the result you meant", body: "Matches are grouped clearly enough that the right one stands out, even if a name or amount appears in more than one group.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
         { n: "6", title: "Land on the exact expense", body: "Selecting a result opens that expense's detail view directly, rather than only the group it lives in. No extra scrolling to find it from there.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+      ]}
+      exampleHeading="A worked example"
+      receipt={{
+        billLabel: "Cab shared with Priya, found by amount alone",
+        total: "340.00",
+        shares: [
+          { name: "Kabir", amount: "170.00" },
+          { name: "Priya", amount: "170.00" },
+        ],
+      }}
+      example={[
+        <>
+          Kabir remembers a cab cost around <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹340</span>, split{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>2</span> ways, but not
+          which group or who it was with. Typing "340" surfaces it instantly, no need to scroll through groups
+          guessing which one it lives in.
+        </>,
+        <>
+          Selecting that <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹340</span> result,
+          split <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>2</span> ways,
+          opens the expense itself, not the group's full history. One keystroke sequence, straight to the thing he
+          was actually looking for.
+        </>,
       ]}
       details={[
         { title: "Searches everything at once", body: "Expenses, groups, friends, and amounts are all part of the same search, not separate tools. One box covers the whole account." },

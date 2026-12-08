@@ -39,7 +39,15 @@ export default function ItemizedSplitPage() {
         ],
       }}
       example={[
-        "Asha ordered a steak, Rohit a salad, and Meera a pasta, and the three of them split a starter between them. Instead of dividing the ₹2,460 total three ways, each item is assigned to whoever ordered it, the shared starter splits evenly across all three, and tax plus tip are spread proportionally based on what each person actually ordered.",
+        <>
+          Asha ordered a steak, Rohit a salad, and Meera a pasta, and the three of them split a starter between
+          them. Instead of dividing the <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹2,460</span> total
+          three ways, each item is assigned to whoever ordered it, the shared starter splits evenly across all three,
+          and tax plus tip are spread proportionally, landing Asha at{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹1,040</span>, Meera
+          at <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹740</span>, and
+          Rohit at <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>₹680</span>.
+        </>,
       ]}
       details={[
         { title: "Item-by-item assignment", body: "Each line on the receipt is assigned to one or more people, instead of the whole bill being divided evenly." },
