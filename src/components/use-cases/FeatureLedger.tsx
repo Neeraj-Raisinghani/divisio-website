@@ -27,7 +27,7 @@ const ITEMS: Item[] = [
   {
     no: "02",
     label: "Itemized bills",
-    title: "Assign each item, not just the total",
+    title: "Assign each item, line by line",
     description:
       "Pizza for two, a burger for one, drinks for the table. Tax and tip split proportionally to what each person actually ordered that night.",
   },

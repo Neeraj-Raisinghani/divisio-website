@@ -28,7 +28,7 @@ const items = [
   {
     icon: CalendarAdd02Icon,
     title: "Backfill the expense you forgot last week",
-    description: "Log an expense for any past date, not just now. Nothing has to happen that exact moment, too.",
+    description: "Log an expense for any past date. Nothing has to happen that exact moment, too.",
   },
 ];
 
@@ -57,19 +57,6 @@ export default function LoggingCapabilitiesSection() {
           }}
         >
           <div style={{ textAlign: "center", maxWidth: 640, margin: "0 auto var(--spacing-20)", padding: "0 var(--spacing-12)", boxSizing: "border-box" }}>
-            <span
-              style={{
-                display: "block",
-                fontSize: "var(--font-size-xs)",
-                fontWeight: "var(--font-weight-semibold)",
-                color: "var(--brand-strong)",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                marginBottom: "var(--spacing-10)",
-              }}
-            >
-              Logging capabilities
-            </span>
             <h2
               style={{
                 fontFamily: "var(--font-display)",

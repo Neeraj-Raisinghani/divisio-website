@@ -89,6 +89,7 @@
   /* ── Semantic tokens mapped from scale ── */
   --bg:        #FFFAF3;
   --surface:   var(--color-primary-50);
+  --surface-tan: #F2EBDD;
   --surface-2: var(--color-primary-200);
   --border:    var(--color-primary-300);
   --text:      var(--color-primary-900);

@@ -769,6 +769,7 @@ function TabSection({ tab, index, showIndex = true }: { tab: TabData; index: num
                     ref={(el) => {
                       accentRefs.current[i] = el;
                     }}
+                    style={{ transform: open ? "scaleY(1)" : "scaleY(0)" }}
                   />
                   <button type="button" className="use-cases-tabs-scenario-q" onClick={() => setActiveScenario(i)}>
                     {s.title}
@@ -858,7 +859,7 @@ function TabSwitcher({ tabs }: { tabs: TabData[] }) {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="use-cases-tabs">
+    <div className="use-cases-tabs use-cases-tabs--switcher">
       <div className="use-cases-tabs-bar" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}>
         {tabs.map((t, i) => (
           <button
@@ -874,9 +875,14 @@ function TabSwitcher({ tabs }: { tabs: TabData[] }) {
         ))}
       </div>
 
-      <TabSection tab={tabs[activeTab]} index={activeTab} showIndex={false} />
+      <TabSection tab={tabs[activeTab]} index={0} showIndex={false} />
 
       <style>{SHARED_STYLES}</style>
+      <style>{`
+        .use-cases-tabs--switcher .use-cases-tabs-visual {
+          border-radius: 0;
+        }
+      `}</style>
     </div>
   );
 }

@@ -40,6 +40,8 @@ Each task includes: what needs to be done, exactly how to do it, and why it matt
 | 30 | Logging Capabilities Section — Replace Image | ⬜ Not started | `src/components/product/LoggingCapabilitiesSection.tsx` currently uses `/divisio.png` at a fixed 4:3 (`aspectRatio: "4 / 3"`) aspect ratio. User is planning to swap it for a new image. See section 30 for the exact spec to follow. |
 | 31 | "Find Your Way Around" Cards — Replace Placeholder Images | ⬜ Not started | `src/components/product/SubPagesSection.tsx`'s `ChromaGrid` feature cards (product page). All 20 features use a seeded `picsum.photos` placeholder (same approach as section 29's `UseCasesTabs.tsx`). User will swap in real images later. See section 31 for the exact spec to follow. |
 | 32 | Run the Whole Site Through the Anti-Slop Skill | ⬜ Not started | Every page needs a pass through the `design-taste-frontend` (anti-slop) skill to catch generic/templated patterns site-wide, not just section by section. See section 32. |
+| 33 | Slack Integration | ⬜ Not started | User flagged Slack as an upcoming channel alongside the existing Telegram bot (both on the **app**, not this website). No spec yet — scope, auth, and feature parity with the Telegram bot to be decided before any site copy or product page is written. |
+| 34 | Sub-Product Page Template — Replace Placeholder Image | ⬜ Not started | `src/components/product/ProductPageTemplate.tsx` currently renders the shared `AppScreenshot` placeholder in its 16:9 image section (section 2 of 18) on every page built from the template. User will change this image later. |
 
 **Legend:** ✅ Done · 🟡 Partially done · ⏸️ Needs confirmation/decision · ⬜ Not started · 🔁 Ongoing · 🚫 Blocked
 

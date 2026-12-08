@@ -92,10 +92,8 @@ function CardContent({ s }: { s: (typeof scenarios)[number] }) {
     <div style={{ textAlign: "center" }}>
       <div
         style={{
-          fontSize: "var(--font-size-xs)",
+          fontSize: "var(--font-size-sm)",
           color: "var(--text-3)",
-          textTransform: "uppercase",
-          letterSpacing: "0.05em",
           marginBottom: "var(--spacing-4)",
         }}
       >

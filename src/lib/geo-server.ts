@@ -2,6 +2,10 @@ type IpLocation = {
   city?: string;
   region?: string;
   country?: string;
+  postal?: string;
+  latitude?: number;
+  longitude?: number;
+  isp?: string;
 };
 
 const LOCAL_IPS = ["127.0.0.1", "::1"];
@@ -19,6 +23,10 @@ export async function getLocationFromIp(ip: string | null): Promise<IpLocation |
       city: data.city,
       region: data.region,
       country: data.country_name,
+      postal: data.postal,
+      latitude: data.latitude,
+      longitude: data.longitude,
+      isp: data.org,
     };
   } catch {
     return null;

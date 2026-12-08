@@ -1,57 +1,57 @@
 import type { Metadata } from "next";
+import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 
 export const metadata: Metadata = {
   title: "Flexible Splits",
-  description: "Split expenses equally, by exact amount, percentage, or shares. Divisio handles every real-world split scenario without workarounds.",
+  description: "Split expenses equally, by exact amount, percentage, shares, or line item. Divisio handles every real-world split scenario without workarounds.",
   alternates: { canonical: "https://divisio.in/product/flexible-splits" },
-  openGraph: { title: "Flexible Splits | Divisio", description: "Equal, exact, percentage, or share-based splits. Every scenario covered.", url: "https://divisio.in/product/flexible-splits" },
+  openGraph: { title: "Flexible Splits | Divisio", description: "Equal, exact, percentage, shares, adjustment, or itemized. Every scenario covered.", url: "https://divisio.in/product/flexible-splits" },
 };
-
-const wrap: React.CSSProperties = { maxWidth: "var(--container-width)", margin: "0 auto", padding: "0 var(--spacing-12)", boxSizing: "content-box" };
-
-const splits = [
-  { label: "Equal", desc: "Everyone pays the same amount. The default for most situations.", example: "₹1,200 dinner, 4 people → ₹300 each", color: "var(--color-blue-500)", bg: "var(--color-blue-100)", border: "var(--color-blue-200)" },
-  { label: "Exact amounts", desc: "You specify each person's exact share. No rounding, no assumptions.", example: "You had the thali (₹280), your friend had the biryani (₹420)", color: "var(--color-green-700)", bg: "var(--color-green-100)", border: "var(--color-green-200)" },
-  { label: "Percentage", desc: "Divide by percentage of the total, useful when contribution levels differ.", example: "60% / 40% split on a shared Airbnb room", color: "var(--color-orange-500)", bg: "var(--color-orange-100)", border: "var(--color-orange-200)" },
-  { label: "Shares", desc: "Set a ratio, e.g. 2:1:1, and Divisio calculates the amounts.", example: "Senior teammate covers 2x, juniors cover 1x each", color: "var(--color-purple-700)", bg: "var(--color-purple-100)", border: "var(--color-purple-200)" },
-];
 
 export default function FlexibleSplitsPage() {
   return (
-    <>
-      <section style={{ paddingTop: 120, paddingBottom: "var(--section-spacing)" }}>
-        <div style={wrap}>
-          <div style={{ maxWidth: 640, margin: "0 auto", textAlign: "center" }}>
-            <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(32px, 4.5vw, 56px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.03em", lineHeight: 1.06, marginBottom: "var(--spacing-12)" }}>
-              Split the way your<br />group actually works.
-            </h1>
-            <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", lineHeight: 1.75 }}>
-              Groups don&apos;t always split equally. Divisio supports four split types  |  covering every real-world scenario without workarounds or awkward rounding.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <style>{`
-        .flexible-split-card { transition: transform 0.2s, box-shadow 0.2s; }
-        .flexible-split-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-      `}</style>
-      <section style={{ padding: "0 var(--spacing-12) var(--section-spacing)" }}>
-        <div style={wrap}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-8)", maxWidth: 640, margin: "0 auto" }}>
-            {splits.map((s) => (
-              <div key={s.label} className="flexible-split-card" style={{ padding: "26px 26px var(--spacing-14)", borderRadius: "var(--radius-4)", background: s.bg, border: `1px solid ${s.border}`, textAlign: "center" }}
-              >
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--font-size-lg)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.02em", marginBottom: "var(--spacing-5)", color: s.color }}>{s.label}</div>
-                <p style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", lineHeight: 1.65, marginBottom: "var(--spacing-8)" }}>{s.desc}</p>
-                <div style={{ fontSize: "var(--font-size-sm)", padding: "var(--spacing-5) var(--spacing-7)", borderRadius: "var(--radius-2)", background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-2)", fontVariantNumeric: "tabular-nums" }}>
-                  e.g. {s.example}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+    <ProductPageTemplate
+      category="Splitting"
+      title={<>Split the way your group <span style={{ color: "var(--brand)" }}>actually</span> works.</>}
+      lead="Groups don't always split evenly. Divisio supports six split types, covering every real-world scenario without workarounds or awkward rounding."
+      problem={[
+        "A dinner where everyone ordered the same thing splits cleanly down the middle. Almost no other bill does. Someone had the biryani and someone had the thali, one person's covering a bigger share of the rent, one friend fronted the deposit and wants it back exactly, not approximately.",
+        "An app that only does equal splitting forces every one of those situations into a shape it doesn't fit, usually by having someone do the real math outside the app and then type in a number that no longer matches what the app computed. Divisio instead treats the split type as a setting on the expense itself, so the math stays in one place no matter which kind of bill it is.",
+      ]}
+      stepsIntro="The split type is a setting on the expense, not a different app or a separate flow to learn."
+      steps={[
+        { n: "1", title: "Add the expense", body: "Enter the total and who it's for, the same first step for every kind of bill.", color: "var(--brand)", bg: "var(--brand-dim)" },
+        { n: "2", title: "Pick the split type", body: "Switch from the equal default to exact amounts, percentage, shares, adjustment, or itemized, whichever matches how the bill actually breaks down.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
+        { n: "3", title: "Divisio runs the math", body: "Whatever numbers are entered, ratios, percentages, or line items, Divisio converts them into exact amounts owed and checks that they add up.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+        { n: "4", title: "Change it later if needed", body: "Switch the split type on an existing expense at any time, the amounts recalculate and the original version stays visible in the edit history.", color: "var(--brand)", bg: "var(--brand-dim)" },
+      ]}
+      details={[
+        { title: "Equal split", body: "Everyone pays the same amount, divided at full fractional precision so no paise gets rounded away. The default for most expenses." },
+        { title: "Exact amounts", body: "Type what each person actually owes. Useful when nothing about the bill is proportional and the numbers are already known." },
+        { title: "Percentage split", body: "Set a ratio once as a percentage, and Divisio applies it against any bill total. Useful when contribution levels differ consistently, like rent." },
+        { title: "Split by shares", body: "Assign units instead of percentages, 2:1:1 for example, and Divisio converts the ratio into amounts. Easier to describe than a percentage for some arrangements." },
+        { title: "Adjustment split", body: "Start from an equal split and nudge the one or two people whose share is actually a bit more or less, without rebuilding the whole split." },
+        { title: "Itemized split", body: "Assign each line on the receipt to whoever ordered it, including scanning the bill to pull in the items automatically, and let the totals work themselves out." },
+      ]}
+      relatedHeading="Every split type, in detail"
+      related={[
+        { label: "Equal Split", href: "/product/equal-split", description: "Full fractional precision, no remainder dumped on whoever added the bill." },
+        { label: "Exact Amounts", href: "/product/exact-amounts", description: "Type the number each person actually owes." },
+        { label: "Percentage Split", href: "/product/percentage-split", description: "Set a ratio once, apply it to any total." },
+        { label: "Split By Shares", href: "/product/split-by-shares", description: "Assign units, Divisio converts the ratio." },
+        { label: "Adjustment Split", href: "/product/adjustment-split", description: "Nudge the one or two people who aren't equal." },
+        { label: "Itemized Split", href: "/product/itemized-split", description: "Split by what each person actually ordered." },
+      ]}
+      faq={[
+        { q: "Which split type does Divisio use by default?", a: "Equal split, the moment more than one person is on an expense. Any other split type is a switch away." },
+        { q: "Can I change the split type after an expense is already saved?", a: "Yes. Editing an expense lets you change the split type at any time, the amounts recalculate and the original version stays on record alongside the edit." },
+        { q: "Does Divisio check that the numbers actually add up?", a: "Yes. Exact amounts, percentages, and shares are all validated against the bill total before the expense saves, so a split can't silently fall short or run over." },
+        { q: "Can different expenses in the same group use different split types?", a: "Yes. The split type is set per expense, a group can mix equal dinners, percentage rent, and itemized grocery runs without any conflict." },
+        { q: "Is there a split type for most of the bill being equal except one or two people?", a: "Yes, adjustment split. It starts from an equal split and lets a couple of people's shares be nudged up or down without rebuilding the whole thing." },
+        { q: "Can I split a bill by what each person actually ordered?", a: "Yes, itemized split. Assign each line item to whoever had it, or scan the receipt and let bill parsing pull the items in automatically." },
+      ]}
+      ctaHeadline="One app, every kind of split."
+      ctaDescription="Equal, exact, percentage, shares, adjustment, or itemized, add the bill and pick whichever one fits."
+    />
   );
 }

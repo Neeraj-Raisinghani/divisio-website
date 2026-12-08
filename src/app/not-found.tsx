@@ -3,7 +3,7 @@ import { wrap, heroSection } from "@/lib/styles";
 import Button from "@/components/Button";
 
 export const metadata = {
-  title: "Page not found — Divisio",
+  title: "Page not found",
 };
 
 export default function NotFound() {
@@ -64,14 +64,14 @@ export default function NotFound() {
             margin: "0 auto var(--spacing-12)",
           }}
         >
-          The page you're looking for doesn't exist or has moved. Let's get you back on track.
+          This page doesn't exist or has moved. Here's the way back.
         </p>
         <div style={{ display: "flex", justifyContent: "center", gap: "var(--spacing-8)" }}>
           <Button href="/" size="lg" hierarchy="primary">
             Back to home
           </Button>
           <Button href="/contact" size="lg" hierarchy="secondary">
-            Contact us
+            Get in touch
           </Button>
         </div>
       </div>

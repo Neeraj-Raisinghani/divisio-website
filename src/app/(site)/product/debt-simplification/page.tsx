@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 
 export const metadata: Metadata = {
   title: "Debt Simplification",
@@ -7,96 +8,61 @@ export const metadata: Metadata = {
   openGraph: { title: "Debt Simplification | Divisio", description: "Minimum payments to settle all group debts. Every time.", url: "https://divisio.in/product/debt-simplification" },
 };
 
-const wrap: React.CSSProperties = { maxWidth: "var(--container-width)", margin: "0 auto", padding: "0 var(--spacing-12)", boxSizing: "content-box" };
-
-function DebtGraph() {
-  const nodes = [
-    { id: "A", x: 60, y: 40, label: "Arjun" },
-    { id: "P", x: 200, y: 20, label: "Priya" },
-    { id: "R", x: 320, y: 50, label: "Rohan" },
-    { id: "S", x: 100, y: 130, label: "Sneha" },
-    { id: "Y", x: 250, y: 140, label: "You" },
-  ];
-  const before = [["A","P"],["A","S"],["A","Y"],["P","R"],["P","S"],["P","Y"],["R","S"],["R","Y"],["S","Y"]];
-  const after  = [["Y","A"],["R","P"],["S","Y"]];
-  const nm = Object.fromEntries(nodes.map(n => [n.id, n]));
-  function arr(a: string, b: string, markerId: string) {
-    const f = nm[a], t = nm[b], dx = t.x-f.x, dy = t.y-f.y, len = Math.sqrt(dx*dx+dy*dy);
-    return <line key={a+b} x1={f.x+(dx/len)*10} y1={f.y+(dy/len)*10} x2={t.x-(dx/len)*12} y2={t.y-(dy/len)*12} stroke={markerId==="b"?"color-mix(in srgb, var(--color-primary-500) 30%, transparent)":"color-mix(in srgb, var(--brand) 60%, transparent)"} strokeWidth="1.5" markerEnd={`url(#${markerId})`} />;
-  }
-  return (
-    <div style={{ display: "flex", gap: "var(--spacing-12)", flexWrap: "wrap", alignItems: "flex-start" }}>
-      <div style={{ flex: 1, minWidth: 200 }}>
-        <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: "var(--spacing-5)" }}>Before divisio</div>
-        <svg viewBox="0 0 380 175" style={{ width: "100%", overflow: "visible" }}>
-          <defs><marker id="b" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="color-mix(in srgb, var(--color-primary-500) 40%, transparent)" /></marker></defs>
-          {before.map(([a,c]) => arr(a, c, "b"))}
-          {nodes.map(n => <g key={n.id}><circle cx={n.x} cy={n.y} r={8} fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1.5" /><text x={n.x} y={n.y+20} textAnchor="middle" fill="var(--text-3)" fontSize="9" fontFamily="var(--font-body)">{n.label}</text></g>)}
-        </svg>
-        <div style={{ fontSize: "var(--font-size-xs)", color: "var(--text-3)", marginTop: "var(--spacing-2)" }}>9 payments needed</div>
-      </div>
-      <div style={{ color: "var(--text-3)", fontSize: "var(--font-size-md)", paddingTop: 56 }}>→</div>
-      <div style={{ flex: 1, minWidth: 200 }}>
-        <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--brand)", marginBottom: "var(--spacing-5)" }}>With divisio</div>
-        <svg viewBox="0 0 380 175" style={{ width: "100%", overflow: "visible" }}>
-          <defs><marker id="d" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="color-mix(in srgb, var(--brand) 70%, transparent)" /></marker></defs>
-          {after.map(([a,c]) => arr(a, c, "d"))}
-          {nodes.map(n => <g key={n.id}><circle cx={n.x} cy={n.y} r={8} fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1.5" /><text x={n.x} y={n.y+20} textAnchor="middle" fill="var(--text-3)" fontSize="9" fontFamily="var(--font-body)">{n.label}</text></g>)}
-        </svg>
-        <div style={{ fontSize: "var(--font-size-xs)", color: "var(--brand)", marginTop: "var(--spacing-2)" }}>3 payments. Done.</div>
-      </div>
-    </div>
-  );
-}
-
 export default function DebtSimplificationPage() {
   return (
-    <>
-      <section style={{ paddingTop: 120, paddingBottom: "var(--section-spacing)" }}>
-        <div style={wrap}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 56, alignItems: "center", maxWidth: "var(--container-width)", margin: "0 auto" }}>
-            <div style={{ textAlign: "center" }}>
-              <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(32px, 4.5vw, 56px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.03em", lineHeight: 1.06, marginBottom: "var(--spacing-12)" }}>
-                The fewest payments<br />to settle everyone.
-              </h1>
-              <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", lineHeight: 1.75, marginBottom: "var(--spacing-8)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
-                Most expense apps show you who paid what. They leave you to figure out how many transfers it takes to settle. That math is surprisingly hard  |  and humans almost never find the optimal answer.
-              </p>
-              <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", lineHeight: 1.75, maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
-                Divisio models your group&apos;s debts as a directed graph and runs a reduction algorithm to find the minimum number of payments that clear all balances. For a group of 10, that&apos;s at most 9 transfers  |  not 45.
-              </p>
-            </div>
-            <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-4)", padding: "var(--spacing-14)", boxShadow: "var(--shadow-md)", width: "100%" }}>
-              <DebtGraph />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section style={{ padding: "var(--section-spacing) var(--spacing-12)", borderTop: "1px solid var(--border)" }}>
-        <style>{`
-          .debt-step-card { transition: box-shadow 0.2s ease, transform 0.2s ease; }
-          .debt-step-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-        `}</style>
-        <div style={wrap}>
-          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(22px, 3vw, 36px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.025em", marginBottom: "var(--spacing-20)", textAlign: "center" }}>How it works</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--spacing-10)" }} className="three-col">
-            {[
-              { n: "1", title: "Expenses are logged", body: "Every expense (who paid, how much, who shares it) is recorded in real time.", color: "var(--brand)", bg: "var(--brand-dim)" },
-              { n: "2", title: "Net balances computed", body: "Divisio calculates each member's net balance: what they paid minus what they owe.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
-              { n: "3", title: "Graph is reduced", body: "The debt network is reduced to the minimum set of transfers that clears all balances.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
-            ].map((s) => (
-              <div key={s.n} className="debt-step-card" style={{ padding: "var(--spacing-10) var(--spacing-10) var(--spacing-12)", borderRadius: "var(--radius-3)", background: s.bg, border: "1px solid var(--border)", textAlign: "center", boxShadow: "var(--shadow-xs)" }}>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--font-size-3xl)", fontWeight: "var(--font-weight-bold)", color: s.color, letterSpacing: "-0.04em", marginBottom: "var(--spacing-6)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{s.n}</div>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--font-size-base)", fontWeight: "var(--font-weight-semibold)", marginBottom: "var(--spacing-4)" }}>{s.title}</div>
-                <div style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", lineHeight: 1.65 }}>{s.body}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <style>{`@media (max-width: 768px) { .three-col { grid-template-columns: 1fr !important; } }`}</style>
-    </>
+    <ProductPageTemplate
+      category="Settling up"
+      title={<>The fewest <span style={{ color: "var(--brand)" }}>payments</span> to settle everyone.</>}
+      lead="Most expense apps show who paid what and leave the math to you. Divisio works out the minimum number of transfers needed to clear every balance."
+      problem={[
+        "A group of ten people splitting expenses over a trip can end up with debts running in every direction, nine or ten separate IOUs criss-crossing the group. Settling that by hand usually means everyone paying everyone they owe individually, which is slow, easy to get wrong, and leaves several small transfers that could have cancelled each other out.",
+        "Working out the smallest set of payments that clears every balance is a real optimization problem, not something most people can do in their head for more than three or four people. Divisio runs that calculation automatically every time a balance changes, so the group always knows the shortest path to zero.",
+      ]}
+      stepsIntro="No manual tallying. Divisio keeps a running model of every balance in the group and recalculates the optimal settlement path the moment anything changes."
+      steps={[
+        { n: "1", title: "Expenses are logged", body: "Every expense, who paid, how much, and who shares it, is recorded the moment it's added.", color: "var(--brand)", bg: "var(--brand-dim)" },
+        { n: "2", title: "Net balances computed", body: "Divisio works out what each member paid against what they owe, and nets it down to one number per person.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
+        { n: "3", title: "The debt graph is reduced", body: "A graph reduction algorithm finds the minimum set of transfers that clears every balance in the group.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+        { n: "4", title: "Everyone sees the same plan", body: "The suggested payments appear for every member at once, so there's no confusion about who pays whom.", color: "var(--brand)", bg: "var(--brand-dim)" },
+        { n: "5", title: "Mark payments as done", body: "Once a transfer happens outside the app, UPI, cash, or a bank transfer, mark it settled and the balance clears for the whole group.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
+      ]}
+      exampleHeading="A worked example"
+      example={[
+        <>
+          A ten-person trip with nine separate debts running between members would normally take{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>9 individual payments</span>{" "}
+          to settle, everyone paying everyone they owe.
+        </>,
+        <>
+          Divisio nets those balances down and finds that the same group can clear fully in{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>3 payments</span>, no
+          more, no fewer. The group owes the same amounts either way, it just takes far less back-and-forth to get there.
+        </>,
+      ]}
+      comparison={[
+        { label: "Payments for a 10-person group", manual: "Up to 45, if everyone pays everyone they owe", divisio: "As few as the math allows, often 3 to 9" },
+        { label: "Who works out the math", manual: "Whoever's willing to sit down with a calculator", divisio: "Calculated automatically, every time a balance changes" },
+        { label: "What happens when a balance changes", manual: "The whole settlement plan gets redone by hand", divisio: "The plan updates instantly for everyone" },
+      ]}
+      details={[
+        { title: "Automatic, not manual", body: "The settlement plan recalculates itself every time an expense is added or edited. Nobody has to re-run the math." },
+        { title: "Minimum transfers, not fewer dues", body: "Nobody pays more or less than they actually owe. The algorithm only changes how many payments it takes, not who owes what." },
+        { title: "Works at any group size", body: "The same reduction runs whether it's three flatmates or a twenty-person trip, and it scales with the group automatically." },
+        { title: "Updates the instant balances change", body: "Add, edit, or delete an expense and the suggested payments update for everyone immediately, no stale settlement plans." },
+      ]}
+      related={[
+        { label: "Real-Time Balances", href: "/product/real-time-balances", description: "Every member sees the same updated balance the instant an expense is added." },
+        { label: "Record a Payment", href: "/product/record-a-payment", description: "Mark a settlement as done and clear it for the whole group." },
+        { label: "Group Dashboard", href: "/product/group-dashboard", description: "See every balance and expense for a group in one place." },
+      ]}
+      faq={[
+        { q: "Does debt simplification change how much anyone owes?", a: "No. It only changes how many payments it takes to settle the same balances, never the amounts themselves." },
+        { q: "What happens if I add an expense after the group has already settled some payments?", a: "The settlement plan recalculates immediately, taking the already-settled payments into account, so the remaining plan stays accurate." },
+        { q: "Does this work for small groups too?", a: "Yes. The same calculation runs for two people or twenty. Smaller groups usually already need very few payments, Divisio just confirms it." },
+        { q: "Can I still pay someone directly even if Divisio suggests a different payment?", a: "Yes. The suggested plan is the shortest path, but any payment can be recorded manually and the rest of the plan adjusts around it." },
+      ]}
+      ctaHeadline="Settle a group in the fewest payments possible."
+      ctaDescription="Log expenses as they happen, and let Divisio work out the shortest path to everyone being even."
+    />
   );
 }

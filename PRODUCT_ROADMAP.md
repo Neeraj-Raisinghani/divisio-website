@@ -790,3 +790,10 @@ These are the questions worth answering to push Divisio past feature-parity thin
 **Decided:** amount must be **strictly greater than zero** — no negative values, no exact zero. Any positive value is valid, down to very small decimals (e.g. ₹0.00001).
 
 **Status:** ✅ Finalized.
+
+---
+
+### 60. Slack Integration — ⬜ OPEN
+**Status:** Flagged by the founder as an upcoming channel, alongside the existing Telegram bot (#46). No spec has been written yet.
+
+**Open questions before this can be finalized:** does Slack reach feature parity with the Telegram bot (settling via text, per #46, in addition to logging new expenses per #18/#19)? What's the auth/connection model (Slack app install flow vs. a per-user linking code)? Is this a personal-DM bot, a channel-based bot for a shared group chat, or both? None of this is decided — do not write site copy or a product page for it until it is.

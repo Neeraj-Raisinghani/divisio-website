@@ -22,7 +22,7 @@ const differentiators = [
   {
     icon: DoorOpenIcon,
     title: "Leaving a group never gets blocked",
-    text: "No settle-up wall before you can exit, in either direction. Your balance stays visible, read-only, in history and in the friend ledger — it just stops pretending you're still active.",
+    text: "No settle-up wall before you can exit, in either direction. Your balance stays visible, read-only, in history and in the friend ledger, it just stops pretending you're still active.",
   },
 ];
 

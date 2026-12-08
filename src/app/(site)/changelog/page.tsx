@@ -31,7 +31,7 @@ const entries: {
     tag: "Launch",
     title: "Alpha release",
     summary:
-      "Divisio ships. Create a group, log an expense, and get the split handled with the minimum number of transactions, not just the equal division.",
+      "Divisio ships. Create a group, log an expense, and get the split handled with the minimum number of transactions, rather than a plain equal division.",
     items: [
       { heading: "Group creation & expense logging", body: "Start a group, invite everyone with a shareable link, and log expenses with equal splits in seconds." },
       { heading: "Debt simplification algorithm", body: "A graph-reduction algorithm collapses every IOU in a group down to the minimum number of transfers needed to settle up." },

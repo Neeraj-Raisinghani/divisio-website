@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 
 export const metadata: Metadata = {
   title: "Real-time Balances",
@@ -7,59 +8,63 @@ export const metadata: Metadata = {
   openGraph: { title: "Real-time Balances | Divisio", description: "Live balance updates the moment an expense is added.", url: "https://divisio.in/product/real-time-balances" },
 };
 
-const wrap: React.CSSProperties = { maxWidth: "var(--container-width)", margin: "0 auto", padding: "0 var(--spacing-12)", boxSizing: "content-box" };
-
 export default function RealTimeBalancesPage() {
   return (
-    <>
-      <section style={{ paddingTop: 120, paddingBottom: "var(--section-spacing)" }}>
-        <div style={wrap}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 56, alignItems: "center", maxWidth: "var(--container-width)", margin: "0 auto" }}>
-            <div style={{ textAlign: "center" }}>
-              <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(30px, 4.5vw, 54px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.03em", lineHeight: 1.06, marginBottom: "var(--spacing-12)" }}>
-                Everyone sees the<br />same number, instantly.
-              </h1>
-              <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", lineHeight: 1.75, marginBottom: "var(--spacing-8)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
-                The moment someone logs an expense, every member&apos;s balance updates. No refreshing, no syncing, no one working off an old screenshot.
-              </p>
-              <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", lineHeight: 1.75, maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
-                Built on the same kind of infrastructure that runs live collaborative tools. Your group always has one source of truth.
-              </p>
-            </div>
-
-            {/* Live balance mock */}
-            <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-4)", padding: "var(--spacing-12)", boxShadow: "var(--shadow-md)", width: "100%" }}>
-              <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: "var(--spacing-8)" }}>Live balances  |  Goa Trip 2025</div>
-              {[
-                { name: "You", amount: "+₹2,150", pos: true },
-                { name: "Arjun", amount: "-₹1,400", pos: false },
-                { name: "Priya", amount: "+₹640", pos: true },
-                { name: "Rohan", amount: "-₹950", pos: false },
-                { name: "Sneha", amount: "+₹600", pos: true },
-                { name: "Dev", amount: "-₹1,040", pos: false },
-              ].map((m) => (
-                <div key={m.name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "var(--spacing-5) 0", borderBottom: "1px solid var(--border)" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "var(--spacing-5)" }}>
-                    <div style={{ width: 28, height: 28, borderRadius: "50%", background: "var(--surface-2)", border: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", color: "var(--text-2)" }}>
-                      {m.name[0]}
-                    </div>
-                    <span style={{ fontSize: "var(--font-size-sm)" }}>{m.name}</span>
-                  </div>
-                  <span style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-semibold)", fontVariantNumeric: "tabular-nums", color: m.pos ? "var(--color-green-600)" : "var(--color-red-500)" }}>{m.amount}</span>
-                </div>
-              ))}
-              <div style={{ marginTop: "var(--spacing-6)", padding: "var(--spacing-4) var(--spacing-6)", borderRadius: "var(--radius-2)", background: "var(--surface-2)", display: "flex", alignItems: "center", gap: "var(--spacing-3)" }}>
-                <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--color-green-500)", animation: "pulse 2s infinite" }} />
-                <span style={{ fontSize: "var(--font-size-xs)", color: "var(--text-2)" }}>Live  |  updates as expenses are added</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <style>{`
-        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-      `}</style>
-    </>
+    <ProductPageTemplate
+      category="Tracking"
+      title={<>Everyone sees the <span style={{ color: "var(--brand)" }}>same number</span>, instantly.</>}
+      lead="The moment someone logs an expense, every member's balance updates. No refreshing, no syncing, no one working off an old screenshot."
+      problem={[
+        "A balance that's out of date is worse than no balance at all, because it looks authoritative. Someone checks their phone, sees a number, and plans around it, not realizing a roommate added an expense twenty minutes ago that already changed what they owe.",
+        "Apps that rely on a manual refresh or a periodic sync create exactly that gap. Divisio is built so balances update the instant an expense is added, edited, or settled, for every member in the group at the same time, so there's never a version of the truth that's a few minutes stale.",
+      ]}
+      stepsIntro="Balances aren't recalculated on a schedule. They update the moment something changes, for every member watching at once."
+      steps={[
+        { n: "1", title: "An expense is added", body: "Any member logs a bill, who paid, how much, and who it's split between.", color: "var(--brand)", bg: "var(--brand-dim)" },
+        { n: "2", title: "Balances recalculate immediately", body: "Divisio updates every affected member's balance the instant the expense is saved, not on the next refresh.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
+        { n: "3", title: "Every member's screen updates", body: "Whoever has the group open sees the new numbers appear live, without reloading the page or the app.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+        { n: "4", title: "One source of truth", body: "There's no local copy to fall out of sync. Every member is always looking at the same balance at the same moment.", color: "var(--brand)", bg: "var(--brand-dim)" },
+      ]}
+      exampleHeading="Live balances, Goa Trip 2025"
+      receipt={{
+        billLabel: "Group balances after the latest expense",
+        total: "0.00",
+        shares: [
+          { name: "You", amount: "2,150.00" },
+          { name: "Arjun", amount: "1,400.00" },
+          { name: "Priya", amount: "640.00" },
+          { name: "Rohan", amount: "950.00" },
+          { name: "Sneha", amount: "600.00" },
+          { name: "Dev", amount: "1,040.00" },
+        ],
+      }}
+      example={[
+        <>
+          Six people on a trip, each with a different balance, positive for whoever&apos;s owed money, negative for
+          whoever owes. The instant any one of them logs a new expense, every other member&apos;s screen{" "}
+          <span style={{ color: "var(--brand)", fontWeight: "var(--font-weight-semibold)" }}>updates on its own</span>,
+          nobody has to ask what changed.
+        </>,
+      ]}
+      details={[
+        { title: "Updates without a refresh", body: "Balances change live as expenses are added, there's nothing to pull down or reload to see the current numbers." },
+        { title: "Same numbers for everyone", body: "Every member of a group is looking at an identical, current balance, not a cached copy from whenever they last opened the app." },
+        { title: "No waiting on a sync", body: "There's no background job or delay between an expense being saved and balances reflecting it." },
+        { title: "Built for groups in motion", body: "Works the same whether expenses are being added once a day or several times an hour during an active trip." },
+      ]}
+      related={[
+        { label: "Group Dashboard", href: "/product/group-dashboard", description: "See every balance and expense for a group in one place." },
+        { label: "Debt Simplification", href: "/product/debt-simplification", description: "The fewest payments needed to clear every balance in a group." },
+        { label: "Activity Feed", href: "/product/activity-feed", description: "A live log of every expense, edit, and payment in a group." },
+      ]}
+      faq={[
+        { q: "Do I need to refresh the app to see an updated balance?", a: "No. Balances update on their own the instant an expense is added, edited, or settled, for every member viewing the group." },
+        { q: "Can two people see different balances for the same group?", a: "No. Every member sees the same balance at the same time, there's no per-device or cached version that can drift out of sync." },
+        { q: "Does this work if I'm offline when someone else adds an expense?", a: "The balance updates for members who are online at the time. Reopening the app afterward shows the current, correct balance." },
+        { q: "Is there a delay between adding an expense and balances updating?", a: "No meaningful delay. Balances reflect a new expense as soon as it's saved." },
+      ]}
+      ctaHeadline="Stop checking a number that might already be wrong."
+      ctaDescription="Add an expense and watch every balance in the group update at once, for everyone, at the same time."
+    />
   );
 }

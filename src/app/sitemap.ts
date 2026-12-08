@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import fs from "node:fs";
 import path from "node:path";
 
-const BASE = "https://divisio.neerajraisinghani.com";
+const BASE = "https://divisio.in";
 const SITE_DIR = path.join(process.cwd(), "src/app/(site)");
 
 // Per-route overrides; anything not listed here falls back to the DEFAULT below.

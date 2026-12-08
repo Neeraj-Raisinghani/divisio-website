@@ -85,11 +85,10 @@ export default function TermsPage() {
               marginBottom: "var(--spacing-6)",
             }}
           >
-            Terms of Service.
+            Terms of <span style={{ color: "var(--brand)" }}>Service</span>.
           </h1>
           <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", maxWidth: 520, lineHeight: 1.7, margin: "0 auto" }}>
-            Last updated: December 8, 2026. The complete terms and conditions governing your use of Divisio, set out
-            in full.
+            Last updated: December 8, 2026.
           </p>
         </div>
       </section>
@@ -120,9 +119,8 @@ export default function TermsPage() {
               <li style={li}><strong>&quot;Indemnified Parties&quot;</strong> means the Operator and, to the extent
                 applicable, any contractor, service provider, or successor engaged by the Operator in connection
                 with the Service.</li>
-              <li style={li}><strong>&quot;Operator,&quot; &quot;we,&quot; &quot;us,&quot; or
-                &quot;our&quot;</strong> means Neeraj Raisinghani, an individual, sole proprietor, operating Divisio
-                from India.</li>
+              <li style={li}><strong>&quot;Operator&quot;</strong> means Neeraj Raisinghani, an individual, sole
+                proprietor, operating Divisio from India.</li>
               <li style={li}><strong>&quot;Service&quot;</strong> means, collectively, the Divisio website and the
                 Divisio application, including every feature, module, and sub-feature thereof, whether now existing
                 or hereafter introduced.</li>
@@ -145,7 +143,7 @@ export default function TermsPage() {
               These Terms constitute a legally binding agreement between you and the Operator. By accessing,
               registering for, logging into, or otherwise using the Service in any capacity whatsoever, you
               unequivocally acknowledge that you have read, understood, and agree to be bound by these Terms in
-              their entirety, including our{" "}
+              their entirety, including the{" "}
               <a href="/privacy" style={link}>Privacy Policy</a>, which is incorporated herein by reference and
               forms an integral part of this Agreement. If you do not agree to these Terms in their entirety, you
               are expressly prohibited from accessing or using the Service and must immediately cease all use
@@ -203,7 +201,7 @@ export default function TermsPage() {
                 login credentials, and for all activity that occurs under your Account, whether or not personally
                 performed by you.
                 <ul style={subUl}>
-                  <li style={subLi}>If you believe your Account has been compromised, contact us immediately at the
+                  <li style={subLi}>If you believe your Account has been compromised, contact the Operator immediately at the
                     address in Section 22.</li>
                 </ul>
               </li>
@@ -215,7 +213,7 @@ export default function TermsPage() {
                 use your Account, nor create an Account on behalf of any other person or impersonate any person or
                 entity in connection with the Service.</li>
               <li style={li}>You can delete your own Account at any time, self-service, with immediate effect; see
-                our <a href="/privacy" style={link}>Privacy Policy</a>, Section 7.1.</li>
+                the <a href="/privacy" style={link}>Privacy Policy</a>, Section 7.1.</li>
             </ul>
             <p style={p}>
               The Operator shall not be liable for any loss, damage, cost, or liability of any kind arising from
@@ -257,7 +255,7 @@ export default function TermsPage() {
             <h2 id="t6" style={h2}>6. What Divisio is not (important, please read this section fully)</h2>
             <p style={p}>
               <strong>Divisio is not a payment processor, bank, electronic money institution, or financial
-              institution of any kind. We do not process, hold, transfer, or have custody of any money, at any
+              institution of any kind. The Operator does not process, hold, transfer, or have custody of any money, at any
               point, under any circumstances.</strong>
             </p>
             <ul style={{ paddingLeft: "var(--spacing-6)", margin: 0, marginBottom: "var(--spacing-4)" }}>
@@ -273,9 +271,9 @@ export default function TermsPage() {
                 </ul>
               </li>
               <li style={li}>A Settlement is a <strong>self-reported record</strong> that a payment happened
-                somewhere else. <strong>We do not verify that the payment actually occurred.</strong> A Settlement
+                somewhere else. <strong>The Operator does not verify that the payment actually occurred.</strong> A Settlement
                 can optionally be supported by an uploaded screenshot, but even that is not independently verified
-                by us.</li>
+                by the Operator.</li>
               <li style={li}>If someone falsely marks a debt as paid, or disputes that they ever owed it, that is a
                 dispute between Users, not something Divisio investigates, mediates, or has any power to reverse;
                 see Section 10.</li>
@@ -292,7 +290,7 @@ export default function TermsPage() {
               <li style={li}><strong>Licence grant:</strong> a limited, non-exclusive, non-transferable,
                 non-sublicensable, royalty-free licence to access, store, process, transmit, and use your Content
                 solely to the extent necessary to operate the Service for you and the other people you&apos;ve
-                shared it with, including the third-party disclosures described in our{" "}
+                shared it with, including the third-party disclosures described in the{" "}
                 <a href="/privacy" style={link}>Privacy Policy</a>, Section 5.</li>
               <li style={li}><strong>Duration:</strong> this licence is granted for the duration of your active use
                 of the Service and terminates upon the permanent deletion of your Account, except with respect to
@@ -308,12 +306,12 @@ export default function TermsPage() {
             <h3 style={h3}>7.1 Adding a Ghost Member</h3>
             <p style={p}>
               If you add someone to a shared Expense before they have a Divisio Account (a &quot;Ghost
-              Member&quot;), you represent to us that you have a genuine, good-faith basis for including them,
+              Member&quot;), you represent to the Operator that you have a genuine, good-faith basis for including them,
               meaning they actually shared that Expense with you in real life.
             </p>
             <ul style={{ paddingLeft: "var(--spacing-6)", margin: 0, marginBottom: "var(--spacing-4)" }}>
               <li style={li}>Divisio will email them directly, explain why they&apos;re being contacted, name who
-                added them, and give them a way to request removal of their data; see our{" "}
+                added them, and give them a way to request removal of their data; see the{" "}
                 <a href="/privacy" style={link}>Privacy Policy</a>, Section 3.4.</li>
               <li style={li}>They show as &quot;Inactive&quot; in the Group until they claim the invite.</li>
               <li style={li}>Abusing this feature, meaning adding people in bad faith, to harass someone, to falsely
@@ -342,11 +340,11 @@ export default function TermsPage() {
                 or interact with the Service without the Operator&apos;s express prior written consent.</li>
               <li style={li}>Introduce any malicious code, virus, trojan horse, worm, or other harmful or disruptive
                 code into the Service.</li>
-              <li style={li}>Interfere with or disrupt the Service, including probing or attacking our
+              <li style={li}>Interfere with or disrupt the Service, including probing or attacking its
                 infrastructure, or attempting to bypass rate limits on signup, login, or invite endpoints.</li>
               <li style={li}>Use the natural-language logging assistant or AI Insights to submit content that is
                 abusive, unlawful, or designed to manipulate the underlying AI model into unsafe behaviour.</li>
-              <li style={li}>Resell, sublicense, or commercially exploit the Service without our written permission.</li>
+              <li style={li}>Resell, sublicense, or commercially exploit the Service without the Operator&apos;s written permission.</li>
             </ul>
             <p style={p}>
               The Operator reserves the right, in its sole discretion and without obligation to provide prior
@@ -392,8 +390,8 @@ export default function TermsPage() {
                 decisions made or actions taken by Users in reliance on AI-generated content, to the extent that
                 reliance occurs after you have had the opportunity to review and confirm the output.</li>
               <li style={li}><strong>Data exposure:</strong> use of these features sends some of your Expense text
-                to a third-party AI model; see our <a href="/privacy" style={link}>Privacy Policy</a>, Section 5.1,
-                for the full, honest disclosure on this point, including what we have not independently verified.</li>
+                to a third-party AI model; see the <a href="/privacy" style={link}>Privacy Policy</a>, Section 5.1,
+                for the full, honest disclosure on this point, including what has not been independently verified.</li>
             </ul>
 
             <h2 id="t10" style={h2}>10. Disputes between users</h2>
@@ -427,7 +425,7 @@ export default function TermsPage() {
               The Operator uses certain analytics and tracking technologies in connection with the Service to
               understand usage, diagnose technical issues, and inform product decisions. By using the Service, you
               acknowledge the Operator&apos;s use of such technologies as described here and in greater detail in
-              our <a href="/privacy" style={link}>Privacy Policy</a>, Section 8.
+              the <a href="/privacy" style={link}>Privacy Policy</a>, Section 8.
             </p>
             <ul style={{ paddingLeft: "var(--spacing-6)", margin: 0, marginBottom: "var(--spacing-4)" }}>
               <li style={li}><strong>Google Analytics, Google Search Console, and Google Tag Manager:</strong>
@@ -486,7 +484,7 @@ export default function TermsPage() {
                 where required by law or a regulatory authority, or where continued provision of the Service would
                 expose the Operator or any third party to legal liability.</li>
               <li style={li}><strong>Effect of termination:</strong> all rights and licences granted to you under
-                these Terms immediately cease, you must stop using the Service, and your data is handled per our{" "}
+                these Terms immediately cease, you must stop using the Service, and your data is handled per the{" "}
                 <a href="/privacy" style={link}>Privacy Policy</a>, Section 7. Sections 15, 16, 17, 18, and 20
                 survive termination.</li>
               <li style={li}>Termination does not affect any rights or liabilities that accrued prior to the date
@@ -509,7 +507,7 @@ export default function TermsPage() {
                 including as a system of record for tax, legal, or accounting purposes.</li>
               <li style={li}>The Operator makes no warranty that the Service is free of harmful code, or that it is
                 fully secure or immune from unauthorised access, notwithstanding the security measures described in
-                our <a href="/privacy" style={link}>Privacy Policy</a>, Section 12.</li>
+                the <a href="/privacy" style={link}>Privacy Policy</a>, Section 12.</li>
               <li style={li}>No oral or written advice given by the Operator shall create any warranty not
                 expressly stated in these Terms.</li>
             </ul>
@@ -537,7 +535,7 @@ export default function TermsPage() {
             <p style={p}>
               Without prejudice to the exclusion above, the Operator&apos;s total aggregate liability to you for all
               direct losses arising out of or related to these Terms or the Service, regardless of the form of
-              action or legal theory on which the claim is based, is limited to the amount (if any) you paid us in
+              action or legal theory on which the claim is based, is limited to the amount (if any) you paid the Operator in
               the twelve (12) months before the claim arose, which, since the Service is currently free, is zero.
               This cap applies to the totality of all claims by you against the Operator, whether brought
               concurrently or sequentially. Nothing in this Section excludes or limits any liability that cannot
@@ -610,7 +608,7 @@ export default function TermsPage() {
               unenforceability of any other provision.
             </p>
             <ul style={{ paddingLeft: "var(--spacing-6)", margin: 0, marginBottom: "var(--spacing-4)" }}>
-              <li style={li}><strong>Entire agreement:</strong> these Terms, together with our{" "}
+              <li style={li}><strong>Entire agreement:</strong> these Terms, together with the{" "}
                 <a href="/privacy" style={link}>Privacy Policy</a>, constitute the entire agreement between you and
                 the Operator regarding the Service, and supersede all prior understandings on the same subject.</li>
               <li style={li}><strong>Severability:</strong> if any provision is held invalid or unenforceable, that
@@ -633,8 +631,8 @@ export default function TermsPage() {
 
             <h2 id="t21" style={h2}>21. Related document</h2>
             <p style={p}>
-              These Terms work together with our{" "}
-              <a href="/privacy" style={link}>Privacy Policy</a>, which explains in detail what data we collect,
+              These Terms work together with the{" "}
+              <a href="/privacy" style={link}>Privacy Policy</a>, which explains in detail what data Divisio collects,
               why, who it&apos;s shared with, and what control you have over it, including the specific disclosures
               around Ghost Member data (see <a href="/privacy#p3.4" style={link}>Privacy Policy, Section 3.4</a>)
               and third-party AI (see <a href="/privacy#p5.1" style={link}>Privacy Policy, Section 5.1</a>)

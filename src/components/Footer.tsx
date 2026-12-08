@@ -91,7 +91,7 @@ export default function Footer() {
 
         <div style={{ borderTop: "1px solid color-mix(in srgb, var(--on-brand) 25%, transparent)", padding: "var(--spacing-10) 0", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "var(--spacing-8)", textAlign: "center" }}>
           <span style={{ fontSize: "var(--font-size-xs)", color: "color-mix(in srgb, var(--on-brand) 75%, transparent)" }}>
-            © {new Date().getFullYear()} <a href="https://divisio.neerajraisinghani.com" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Divisio</a>. All rights reserved.
+            © {new Date().getFullYear()} <a href="https://divisio.in" style={{ color: "inherit" }}>Divisio</a>. All rights reserved.
           </span>
           <a href="https://neerajraisinghani.com" target="_blank" rel="noopener noreferrer" style={{ fontSize: "var(--font-size-xs)", color: "color-mix(in srgb, var(--on-brand) 75%, transparent)" }}>
             Shipped by Neeraj Raisinghani

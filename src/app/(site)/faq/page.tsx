@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
 import { wrap, heroSection } from "@/lib/styles";
 import FAQAccordion from "@/components/FAQAccordion";
+import { faqItems } from "@/lib/faq-items";
 
 export const metadata: Metadata = {
-  title: "FAQ — Divisio",
+  title: "FAQ",
   description: "Answers to common questions about how Divisio works.",
+  alternates: { canonical: "https://divisio.in/faq" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
 };
 
 export default function FAQPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section style={heroSection}>
         <div style={{ ...wrap, textAlign: "center" }}>
           <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(34px, 5vw, 58px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.03em", lineHeight: 1.06, marginBottom: "var(--spacing-10)" }}>

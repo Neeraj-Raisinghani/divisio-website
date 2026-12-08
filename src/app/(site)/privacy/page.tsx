@@ -79,12 +79,10 @@ export default function PrivacyPage() {
               marginBottom: "var(--spacing-6)",
             }}
           >
-            Privacy Policy.
+            Privacy <span style={{ color: "var(--brand)" }}>Policy</span>.
           </h1>
           <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", maxWidth: 520, lineHeight: 1.7, margin: "0 auto" }}>
-            Last updated: December 8, 2026. A comprehensive account, in formal terms, of what we collect, why, under what
-            legal basis, and what control you
-            control.
+            Last updated: December 8, 2026.
           </p>
         </div>
       </section>
@@ -93,11 +91,10 @@ export default function PrivacyPage() {
         <div style={wrap}>
           <div className="legal-content">
             <p style={p}>
-              This Privacy Policy explains what personal data Divisio (&quot;we,&quot; &quot;us,&quot; &quot;the
-              founder&quot;) collects when you use the Divisio website and app (together, the &quot;Service&quot;),
-              why we collect it, who it&apos;s shared with, how long we keep it, and what control you have over it.
-              By using the Service, you agree to the practices described here. If you don&apos;t agree, please
-              don&apos;t use the Service.
+              This Privacy Policy explains what personal data Divisio collects when you use the Divisio website and
+              app (together, the &quot;Service&quot;), why it is collected, who it&apos;s shared with, how long it is
+              kept, and what control you have over it. By using the Service, you agree to the practices described
+              here. If you don&apos;t agree, please don&apos;t use the Service.
             </p>
             <p style={p}>
               Divisio is operated by an individual (sole proprietor) based in India. This policy is written with
@@ -143,7 +140,7 @@ export default function PrivacyPage() {
                 introduced.</li>
               <li style={li}><strong>&quot;Settlement&quot;</strong> means a self-reported record, entered by a User
                 into the Service, asserting that a payment in satisfaction, whether in whole or in part, of a
-                recorded balance has occurred outside the Service, as more particularly described in our{" "}
+                recorded balance has occurred outside the Service, as more particularly described in the{" "}
                 <a href="/terms" style={{ color: "var(--brand)" }}>Terms of Service</a>.</li>
               <li style={li}><strong>&quot;User&quot;</strong> means any natural person who has created and
                 maintains an Account, and, where the context so requires or permits, includes a Ghost Member.</li>
@@ -169,16 +166,16 @@ export default function PrivacyPage() {
               <li style={li}><strong>Ghost members</strong>: people added to a shared expense by a registered user
                 before they have an account of their own. See Section 3.4.</li>
               <li style={li}><strong>Website visitors</strong>: people browsing this marketing site who have not
-                signed up for anything. We collect far less about you; see Section 8.</li>
+                signed up for anything. Far less is collected about visitors; see Section 8.</li>
             </ul>
 
-            <h2 id="p3" style={h2}>3. What we collect, in detail</h2>
+            <h2 id="p3" style={h2}>3. What Divisio collects, in detail</h2>
 
             <h3 id="p3.1" style={h3}>3.1 Account data</h3>
             <p style={p}>
-              When you sign up, either via Google sign-in or by email + one-time passcode + password, we collect
-              your name, email address, and a profile photo if you provide one. Your account is also linked at
-              signup to a timestamped, versioned record of your acceptance of this policy and our{" "}
+              When you sign up, either via Google sign-in or by email + one-time passcode + password, Divisio
+              collects your name, email address, and a profile photo if you provide one. Your account is also linked at
+              signup to a timestamped, versioned record of your acceptance of this policy and the{" "}
               <a href="/terms" style={{ color: "var(--brand)" }}>Terms of Service</a>
               {" "}(stored as <code>tos_accepted_at</code> and <code>tos_version_accepted</code>), so it is always
               clear which version of each document you agreed to.
@@ -189,7 +186,7 @@ export default function PrivacyPage() {
               never shared with anyone outside your own account display.
             </p>
             <p style={p}>
-              If you set a home/default currency, we store that preference so dashboards and Insights can display
+              If you set a home/default currency, that preference is stored so dashboards and Insights can display
               converted totals in a currency that makes sense to you.
             </p>
 
@@ -200,22 +197,22 @@ export default function PrivacyPage() {
               currency it was logged in, and any receipt or bill photo you attach. Every edit to an expense is kept
               as a permanent, append-only history entry (who changed what, and when) that is visible to everyone
               included in that expense&apos;s split, by design: this transparency is a core part of how disputes
-              stay resolvable (see our <a href="/terms#t10" style={{ color: "var(--brand)" }}>Terms of Service</a>,
+              stay resolvable (see the <a href="/terms#t10" style={{ color: "var(--brand)" }}>Terms of Service</a>,
               Section 10).
             </p>
             <p style={p}>
-              We also store your Activity Feed entries (new expenses, edits, settlements, and flags), your comments
-              on expenses, your Friends list, and any flag you raise on a disputed expense or payment, together with
-              the reason text you provide for that flag.
+              Divisio also stores your Activity Feed entries (new expenses, edits, settlements, and flags), your
+              comments on expenses, your Friends list, and any flag you raise on a disputed expense or payment,
+              together with the reason text you provide for that flag.
             </p>
 
             <h3 id="p3.3" style={h3}>3.3 Payment details you choose to display</h3>
             <p style={p}>
               If you add a UPI ID, phone number, bank account details, or an uploaded QR code to your profile so
-              others know how to pay you back, we store it so it can be shown to people who owe you money inside the
-              Settle flow. <strong>We never process, move, or have access to the actual funds, and we are not a
-              party to that payment</strong>; see our <a href="/terms#t6" style={{ color: "var(--brand)" }}>Terms of Service</a>, Section 6, for more on this. Where a UPI ID
-              can be resolved to a display name through a verification service, we may show that name to the payer
+              others know how to pay you back, it is stored so it can be shown to people who owe you money inside the
+              Settle flow. <strong>Divisio never processes, moves, or has access to the actual funds, and is not a
+              party to that payment</strong>; see the <a href="/terms#t6" style={{ color: "var(--brand)" }}>Terms of Service</a>, Section 6, for more on this. Where a UPI ID
+              can be resolved to a display name through a verification service, that name may be shown to the payer
               as a confirmation step; this is an intent, not a guarantee, as some UPI handles cannot be resolved this
               way.
             </p>
@@ -223,10 +220,10 @@ export default function PrivacyPage() {
             <h3 id="p3.4" style={h3}>3.4 Information about people who aren&apos;t Divisio users yet (&quot;ghost members&quot;)</h3>
             <p style={p}>
               If you add someone to a shared expense using their email address before they have a Divisio account,
-              we store that email address, their name as you entered it, and the expense and split details
-              they&apos;re part of, and we send them an email inviting them to create an account. We recognize this
-              means we hold a non-user&apos;s personal data before they have agreed to anything, and we treat that
-              honestly rather than pretending it isn&apos;t a gap:
+              that email address, their name as you entered it, and the expense and split details they&apos;re part
+              of are stored, and an email is sent inviting them to create an account. This means Divisio holds a
+              non-user&apos;s personal data before they have agreed to anything, a gap that is treated honestly
+              rather than pretended away:
             </p>
             <ul style={{ paddingLeft: "var(--spacing-6)", margin: 0, marginBottom: "var(--spacing-4)" }}>
               <li style={li}>Every such invite email includes a plain explanation of why they&apos;re receiving it,
@@ -242,8 +239,8 @@ export default function PrivacyPage() {
                 expense can draw them in without a fresh invite.</li>
             </ul>
             <p style={p}>
-              If you are a non-user who received such an email and want your data removed, email us at the address
-              in Section 11 and we will act on it manually, including removing you from any expense splits where
+              If you are a non-user who received such an email and want your data removed, email the address
+              in Section 11 and the request will be acted on manually, including removing you from any expense splits where
               doing so does not corrupt another active user&apos;s accurate balance.
             </p>
 
@@ -251,7 +248,7 @@ export default function PrivacyPage() {
             <p style={p}>
               If you use AI Insights or the natural-language expense-logging assistant, the text you provide
               (amounts, descriptions, and names of people involved) is sent to a third-party AI model. See Section 5
-              for the full disclosure on this, including the honest limitations of what we&apos;ve verified.
+              for the full disclosure on this, including the honest limitations of what has been verified.
             </p>
 
             <h3 id="p3.6" style={h3}>3.6 Usage, device, and log data</h3>
@@ -262,24 +259,24 @@ export default function PrivacyPage() {
               logs kept for security and debugging purposes.
             </p>
 
-            <h3 id="p3.7" style={h3}>3.7 Communications with us</h3>
+            <h3 id="p3.7" style={h3}>3.7 Communications with Divisio</h3>
             <p style={p}>
-              If you contact us through the website&apos;s contact form or by email, we collect what you send us
-              (name, email, phone number if provided, and your message) so we can reply. Contact-form submissions
+              If you contact Divisio through the website&apos;s contact form or by email, what you send
+              (name, email, phone number if provided, and your message) is collected so a reply can be sent. Contact-form submissions
               pass through a spam-prevention check (reCAPTCHA) governed by Google&apos;s own privacy policy.
             </p>
 
-            <h2 id="p4" style={h2}>4. Why we collect it, and the legal basis</h2>
+            <h2 id="p4" style={h2}>4. Why it is collected, and the legal basis</h2>
             <p style={p}>
-              Under the DPDP Act, our basis for processing your personal data is your <strong>consent</strong>,
+              Under the DPDP Act, the basis for processing your personal data is your <strong>consent</strong>,
               given at signup and renewed whenever a material change to this policy requires it, and in a small
-              number of cases, our <strong>legitimate need</strong> to keep the Service secure, debuggable, and
+              number of cases, Divisio&apos;s <strong>legitimate need</strong> to keep the Service secure, debuggable, and
               legally compliant (such as retaining basic logs to investigate abuse).
             </p>
             <table style={table}>
               <thead>
                 <tr>
-                  <th style={th}>We use your data to</th>
+                  <th style={th}>Your data is used to</th>
                   <th style={th}>Which data</th>
                 </tr>
               </thead>
@@ -289,20 +286,20 @@ export default function PrivacyPage() {
                 <tr><td style={td}>Show other users how to pay you</td><td style={td}>Payment details you&apos;ve chosen to display</td></tr>
                 <tr><td style={td}>Send transactional emails: invites, settlement reminders, invite-link expiry notices, dormant-group reactivation nudges, account notices</td><td style={td}>Account and expense data, via Brevo</td></tr>
                 <tr><td style={td}>Generate AI-powered insights and parse natural-language expense messages</td><td style={td}>Expense text, via OpenRouter</td></tr>
-                <tr><td style={td}>Understand how the Service is used, to improve it</td><td style={td}>Usage and device data, via our analytics tools</td></tr>
-                <tr><td style={td}>Respond to support requests and enforce our Terms of Service</td><td style={td}>Whatever you send us, plus account/expense context as needed</td></tr>
+                <tr><td style={td}>Understand how the Service is used, to improve it</td><td style={td}>Usage and device data, via Divisio&apos;s analytics tools</td></tr>
+                <tr><td style={td}>Respond to support requests and enforce the Terms of Service</td><td style={td}>Whatever you send, plus account/expense context as needed</td></tr>
                 <tr><td style={td}>Detect and prevent abuse (ghost-invite spam, credential stuffing, scripted signups)</td><td style={td}>Usage and log data, rate-limit counters</td></tr>
               </tbody>
             </table>
             <p style={p}>
-              We do not sell your personal data to anyone, for any reason, and we do not use your expense content
+              Divisio does not sell your personal data to anyone, for any reason, and does not use your expense content
               for advertising.
             </p>
 
-            <h2 id="p5" style={h2}>5. Third parties we share data with</h2>
+            <h2 id="p5" style={h2}>5. Third parties data is shared with</h2>
             <p style={p}>
-              We don&apos;t build everything ourselves. Below is every third party that receives some of your data
-              today, what they receive, and why. We will update this list, and notify registered users, if it
+              Not everything is built in-house. Below is every third party that receives some of your data
+              today, what they receive, and why. This list will be updated, and registered users notified, if it
               changes.
             </p>
 
@@ -315,8 +312,8 @@ export default function PrivacyPage() {
             </p>
             <p style={p}>
               <strong>Being direct about the risk here:</strong> these underlying models change over time, and each
-              one has its own data-retention and training policy, which we have not individually and exhaustively
-              verified for every model in rotation. Where feasible, we take steps to reduce exposure (for example,
+              one has its own data-retention and training policy, which has not been individually and exhaustively
+              verified for every model in rotation. Where feasible, steps are taken to reduce exposure (for example,
               avoiding sending more personal information than the feature actually needs, such as using generic
               placeholders instead of real names where possible). But if the idea of your expense descriptions
               passing through a third-party AI model bothers you, please avoid using the AI Insights and
@@ -324,8 +321,8 @@ export default function PrivacyPage() {
               entry, groups, balances, settlements) do not require them and work identically without them.
             </p>
             <p style={p}>
-              This is explicitly flagged in our own internal product planning as the single highest residual privacy
-              risk in the Service today, and it is the first thing we intend to harden (model-by-model verification,
+              This is explicitly flagged in Divisio&apos;s own internal product planning as the single highest residual privacy
+              risk in the Service today, and it is the first thing intended to be hardened (model-by-model verification,
               stronger redaction before sending) as the product grows past its earliest stage.
             </p>
 
@@ -340,41 +337,41 @@ export default function PrivacyPage() {
 
             <h3 id="p5.3" style={h3}>5.3 Email delivery</h3>
             <p style={p}>
-              We use <strong>Brevo</strong> to send transactional emails (invites, reminders, link-expiry notices,
+              Divisio uses <strong>Brevo</strong> to send transactional emails (invites, reminders, link-expiry notices,
               reactivation nudges, account notices). Brevo receives the recipient&apos;s email address and the
-              content of the email being sent, and is bound by its own data-processing terms as our email vendor.
+              content of the email being sent, and is bound by its own data-processing terms as Divisio&apos;s email vendor.
             </p>
 
             <h3 id="p5.4" style={h3}>5.4 Hosting and infrastructure</h3>
             <p style={p}>
               The Service is hosted on standard cloud infrastructure and database providers, which process data as
               needed to run the Service (storage, compute, caching), under their own security and compliance
-              standards. We do not use these providers to profile or advertise to you.
+              standards. These providers are not used to profile or advertise to you.
             </p>
 
             <h3 id="p5.5" style={h3}>5.5 Payment rails you use directly</h3>
             <p style={p}>
               When you actually pay someone (UPI, bank transfer, cash, or anything else), that transaction happens
               entirely outside Divisio, between you and the other person, through whatever payment rail you both
-              choose. We are not a party to it, we do not receive a copy of it, and your bank or payment app&apos;s
+              choose. Divisio is not a party to it, does not receive a copy of it, and your bank or payment app&apos;s
               own privacy policy governs that transaction, not this one.
             </p>
 
             <h3 id="p5.6" style={h3}>5.6 Legal disclosure</h3>
             <p style={p}>
-              We may disclose personal data if required to by law, by a valid governmental or court order, or where
-              we believe in good faith that disclosure is necessary to protect the rights, property, or safety of
+              Personal data may be disclosed if required to by law, by a valid governmental or court order, or where
+              there is a good-faith belief that disclosure is necessary to protect the rights, property, or safety of
               Divisio, its users, or the public.
             </p>
 
-            <h2 id="p6" style={h2}>6. What we don&apos;t do</h2>
+            <h2 id="p6" style={h2}>6. What Divisio does not do</h2>
             <ul style={{ paddingLeft: "var(--spacing-6)", margin: 0 }}>
-              <li style={li}>We do not process, hold, or move money of any kind, at any point.</li>
-              <li style={li}>We do not sell personal data.</li>
-              <li style={li}>We do not use your expense content to target you with ads.</li>
-              <li style={li}>We do not verify, mediate, or adjudicate the amounts, debts, or balances users record;
-                see our Terms of Service.</li>
-              <li style={li}>We do not require a phone number for login, and we never use a phone number for
+              <li style={li}>Divisio does not process, hold, or move money of any kind, at any point.</li>
+              <li style={li}>Divisio does not sell personal data.</li>
+              <li style={li}>Divisio does not use your expense content to target you with ads.</li>
+              <li style={li}>Divisio does not verify, mediate, or adjudicate the amounts, debts, or balances users record;
+                see the Terms of Service.</li>
+              <li style={li}>A phone number is not required for login, and a phone number is never used for
                 invite-matching.</li>
             </ul>
 
@@ -401,8 +398,8 @@ export default function PrivacyPage() {
             <h3 id="p7.3" style={h3}>7.3 Deleting a group</h3>
             <p style={p}>
               Deleting a group entirely is not currently a self-service action, specifically to protect the shared
-              financial history of other members who may still need it. If you want a group removed, email us at the
-              address in Section 11 and we will review and handle it manually.
+              financial history of other members who may still need it. If you want a group removed, email the
+              address in Section 11 and the request will be reviewed and handled manually.
             </p>
 
             <h3 id="p7.4" style={h3}>7.4 Leaving a group without deleting your account</h3>
@@ -418,9 +415,9 @@ export default function PrivacyPage() {
             <p style={p}>
               This marketing website (the pages you&apos;re browsing now, separate from the app) uses minimal,
               privacy-first analytics that do not require a cookie-consent banner because they do not track you
-              individually across sites. The reCAPTCHA script on our contact page may set cookies as part of
+              individually across sites. The reCAPTCHA script on the contact page may set cookies as part of
               Google&apos;s own spam-detection system; see Google&apos;s Privacy Policy and Terms of Service, linked
-              on our contact page, for details on that specific component.
+              on the contact page, for details on that specific component.
             </p>
             <p style={p}>
               The Divisio app (a separate product from this website) uses the analytics tools listed in Section 5.2,
@@ -433,7 +430,7 @@ export default function PrivacyPage() {
               <thead>
                 <tr>
                   <th style={th}>Data type</th>
-                  <th style={th}>How long we keep it</th>
+                  <th style={th}>How long it is kept</th>
                 </tr>
               </thead>
               <tbody>
@@ -441,19 +438,19 @@ export default function PrivacyPage() {
                 <tr><td style={td}>Expense, group, and activity data</td><td style={td}>Indefinitely, as the accurate shared record other users rely on, even after you leave a group or delete your account</td></tr>
                 <tr><td style={td}>Ghost-member data</td><td style={td}>Until claimed, removed on request, or no longer tied to any active balance</td></tr>
                 <tr><td style={td}>Payment details you display</td><td style={td}>Until you remove them from your account settings</td></tr>
-                <tr><td style={td}>Content sent to third-party AI</td><td style={td}>Governed by the third-party model&apos;s own retention policy, outside our direct control; see Section 5.1</td></tr>
+                <tr><td style={td}>Content sent to third-party AI</td><td style={td}>Governed by the third-party model&apos;s own retention policy, outside Divisio&apos;s direct control; see Section 5.1</td></tr>
                 <tr><td style={td}>Usage, device, and server logs</td><td style={td}>A limited rolling window, kept only as long as useful for security and debugging</td></tr>
-                <tr><td style={td}>Contact-form submissions</td><td style={td}>Until resolved, then archived for a reasonable period for our own records</td></tr>
+                <tr><td style={td}>Contact-form submissions</td><td style={td}>Until resolved, then archived for a reasonable period for Divisio&apos;s own records</td></tr>
               </tbody>
             </table>
 
             <h2 id="p10" style={h2}>10. Your rights, and how to use them</h2>
             <p style={p}>
-              Under the DPDP Act, and as a matter of our own policy regardless of where you&apos;re located, you can
-              ask us to:
+              Under the DPDP Act, and as a matter of Divisio&apos;s own policy regardless of where you&apos;re located, you can
+              ask Divisio to:
             </p>
             <ul style={{ paddingLeft: "var(--spacing-6)", margin: 0, marginBottom: "var(--spacing-4)" }}>
-              <li style={li}><strong>Access:</strong> tell you what personal data we hold about you.</li>
+              <li style={li}><strong>Access:</strong> be told what personal data Divisio holds about you.</li>
               <li style={li}><strong>Correct:</strong> fix inaccurate or incomplete data.</li>
               <li style={li}><strong>Erase:</strong> delete your data, subject to Section 7&apos;s limits around
                 preserving other users&apos; accurate shared history.</li>
@@ -462,12 +459,12 @@ export default function PrivacyPage() {
               <li style={li}><strong>Nominate:</strong> in the event of your death or incapacity, nominate another
                 individual to exercise these rights on your behalf, as provided under the DPDP Act.</li>
               <li style={li}><strong>Grievance redressal:</strong> raise a complaint about how your data has been
-                handled; see Section 11 below for how and how fast we respond.</li>
+                handled; see Section 11 below for how and how fast a response can be expected.</li>
             </ul>
             <p style={p}>
-              To exercise any of these, email us at the address in Section 11. We aim to acknowledge every privacy
-              request within 7 days and resolve it within 30 days, given this is currently a one-person operation;
-              we will tell you directly if a specific request genuinely needs longer.
+              To exercise any of these, email the address in Section 11. Every privacy request is acknowledged
+              within 7 days and resolved within 30 days as a target, given this is currently a one-person operation;
+              you will be told directly if a specific request genuinely needs longer.
             </p>
 
             <h2 id="p11" style={h2}>11. Grievance Officer and contact</h2>
@@ -488,27 +485,27 @@ export default function PrivacyPage() {
 
             <h2 id="p12" style={h2}>12. Security</h2>
             <p style={p}>
-              We take reasonable technical and organizational measures to protect your data, including encrypted
+              Reasonable technical and organizational measures are taken to protect your data, including encrypted
               connections (HTTPS) across the Service, hashed and salted passwords (never stored in plain text), and
               rate-limiting on login and signup endpoints to deter credential-stuffing and automated abuse. No
-              system is perfectly secure, and as an early-stage product we have not yet commissioned an independent
-              security audit; we will note here if and when one is completed.
+              system is perfectly secure, and as an early-stage product Divisio has not yet commissioned an independent
+              security audit; this section will be updated if and when one is completed.
             </p>
 
             <h2 id="p13" style={h2}>13. International users and cross-border transfer</h2>
             <p style={p}>
               Divisio is designed to support multi-currency, multi-country trips and groups, so your data may be
               accessed by, or stored on infrastructure located in, a country other than your own as part of normal
-              Service operation (for example, if a fellow group member or our infrastructure provider is based
+              Service operation (for example, if a fellow group member or Divisio&apos;s infrastructure provider is based
               elsewhere). By using the Service, you consent to this transfer, which is handled under the same
               protections described throughout this policy.
             </p>
 
             <h2 id="p14" style={h2}>14. Children</h2>
             <p style={p}>
-              Divisio is not directed at children, and we don&apos;t knowingly collect data from anyone under 18. If
-              you believe a child has created an account or been added as a ghost member, email us at the address in
-              Section 11 and we will remove the relevant data promptly.
+              Divisio is not directed at children, and does not knowingly collect data from anyone under 18. If
+              you believe a child has created an account or been added as a ghost member, email the address in
+              Section 11 and the relevant data will be removed promptly.
             </p>
 
             <h2 id="p15" style={h2}>15. Automated processing</h2>
@@ -522,8 +519,8 @@ export default function PrivacyPage() {
 
             <h2 id="p16" style={h2}>16. Changes to this policy</h2>
             <p style={p}>
-              If we make a material change to this policy, we&apos;ll update the date at the top, publish the new
-              version here, and, for registered users, send an email letting you know what changed. Continued use of
+              If a material change is made to this policy, the date at the top will be updated, the new
+              version published here, and, for registered users, an email sent letting you know what changed. Continued use of
               the Service after a change takes effect means you accept the updated policy. If you do not agree with
               a change, you can delete your account as described in Section 7.1.
             </p>

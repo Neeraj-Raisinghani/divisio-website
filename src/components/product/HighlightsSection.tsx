@@ -488,11 +488,9 @@ function HighlightRow({
             <span
               style={{
                 display: "block",
-                fontSize: "var(--font-size-xs)",
-                fontWeight: "var(--font-weight-semibold)",
+                fontSize: "var(--font-size-sm)",
+                fontWeight: "var(--font-weight-medium)",
                 color: "var(--brand-strong)",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
                 marginBottom: "var(--spacing-6)",
               }}
             >
@@ -527,28 +525,15 @@ function HighlightRow({
 export default function HighlightsSection() {
   const reduced = useReducedMotion() ?? false;
   return (
-    <section style={{ background: "#F2EBDD" }}>
+    <section style={{ background: "var(--surface-tan)", paddingTop: "var(--section-spacing)" }}>
       <div style={{ maxWidth: "var(--container-width)", margin: "0 auto", padding: "0 var(--spacing-12)", boxSizing: "border-box" }}>
         <motion.div
-          style={{ textAlign: "center", maxWidth: 640, margin: "0 auto var(--spacing-16)" }}
+          style={{ textAlign: "center", maxWidth: 640, margin: "0 auto var(--spacing-10)" }}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.6 }}
           variants={fadeUp}
         >
-          <span
-            style={{
-              display: "block",
-              fontSize: "var(--font-size-xs)",
-              fontWeight: "var(--font-weight-semibold)",
-              color: "var(--brand-strong)",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              marginBottom: "var(--spacing-10)",
-            }}
-          >
-            Highlights
-          </span>
           <h2
             style={{
               fontFamily: "var(--font-display)",

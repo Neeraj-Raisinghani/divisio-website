@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import Button from "@/components/Button";
+import SpecularButton from "@/components/SpecularButton";
+
+const CREAM = "#FFFAF3";
+const BRAND = "#FF5E1F";
 
 const SWAP_WORDS = ["friendships", "roommates", "trips", "groups", "flatmates", "squads"];
 const SWAP_INTERVAL_MS = 1500;
@@ -191,12 +194,33 @@ export default function HeroWordSwap() {
             marginTop: "var(--spacing-10)",
           }}
         >
-          <Button href="https://app.divisio.neerajraisinghani.com" size="lg" hierarchy="primary" shape="rounded">
+          <SpecularButton
+            href="https://app.divisio.neerajraisinghani.com"
+            size="lg"
+            radius={8}
+            tint={BRAND}
+            tintOpacity={1}
+            textColor={CREAM}
+            lineColor={CREAM}
+            baseColor={BRAND}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Get started
-          </Button>
-          <Button href="/product" size="lg" hierarchy="secondary" shape="rounded">
+          </SpecularButton>
+          <SpecularButton
+            href="/product"
+            size="lg"
+            radius={8}
+            tint="#2A2A28"
+            tintOpacity={0.06}
+            textColor="#2A2A28"
+            lineColor="#2A2A28"
+            baseColor={CREAM}
+            style={{ border: "1px solid var(--border)" }}
+          >
             See how it works
-          </Button>
+          </SpecularButton>
         </motion.div>
       </div>
     </section>

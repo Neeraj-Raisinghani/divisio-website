@@ -4,13 +4,13 @@
 // needs SPF/DKIM authenticated in Brevo's sender domain settings before go-live.
 
 export const ADMIN_NOTIFICATION_SENDER = {
-  name: "Divisio",
+  name: "Divisio by Neeraj Raisinghani",
   email: "contact@divisio.neerajraisinghani.com",
 };
 
 export const AUTO_REPLY_SENDER = {
-  name: "Divisio",
+  name: "Divisio by Neeraj Raisinghani",
   email: "reachout@divisio.neerajraisinghani.com",
 };
 
-export const TEAM_INBOX = process.env.TEAM_INBOX || "contact@divisio.neerajraisinghani.com";
+export const TEAM_INBOX = process.env.TEAM_INBOX || "divisio@neerajraisinghani.com";

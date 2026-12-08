@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Button from "@/components/Button";
+import SpecularButton from "@/components/SpecularButton";
 import SplitText from "@/components/SplitText";
 import BlurText from "@/components/BlurText";
 import GsapReveal from "@/components/about/GsapReveal";
@@ -147,12 +147,33 @@ export default function AboutPage() {
 
             {/* CTAs — right side, level with the headline */}
             <div style={{ position: "absolute", right: 0, bottom: 0, display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: "var(--spacing-10)" }}>
-              <Button href="https://app.divisio.neerajraisinghani.com" size="lg" hierarchy="primary" shape="rounded">
+              <SpecularButton
+                href="https://app.divisio.neerajraisinghani.com"
+                size="lg"
+                radius={8}
+                tint="#FF5E1F"
+                tintOpacity={1}
+                textColor="#FFFAF3"
+                lineColor="#FFFAF3"
+                baseColor="#FF5E1F"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Get started
-              </Button>
-              <Button href="/product" size="lg" hierarchy="secondary" shape="rounded">
+              </SpecularButton>
+              <SpecularButton
+                href="/product"
+                size="lg"
+                radius={8}
+                tint="#2A2A28"
+                tintOpacity={0.06}
+                textColor="#2A2A28"
+                lineColor="#2A2A28"
+                baseColor="#FFFAF3"
+                style={{ border: "1px solid var(--border)" }}
+              >
                 See how it works
-              </Button>
+              </SpecularButton>
             </div>
 
             {/* Caption — tucked under the panels, bottom right */}
@@ -210,20 +231,6 @@ export default function AboutPage() {
               </div>
 
               <div style={{ textAlign: "right" }}>
-                <span
-                  style={{
-                    display: "inline-block",
-                    fontSize: "var(--font-size-sm)",
-                    fontWeight: "var(--font-weight-semibold)",
-                    color: "var(--brand-strong)",
-                    background: "var(--brand-dim)",
-                    padding: "6px 14px",
-                    borderRadius: "var(--radius-full)",
-                    marginBottom: "var(--spacing-12)",
-                  }}
-                >
-                  Built by two people who hate spreadsheets
-                </span>
                 <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(32px, 4vw, 48px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.03em", lineHeight: 1.08, color: "var(--text)", marginBottom: "var(--spacing-10)" }}>
                   One tap,
                   <br />

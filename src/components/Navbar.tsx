@@ -27,6 +27,20 @@ import {
   Activity01Icon,
   AnalyticsUpIcon,
   RepeatIcon,
+  DashboardCircleIcon,
+  Attachment01Icon,
+  Search01Icon,
+  TelegramIcon,
+  AiSearchIcon,
+  ShuffleIcon,
+  UserRemove01Icon,
+  Add01Icon,
+  Camera01Icon,
+  History,
+  CheckmarkCircle02Icon,
+  Message01Icon,
+  BellDotIcon,
+  FileDownloadIcon,
 } from "@hugeicons/core-free-icons";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -42,6 +56,7 @@ const productCategories = [
       { href: "/product/adjustment-split", label: "Adjustment Split", icon: SlidersHorizontalIcon },
       { href: "/product/itemized-split", label: "Itemized Split", icon: ShoppingBag01Icon },
       { href: "/product/reimbursement-refunds", label: "Reimbursement & Refunds", icon: CardExchange01Icon },
+      { href: "/product/flexible-splits", label: "Flexible Splits", icon: ShuffleIcon },
     ],
   },
   {
@@ -49,8 +64,19 @@ const productCategories = [
     items: [
       { href: "/product/group-management", label: "Group Management", icon: UserGroup02Icon },
       { href: "/product/real-time-balances", label: "Real-time Balances", icon: TrendingUpIcon },
-      { href: "/product/invite-via-link", label: "Invite via Link", icon: CopyLinkIcon },
+      { href: "/product/ghost-member-invites", label: "Invite via Link", icon: CopyLinkIcon },
       { href: "/product/multi-currency-support", label: "Multi-currency Support", icon: Globe02Icon },
+      { href: "/product/group-dashboard", label: "Group Dashboard", icon: DashboardCircleIcon },
+      { href: "/product/non-group-expenses", label: "Non-group Expenses", icon: UserRemove01Icon },
+    ],
+  },
+  {
+    title: "Logging",
+    items: [
+      { href: "/product/add-expense", label: "Add Expense", icon: Add01Icon },
+      { href: "/product/expense-upload", label: "Expense Upload", icon: Camera01Icon },
+      { href: "/product/bills-receipts", label: "Attach Bills & Receipts", icon: Attachment01Icon },
+      { href: "/product/expense-edit-history", label: "Expense Edit History", icon: History },
     ],
   },
   {
@@ -58,8 +84,11 @@ const productCategories = [
     items: [
       { href: "/product/debt-simplification", label: "Debt Simplification", icon: GitBranchIcon },
       { href: "/product/settle-summary", label: "Settle Summary", icon: WhatsappIcon },
+      { href: "/product/record-a-payment", label: "Record a Payment", icon: CheckmarkCircle02Icon },
+      { href: "/product/settle-via-text", label: "Settle via Text", icon: Message01Icon },
       { href: "/product/export-reports", label: "Export & Reports", icon: FileExportIcon },
       { href: "/product/payment-reminders", label: "Payment Reminders", icon: BellIcon },
+      { href: "/product/telegram-bot", label: "Telegram Bot Settling", icon: TelegramIcon },
     ],
   },
   {
@@ -68,7 +97,11 @@ const productCategories = [
       { href: "/product/spending-insights", label: "Spending Insights", icon: AnalyticsUpIcon },
       { href: "/product/expense-comments", label: "Expense Comments", icon: Comment01Icon },
       { href: "/product/activity-feed", label: "Activity Feed", icon: Activity01Icon },
+      { href: "/product/notifications", label: "Notifications", icon: BellDotIcon },
       { href: "/product/recurring-expenses", label: "Recurring Expenses", icon: RepeatIcon },
+      { href: "/product/ai-insights", label: "AI Insights", icon: AiSearchIcon },
+      { href: "/product/search", label: "Search", icon: Search01Icon },
+      { href: "/product/full-account-export", label: "Full Account Export", icon: FileDownloadIcon },
     ],
   },
 ];
@@ -220,10 +253,10 @@ export default function Navbar() {
               <div style={{
                 background: "var(--surface)",
                 border: "1px solid var(--border)", borderRadius: "var(--radius-4)",
-                padding: "var(--spacing-10)", width: "min(90vw, 880px)", boxShadow: "var(--shadow-lg)",
+                padding: "var(--spacing-10)", width: "min(92vw, 1040px)", boxShadow: "var(--shadow-lg)",
                 whiteSpace: "normal",
               }}>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--spacing-8)" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "var(--spacing-6)" }}>
                   {productCategories.map((cat) => (
                     <div key={cat.title}>
                       <div style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--brand)", padding: "0 var(--spacing-3)", marginBottom: "var(--spacing-3)" }}>
@@ -253,9 +286,9 @@ export default function Navbar() {
                 </div>
                 <style>{`
                   .product-link { transition: background 0.18s ease, transform 0.18s ease; }
-                  .product-link:hover { background: var(--surface-2); transform: translateX(2px); }
+                  .product-link:hover { background: var(--brand-dim); transform: translateX(2px); }
                   .product-link-icon { transition: background 0.18s ease, color 0.18s ease; }
-                  .product-link:hover .product-link-icon { background: var(--brand); color: var(--on-brand); }
+                  .product-link:hover .product-link-icon { background: var(--text); color: var(--on-brand); }
                   .product-link-text { transition: color 0.18s ease; }
                   .product-link:hover .product-link-text { color: var(--brand); }
                 `}</style>

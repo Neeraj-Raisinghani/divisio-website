@@ -23,7 +23,7 @@ const levels = [
 
 export default function ControlLevelsSection() {
   return (
-    <section style={{ padding: "var(--section-spacing) var(--spacing-12)", background: "var(--surface)" }}>
+    <section style={{ padding: "var(--section-spacing) var(--spacing-12)", background: "var(--surface-tan)" }}>
       <div style={{ maxWidth: "var(--container-width)", margin: "0 auto" }}>
         <GsapReveal>
           <div
@@ -50,7 +50,7 @@ export default function ControlLevelsSection() {
               You decide how much Divisio simplifies.
             </h2>
             <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", lineHeight: 1.6, maxWidth: 380, textAlign: "right" }}>
-              From a fully reduced settlement to the raw, unsimplified list — pick the right view for each group.
+              From a fully reduced settlement to the raw, unsimplified list, pick the right view for each group.
             </p>
           </div>
         </GsapReveal>

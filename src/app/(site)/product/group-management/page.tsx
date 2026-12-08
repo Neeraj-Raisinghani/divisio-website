@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 
 export const metadata: Metadata = {
   title: "Group Management",
@@ -7,49 +8,46 @@ export const metadata: Metadata = {
   openGraph: { title: "Group Management | Divisio", description: "Unlimited groups, invite via link, full history. A group for every context.", url: "https://divisio.in/product/group-management" },
 };
 
-const wrap: React.CSSProperties = { maxWidth: "var(--container-width)", margin: "0 auto", padding: "0 var(--spacing-12)", boxSizing: "content-box" };
-
 export default function GroupManagementPage() {
   return (
-    <>
-      <section style={{ paddingTop: 120, paddingBottom: "var(--section-spacing)" }}>
-        <div style={wrap}>
-          <div style={{ maxWidth: 640, margin: "0 auto", textAlign: "center" }}>
-            <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(30px, 4.5vw, 54px)", fontWeight: "var(--font-weight-bold)", letterSpacing: "-0.03em", lineHeight: 1.06, marginBottom: "var(--spacing-12)" }}>
-              A group for every context.<br />Nothing mixed up.
-            </h1>
-            <p style={{ fontSize: "var(--font-size-base)", color: "var(--text-2)", lineHeight: 1.75 }}>
-              Goa trip, flat expenses, college group, work team lunch  |  every group gets its own space, its own history, and its own settlement state.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section style={{ padding: "0 var(--spacing-12) var(--section-spacing)" }}>
-        <style>{`
-          .group-feature-card { transition: box-shadow 0.2s ease, transform 0.2s ease; }
-          .group-feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-        `}</style>
-        <div style={wrap}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--spacing-8)" }} className="three-col">
-            {[
-              { title: "Unlimited groups", body: "Create as many groups as you need. No per-group limits.", color: "var(--color-blue-500)", bg: "var(--color-blue-100)" },
-              { title: "Invite via link", body: "Share a group link. Members join instantly, no account required to view.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
-              { title: "Full expense history", body: "Every expense logged, searchable, and editable. Nothing lost in a chat thread.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
-              { title: "Edit at any time", body: "Made a mistake? Update or remove any expense. Balances recalculate automatically.", color: "var(--color-purple-700)", bg: "var(--color-purple-100)" },
-              { title: "Member management", body: "Add or remove members. Balances adjust for any outstanding amounts.", color: "var(--color-yellow-700)", bg: "var(--color-yellow-100)" },
-              { title: "Group archive", body: "Trip over? Archive the group. The history stays, so you can always look back.", color: "var(--color-red-500)", bg: "var(--color-red-100)" },
-            ].map((f) => (
-              <div key={f.title} className="group-feature-card" style={{ padding: "22px 22px 26px", borderRadius: "var(--radius-4)", background: f.bg, border: "1px solid var(--border)", textAlign: "center", boxShadow: "var(--shadow-xs)" }}>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--font-size-base)", fontWeight: "var(--font-weight-semibold)", letterSpacing: "-0.01em", marginBottom: "var(--spacing-5)", color: f.color }}>{f.title}</div>
-                <div style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", lineHeight: 1.65 }}>{f.body}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <style>{`@media (max-width: 768px) { .three-col { grid-template-columns: 1fr !important; } }`}</style>
-    </>
+    <ProductPageTemplate
+      category="Organizing"
+      title={<>A group for every <span style={{ color: "var(--brand)" }}>context</span>.</>}
+      lead="A Goa trip, a flat, a college friend circle, a work lunch group. Each one gets its own space, its own history, and its own settlement state."
+      problem={[
+        "Shared expenses rarely belong to just one context. A flatmate might also be on a trip with some of the same people and in a separate work lunch group with none of them, and mixing those expenses together makes it impossible to tell what belongs where or who actually owes what in each one.",
+        "A single running tally, or worse, a chat thread full of half-remembered IOUs, breaks down fast once more than one context is in play. Each group needs its own boundary: its own members, its own expense history, and its own balances that don't bleed into any other group.",
+      ]}
+      stepsIntro="Setting up a group takes a few seconds, and nothing about it requires every member to already have the app."
+      steps={[
+        { n: "1", title: "Create a group", body: "Name it for whatever it actually is, a trip, a flat, a team lunch, and it's ready immediately with no setup required.", color: "var(--brand)", bg: "var(--brand-dim)" },
+        { n: "2", title: "Invite by link", body: "Share a group link. Anyone who opens it joins the group and can view balances right away, no account required to see what they owe.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
+        { n: "3", title: "Log expenses as they happen", body: "Every expense is recorded against that group alone, searchable later and never mixed with any other group's history.", color: "var(--color-green-700)", bg: "var(--color-green-100)" },
+        { n: "4", title: "Edit or manage members anytime", body: "Fix a mistaken expense, or add and remove members as the group changes, balances recalculate automatically either way.", color: "var(--brand)", bg: "var(--brand-dim)" },
+        { n: "5", title: "Archive when it's done", body: "Once a trip or project wraps, archive the group. The full history stays intact and searchable, it just stops cluttering the active list.", color: "var(--color-orange-500)", bg: "var(--color-orange-100)" },
+      ]}
+      details={[
+        { title: "Unlimited groups", body: "Create as many groups as actually reflect your life, a trip, a flat, a team. There's no per-group limit." },
+        { title: "Invite via link", body: "A single link adds a new member instantly. They can view the group and their balance without creating an account first." },
+        { title: "Full expense history", body: "Every expense in a group stays logged, searchable, and editable. Nothing depends on anyone remembering a chat thread." },
+        { title: "Edit at any time", body: "A wrong amount or a missed participant can be corrected on any expense, and balances update automatically for the whole group." },
+        { title: "Member management", body: "Add or remove members as a group changes. Outstanding balances for anyone leaving are accounted for, not silently dropped." },
+        { title: "Archive, don't delete", body: "Closing out a group keeps its full history in place for later reference, it just moves out of the active list." },
+      ]}
+      related={[
+        { label: "Real-Time Balances", href: "/product/real-time-balances", description: "Every member sees the same updated balance the instant an expense is added." },
+        { label: "Group Dashboard", href: "/product/group-dashboard", description: "See every balance and expense for a group in one place." },
+        { label: "Ghost Member Invites", href: "/product/ghost-member-invites", description: "Add someone to a split before they've created an account." },
+      ]}
+      faq={[
+        { q: "Is there a limit to how many groups I can be part of?", a: "No. You can create or join as many groups as you need, with no per-group or total limit." },
+        { q: "Does everyone in a group need a Divisio account?", a: "No. Only the person creating the group needs an account. Everyone else can join through a link and view the group, their balance, and the expense history for free." },
+        { q: "What happens to a group's history after I archive it?", a: "Nothing is deleted. The full expense history and final balances stay accessible, archiving just removes it from the active group list." },
+        { q: "Can I remove someone from a group who still owes money?", a: "Yes, but their outstanding balance stays on record rather than disappearing. It's visible to the group even after they're removed." },
+        { q: "Can I rename a group or change who's in it later?", a: "Yes. A group's name and membership can both be changed at any time, and balances recalculate automatically when membership changes." },
+      ]}
+      ctaHeadline="Give every part of your life its own group."
+      ctaDescription="Create a group in seconds, invite by link, and keep every context's expenses exactly where they belong."
+    />
   );
 }

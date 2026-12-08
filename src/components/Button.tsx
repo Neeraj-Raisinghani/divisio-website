@@ -61,12 +61,12 @@ const hierarchyStyles: Record<Hierarchy, { normal: CSSProperties; hover: CSSProp
   },
   secondary: {
     normal: { background: "var(--surface)", color: "var(--text)", border: "1px solid var(--border)", transform: "translateY(0)" },
-    hover:  { background: "var(--surface-2)" },
+    hover:  { background: "var(--brand)", color: "var(--on-brand)", borderColor: "var(--brand)" },
     active: { transform: "translateY(1px)" },
   },
   ghost: {
     normal: { background: "transparent", color: "var(--text-2)", border: "1px solid transparent", transform: "translateY(0)" },
-    hover:  { background: "var(--surface-2)" },
+    hover:  { background: "var(--brand)", color: "var(--on-brand)" },
     active: { transform: "translateY(1px)" },
   },
 };

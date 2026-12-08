@@ -1,0 +1,39 @@
+# Divisio
+
+> Divisio is a web app for splitting shared expenses between friends, flatmates, and trip groups. It tracks who paid, who owes, and reduces every group's debts to the fewest payments needed to settle up.
+
+Divisio never processes, holds, or transfers money. Settling a debt in Divisio is a self-reported record of a payment that happened outside the app (bank transfer, cash, or any other method), not a real money transfer.
+
+## What it does
+
+- Splits a bill equally, by exact amount, by percentage, by weighted shares, by item, or with a manual adjustment.
+- Reduces every group's debts to the minimum number of payments needed to clear all balances (debt simplification).
+- Lets someone be added to a shared expense by email before they have a Divisio account (a "ghost member"), with their share tracked immediately and an invite sent automatically.
+- Supports multi-currency expenses, locking the exchange rate at the moment each expense is logged.
+- Keeps a permanent, append-only edit history on every expense, visible to everyone included in its split.
+- Offers a Telegram bot that logs an expense from a plain-language text message, with no app open required.
+- Generates AI-written spending insights and summaries on top of deterministically computed numbers.
+- Exports a group's ledger, or a user's full account history, as an Excel workbook.
+
+## Who it's for
+
+Anyone splitting recurring or one-off shared costs: a trip group, flatmates, or a friend group. There is no separate "mode" for each use case, it's one product.
+
+## Pricing
+
+Only the person who creates a group needs an account. Every other member joins by link and uses the group for free.
+
+## Links
+
+- Homepage: https://divisio.in
+- Product overview: https://divisio.in/product
+- About: https://divisio.in/about
+- FAQ: https://divisio.in/faq
+- Use cases: https://divisio.in/use-cases
+- Contact: https://divisio.in/contact
+- Privacy Policy: https://divisio.in/privacy
+- Terms of Service: https://divisio.in/terms
+
+## Contact
+
+Email: divisio@neerajraisinghani.com

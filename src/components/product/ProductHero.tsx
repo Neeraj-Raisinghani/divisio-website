@@ -5,8 +5,6 @@ import SplitText from "@/components/SplitText";
 import BlurText from "@/components/BlurText";
 import SpecularButton from "@/components/SpecularButton";
 import Grainient from "@/components/reactbits/Grainient";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { FlashIcon } from "@hugeicons/core-free-icons";
 
 // Literal hex, not CSS vars — SpecularButton's WebGL probe reads fillStyle
 // off a detached canvas with no DOM cascade. Keep in sync with --bg / --text.
@@ -52,24 +50,6 @@ export default function ProductHero() {
         </motion.div>
 
         <motion.div style={{ position: "relative", zIndex: 1, maxWidth: 880, margin: "0 auto", y: textY, opacity: textOpacity }}>
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "var(--spacing-6)",
-              fontSize: "var(--font-size-sm)",
-              fontWeight: "var(--font-weight-semibold)",
-              color: "var(--on-brand)",
-              background: "color-mix(in srgb, var(--on-brand) 16%, transparent)",
-              padding: "8px 16px",
-              borderRadius: "var(--radius-full)",
-              marginBottom: "var(--spacing-16)",
-            }}
-          >
-            <HugeiconsIcon icon={FlashIcon} size={16} color="var(--on-brand)" strokeWidth={2} />
-            Product
-          </span>
-
           <SplitText
             tag="h1"
             text="Everything Divisio does."
@@ -118,7 +98,7 @@ export default function ProductHero() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Get started free
+              Get started
             </SpecularButton>
 
             <SpecularButton
