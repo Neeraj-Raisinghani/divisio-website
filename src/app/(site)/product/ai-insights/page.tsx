@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "AI Insights",
   description: "Category breakdowns, top spenders, and spending trends, computed exactly, with a plain-language digest on top.",
-  alternates: { canonical: "https://divisio.in/product/ai-insights" },
-  openGraph: { title: "AI Insights | Divisio", description: "Every number computed exactly. The AI only ever writes the summary.", url: "https://divisio.in/product/ai-insights" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/ai-insights" },
+  openGraph: { images: ["/opengraph-image"], title: "AI Insights | Divisio", description: "Every number computed exactly. The AI only ever writes the summary.", url: "https://divisio.neerajraisinghani.com/product/ai-insights" },
 };
 
 export default function AiInsightsPage() {

@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Group Management",
   description: "Create unlimited groups for trips, flats, and friend squads. Invite via link, full expense history, edit at any time.",
-  alternates: { canonical: "https://divisio.in/product/group-management" },
-  openGraph: { title: "Group Management | Divisio", description: "Unlimited groups, invite via link, full history. A group for every context.", url: "https://divisio.in/product/group-management" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/group-management" },
+  openGraph: { images: ["/opengraph-image"], title: "Group Management | Divisio", description: "Unlimited groups, invite via link, full history. A group for every context.", url: "https://divisio.neerajraisinghani.com/product/group-management" },
 };
 
 export default function GroupManagementPage() {

@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Adjustment Split",
   description: "Start from an equal split, then nudge individual amounts up or down by a fixed adjustment. No need to retype everyone's exact share.",
-  alternates: { canonical: "https://divisio.in/product/adjustment-split" },
-  openGraph: { title: "Adjustment Split | Divisio", description: "Most of a bill is equal. Adjustment split handles the one or two people who aren't, without redoing the whole split.", url: "https://divisio.in/product/adjustment-split" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/adjustment-split" },
+  openGraph: { images: ["/opengraph-image"], title: "Adjustment Split | Divisio", description: "Most of a bill is equal. Adjustment split handles the one or two people who aren't, without redoing the whole split.", url: "https://divisio.neerajraisinghani.com/product/adjustment-split" },
 };
 
 export default function AdjustmentSplitPage() {

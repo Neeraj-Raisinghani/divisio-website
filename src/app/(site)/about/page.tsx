@@ -14,8 +14,8 @@ import UseCasesTabs from "@/components/about/UseCasesTabs";
 export const metadata: Metadata = {
   title: "About",
   description: "Divisio was built to end the awkward money conversation after every trip. One graph algorithm, minimum transfers, no spreadsheet needed.",
-  alternates: { canonical: "https://divisio.in/about" },
-  openGraph: { title: "About | Divisio", description: "Built to end the awkward money conversation after every trip.", url: "https://divisio.in/about" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/about" },
+  openGraph: { images: ["/opengraph-image"], title: "About | Divisio", description: "Built to end the awkward money conversation after every trip.", url: "https://divisio.neerajraisinghani.com/about" },
 };
 
 const wrap: React.CSSProperties = { maxWidth: "var(--container-width)", margin: "0 auto", padding: "0 var(--spacing-12)", boxSizing: "content-box" };

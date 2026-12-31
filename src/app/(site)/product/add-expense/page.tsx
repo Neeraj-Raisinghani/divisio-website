@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Add Expense",
   description: "Log an expense in a couple of taps, with full control over split, category, and date whenever you want it.",
-  alternates: { canonical: "https://divisio.in/product/add-expense" },
-  openGraph: { title: "Add Expense | Divisio", description: "Fast by default, fully adjustable when you need it.", url: "https://divisio.in/product/add-expense" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/add-expense" },
+  openGraph: { images: ["/opengraph-image"], title: "Add Expense | Divisio", description: "Fast by default, fully adjustable when you need it.", url: "https://divisio.neerajraisinghani.com/product/add-expense" },
 };
 
 export default function AddExpensePage() {

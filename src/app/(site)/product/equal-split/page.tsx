@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Equal Split",
   description: "Split a bill equally, down to the paise. No remainder dumped onto whoever added the expense.",
-  alternates: { canonical: "https://divisio.in/product/equal-split" },
-  openGraph: { title: "Equal Split | Divisio", description: "Every share shown at full fractional precision. No rounding tricks.", url: "https://divisio.in/product/equal-split" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/equal-split" },
+  openGraph: { images: ["/opengraph-image"], title: "Equal Split | Divisio", description: "Every share shown at full fractional precision. No rounding tricks.", url: "https://divisio.neerajraisinghani.com/product/equal-split" },
 };
 
 export default function EqualSplitPage() {

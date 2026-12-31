@@ -200,18 +200,9 @@ export default function Navbar() {
           }}
         />
       <div style={{ height: 60, display: "flex", alignItems: "center", justifyContent: "space-between", position: "relative" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: "var(--spacing-3)" }}>
-          <span style={{
-            display: "inline-flex", alignItems: "center", justifyContent: "center",
-            width: 28, height: 28, borderRadius: "var(--radius-2)", background: "var(--brand)", flexShrink: 0,
-          }}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--on-brand)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-            </svg>
-          </span>
-          <span style={{ fontFamily: "var(--font-display)", fontWeight: "var(--font-weight-bold)", fontSize: "var(--font-size-md)", letterSpacing: "-0.03em", color: "var(--text)" }}>
-            divisio
-          </span>
+        <Link href="/" style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, nothing to optimize */}
+          <img src="/logo.svg" alt="Divisio" width={97} height={30} />
         </Link>
 
         {/* Desktop nav links — centered independent of logo/CTA */}

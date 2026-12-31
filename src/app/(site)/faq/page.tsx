@@ -6,7 +6,7 @@ import { faqItems } from "@/lib/faq-items";
 export const metadata: Metadata = {
   title: "FAQ",
   description: "Answers to common questions about how Divisio works.",
-  alternates: { canonical: "https://divisio.in/faq" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/faq" },
 };
 
 const faqSchema = {

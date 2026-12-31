@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Itemized Split",
   description: "Assign each item on a receipt to whoever ordered it, and let Divisio work out each person's exact share.",
-  alternates: { canonical: "https://divisio.in/product/itemized-split" },
-  openGraph: { title: "Itemized Split | Divisio", description: "Split by what each person actually ordered, not an even slice of the whole bill.", url: "https://divisio.in/product/itemized-split" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/itemized-split" },
+  openGraph: { images: ["/opengraph-image"], title: "Itemized Split | Divisio", description: "Split by what each person actually ordered, not an even slice of the whole bill.", url: "https://divisio.neerajraisinghani.com/product/itemized-split" },
 };
 
 export default function ItemizedSplitPage() {

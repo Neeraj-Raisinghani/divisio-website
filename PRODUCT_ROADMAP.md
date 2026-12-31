@@ -358,9 +358,17 @@ These are the questions worth answering to push Divisio past feature-parity thin
 ---
 
 ### 27. Recurring Expenses — Edit/Cancel Behavior — ✅ FINALIZED
-**Decided:** Fully editable and cancellable after creation. When editing a future occurrence, show the same choice Google Calendar uses: **"This event" / "This and following events" / "All events."** Reuses a well-understood, familiar UX pattern rather than inventing a new one.
+**Decided:** Fully editable and cancellable after creation.
 
-**Status:** ✅ Finalized — extends decision #20.
+**Editing a recurring occurrence** shows the three-way picker Google Calendar uses: **"This event" / "This and following events" / "All events"** — scoping matters here because an amount or split change may only apply to one month, every future month, or the entire history.
+
+**Stopping a recurring series is a single action — no picker.** A user who wants to stop a series just taps "Stop series" and confirms. There is no meaningful reason to scope a stop — if you want it gone, it's gone. Future cycles are cancelled, no further occurrences fire. The three-way picker does **not** appear for a stop action; showing it would add friction to a decision that has only one real answer.
+
+**Extended (ties to #65 — both conversion directions now decided):**
+- **One-time → recurring:** covered by #65 — toggle on from the expense edit view, no picker needed (only one entry exists), series fires from the next cycle.
+- **Recurring → one-time (stop):** single "Stop series" action with one confirmation. No picker. Past occurrences remain in history exactly as they are. The stop writes one entry in the immutable inline history of the occurrence it was triggered from ("Ravi stopped the recurring series — [date]").
+
+**Status:** ✅ Finalized — extends decisions #20 and #65.
 
 ---
 
@@ -799,6 +807,20 @@ These are the questions worth answering to push Divisio past feature-parity thin
 **Why this needed no new engineering decision:** the bot already has a working confirm-before-finalizing loop (#18) and the receipt-OCR pipeline already exists (#17) for the web app's Expense Upload. This is wiring the second into the first, not inventing new parsing logic.
 
 **Status:** ✅ Finalized.
+
+---
+
+### 65. Converting a One-Time Expense to Recurring — ✅ FINALIZED
+**Problem:** Decision #20 specified that recurring is set at Add Expense time, but a user may forget to toggle it, or may only realize an expense (rent, a subscription, a weekly meal split) is going to repeat after they've already logged the first one as a one-off. With no post-creation conversion path, their only option would be to delete the original and re-enter it — losing any comments, edit history, or partial payments already attached.
+
+**Decided — "from this point forward" conversion, available from the same edit flow (#6/#27):**
+- Any participant in an expense's split (not just the original adder — consistent with the edit-rights rule in #6) can open the expense, enable the recurring toggle, and set an interval. This is an edit and therefore writes an entry in the expense's immutable inline history ("Ravi turned this into a monthly recurring expense — [date]").
+- The existing expense itself is **not changed** — it stays as a one-time historical entry with its original date, amount, and split intact. Converting it to recurring does not retroactively backfill any missed cycles; it only fires future occurrences from the **next** scheduled cycle onward.
+- Once converted, the series behaves exactly like any recurring expense created from scratch (#20, #27): it can be edited ("this and following events"), paused if a participant leaves (#20), or cancelled entirely (#27). The original one-time entry that triggered the series is shown in the expense list as the first entry, visually linked to the series it spawned.
+- **No "make this retroactive" option is offered** — filling in past cycles the user didn't log is a decision, not a system default, and silently back-creating expenses would be unexpected behavior. If they want past cycles logged, they can use backdating (#15) on separate manual entries.
+- **The recurring toggle is disabled (greyed out with a tooltip) if the expense already belongs to a recurring series** — an occurrence cannot be forked into a second, separate series from itself. Only a standalone one-time expense can be converted.
+
+**Status:** ✅ Finalized — extends decisions #6, #20, and #27.
 
 ---
 

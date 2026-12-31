@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Multi-Currency",
   description: "Log an expense in any currency. The exchange rate locks in at entry and never drifts, even if market rates move later.",
-  alternates: { canonical: "https://divisio.in/product/multi-currency-support" },
-  openGraph: { title: "Multi-Currency | Divisio", description: "Spend in any currency, settle in one, with a rate that's locked the moment the expense is entered.", url: "https://divisio.in/product/multi-currency-support" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/multi-currency-support" },
+  openGraph: { images: ["/opengraph-image"], title: "Multi-Currency | Divisio", description: "Spend in any currency, settle in one, with a rate that's locked the moment the expense is entered.", url: "https://divisio.neerajraisinghani.com/product/multi-currency-support" },
 };
 
 export default function MultiCurrencyPage() {

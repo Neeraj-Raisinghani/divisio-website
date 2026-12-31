@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Payment Reminders",
   description: "A monthly automatic nudge, plus a manual reminder available anytime. Keep a balance from being forgotten without having to ask awkwardly.",
-  alternates: { canonical: "https://divisio.in/product/payment-reminders" },
-  openGraph: { title: "Payment Reminders | Divisio", description: "An automatic monthly nudge and a manual reminder you can send whenever you want someone to settle up.", url: "https://divisio.in/product/payment-reminders" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/payment-reminders" },
+  openGraph: { images: ["/opengraph-image"], title: "Payment Reminders | Divisio", description: "An automatic monthly nudge and a manual reminder you can send whenever you want someone to settle up.", url: "https://divisio.neerajraisinghani.com/product/payment-reminders" },
 };
 
 export default function PaymentRemindersPage() {

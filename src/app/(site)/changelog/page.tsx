@@ -5,8 +5,8 @@ import AppScreenshot from "@/components/AppScreenshot";
 export const metadata: Metadata = {
   title: "Changelog",
   description: "Every Divisio release documented. See what has shipped and what is coming next.",
-  alternates: { canonical: "https://divisio.in/changelog" },
-  openGraph: { title: "Changelog | Divisio", description: "Every release documented. We ship fast and tell you what changed.", url: "https://divisio.in/changelog" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/changelog" },
+  openGraph: { images: ["/opengraph-image"], title: "Changelog | Divisio", description: "Every release documented. We ship fast and tell you what changed.", url: "https://divisio.neerajraisinghani.com/changelog" },
 };
 
 type Tag = "Launch" | "Feature" | "Improvement";

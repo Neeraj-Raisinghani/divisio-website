@@ -22,12 +22,13 @@ export const metadata: Metadata = {
   title: "Divisio | Split expenses, not friendships.",
   description:
     "Track shared expenses for trips, flatmates, and friend groups. Divisio finds the minimum payments to settle all group debts.",
-  alternates: { canonical: "https://divisio.in" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com" },
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Divisio | Split expenses, not friendships.",
     description:
       "Track shared expenses for trips, flatmates, and friend groups. Settle up with the fewest transfers possible.",
-    url: "https://divisio.in",
+    url: "https://divisio.neerajraisinghani.com",
     type: "website",
   },
 };
@@ -46,7 +47,7 @@ const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Divisio",
-  url: "https://divisio.in",
+  url: "https://divisio.neerajraisinghani.com",
   description: "Track shared expenses and settle up with the fewest transactions possible. Built for friend groups, trips, and flatmates.",
 };
 

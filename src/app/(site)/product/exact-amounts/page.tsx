@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Exact Amounts",
   description: "Set exactly what each person owes on a bill, down to the paise, instead of an even share or a percentage.",
-  alternates: { canonical: "https://divisio.in/product/exact-amounts" },
-  openGraph: { title: "Exact Amounts | Divisio", description: "Type the number each person actually owes. Divisio checks it adds up before it saves.", url: "https://divisio.in/product/exact-amounts" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/exact-amounts" },
+  openGraph: { images: ["/opengraph-image"], title: "Exact Amounts | Divisio", description: "Type the number each person actually owes. Divisio checks it adds up before it saves.", url: "https://divisio.neerajraisinghani.com/product/exact-amounts" },
 };
 
 export default function ExactAmountsPage() {

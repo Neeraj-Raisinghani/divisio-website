@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Settle via Text",
   description: "Text the Telegram bot that you paid someone, or send a screenshot of the payment, and it records the settlement directly.",
-  alternates: { canonical: "https://divisio.in/product/settle-via-text" },
-  openGraph: { title: "Settle via Text | Divisio", description: "Settle a balance the same way you log an expense with the bot: by texting it.", url: "https://divisio.in/product/settle-via-text" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/settle-via-text" },
+  openGraph: { images: ["/opengraph-image"], title: "Settle via Text | Divisio", description: "Settle a balance the same way you log an expense with the bot: by texting it.", url: "https://divisio.neerajraisinghani.com/product/settle-via-text" },
 };
 
 export default function SettleViaTextPage() {

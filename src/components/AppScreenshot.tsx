@@ -48,7 +48,8 @@ export default function AppScreenshot() {
       {/* Top bar */}
       <div style={{ background: "var(--surface)", borderBottom: "1px solid var(--border)", padding: "11px var(--spacing-10)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--spacing-5)" }}>
-          <span style={{ fontFamily: "var(--font-display)", fontWeight: "var(--font-weight-bold)", fontSize: "var(--font-size-sm)", letterSpacing: "-0.03em", color: "var(--text)" }}>divisio</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG */}
+          <img src="/logo.svg" alt="Divisio" width={65} height={20} />
           <svg width="4" height="4" viewBox="0 0 4 4"><circle cx="2" cy="2" r="2" fill="var(--color-primary-300)" /></svg>
           <span style={{ fontSize: "var(--font-size-sm)", color: "var(--text-2)", fontWeight: "var(--font-weight-medium)" }}>Goa Trip 2025</span>
         </div>

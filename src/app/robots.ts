@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://divisio.in/sitemap.xml",
+    sitemap: "https://divisio.neerajraisinghani.com/sitemap.xml",
   };
 }

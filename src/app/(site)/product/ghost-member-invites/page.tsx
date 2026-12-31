@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Ghost-member Invites",
   description: "Add a friend to a split before they've signed up. Their share is recorded immediately and they're emailed an invite to claim it.",
-  alternates: { canonical: "https://divisio.in/product/ghost-member-invites" },
-  openGraph: { title: "Ghost-member Invites | Divisio", description: "Nobody has to install anything before you can split a bill with them.", url: "https://divisio.in/product/ghost-member-invites" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/ghost-member-invites" },
+  openGraph: { images: ["/opengraph-image"], title: "Ghost-member Invites | Divisio", description: "Nobody has to install anything before you can split a bill with them.", url: "https://divisio.neerajraisinghani.com/product/ghost-member-invites" },
 };
 
 export default function GhostMemberInvitesPage() {

@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Export & Reports",
   description: "Download a group's balances, friend ledger, and summary numbers as one Excel workbook, any member can.",
-  alternates: { canonical: "https://divisio.in/product/export-reports" },
-  openGraph: { title: "Export & Reports | Divisio", description: "A full multi-tab workbook, available to any member of the group, rather than only its creator.", url: "https://divisio.in/product/export-reports" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/export-reports" },
+  openGraph: { images: ["/opengraph-image"], title: "Export & Reports | Divisio", description: "A full multi-tab workbook, available to any member of the group, rather than only its creator.", url: "https://divisio.neerajraisinghani.com/product/export-reports" },
 };
 
 export default function ExportReportsPage() {

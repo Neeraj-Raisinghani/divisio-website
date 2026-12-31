@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Percentage Split",
   description: "Split a bill by percentage per person, and let Divisio reject anything that doesn't add up to 100%.",
-  alternates: { canonical: "https://divisio.in/product/percentage-split" },
-  openGraph: { title: "Percentage Split | Divisio", description: "Set a ratio once, and the app recalculates it against any bill total.", url: "https://divisio.in/product/percentage-split" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/percentage-split" },
+  openGraph: { images: ["/opengraph-image"], title: "Percentage Split | Divisio", description: "Set a ratio once, and the app recalculates it against any bill total.", url: "https://divisio.neerajraisinghani.com/product/percentage-split" },
 };
 
 export default function PercentageSplitPage() {

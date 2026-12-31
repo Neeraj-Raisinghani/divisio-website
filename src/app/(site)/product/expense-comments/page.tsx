@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Expense Comments",
   description: "A comment thread on every expense, for asking what it was for, flagging a mistake, or raising a dispute before anyone edits anything.",
-  alternates: { canonical: "https://divisio.in/product/expense-comments" },
-  openGraph: { title: "Expense Comments | Divisio", description: "A place to ask or flag something on an expense, without it turning into a separate conversation elsewhere.", url: "https://divisio.in/product/expense-comments" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/expense-comments" },
+  openGraph: { images: ["/opengraph-image"], title: "Expense Comments | Divisio", description: "A place to ask or flag something on an expense, without it turning into a separate conversation elsewhere.", url: "https://divisio.neerajraisinghani.com/product/expense-comments" },
 };
 
 export default function ExpenseCommentsPage() {

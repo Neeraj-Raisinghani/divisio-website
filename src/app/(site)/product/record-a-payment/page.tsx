@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Record a Payment",
   description: "Settle a balance fully in one tap, or record a partial payment and let Divisio recalculate exactly what's left.",
-  alternates: { canonical: "https://divisio.in/product/record-a-payment" },
-  openGraph: { title: "Record a Payment | Divisio", description: "Mark a balance paid in full, or record a partial payment. No wizard, no forced full settlement.", url: "https://divisio.in/product/record-a-payment" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/record-a-payment" },
+  openGraph: { images: ["/opengraph-image"], title: "Record a Payment | Divisio", description: "Mark a balance paid in full, or record a partial payment. No wizard, no forced full settlement.", url: "https://divisio.neerajraisinghani.com/product/record-a-payment" },
 };
 
 export default function RecordAPaymentPage() {

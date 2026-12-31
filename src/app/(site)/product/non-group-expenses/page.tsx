@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Non-group Expenses",
   description: "Split a one-off cost with anyone, no group needed. Move it into a group later if it turns out to belong to one.",
-  alternates: { canonical: "https://divisio.in/product/non-group-expenses" },
-  openGraph: { title: "Non-group Expenses | Divisio", description: "A shared expense between people, without a group container.", url: "https://divisio.in/product/non-group-expenses" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/non-group-expenses" },
+  openGraph: { images: ["/opengraph-image"], title: "Non-group Expenses | Divisio", description: "A shared expense between people, without a group container.", url: "https://divisio.neerajraisinghani.com/product/non-group-expenses" },
 };
 
 export default function NonGroupExpensesPage() {

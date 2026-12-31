@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="294 224.5 188 188" width="188" height="188">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="237" x2="0" y2="400">
+      <stop offset="0.2" stop-color="#ff7d1a"/><stop offset="1" stop-color="#ff8583"/>
+    </linearGradient>
+    <linearGradient id="o" gradientUnits="userSpaceOnUse" x1="0" y1="237" x2="0" y2="400">
+      <stop offset="0.2" stop-color="#f04a0e"/><stop offset="1" stop-color="#f4644f"/>
+    </linearGradient>
+    <clipPath id="left"><rect x="297" y="237" width="123" height="163" rx="58"/></clipPath>
+    <mask id="d" maskUnits="userSpaceOnUse" x="280" y="220" width="220" height="200">
+      <rect x="280" y="220" width="220" height="200" fill="#fff"/>
+      <path d="M361 283H378C402 283 420 299 420 319S402 355 378 355H361Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#d)">
+    <g fill="url(#g)"><rect x="297" y="237" width="123" height="163" rx="58"/><rect x="356" y="237" width="123" height="163" rx="58"/></g>
+    <g fill="url(#o)" clip-path="url(#left)"><rect x="356" y="237" width="123" height="163" rx="58"/></g>
+  </g></svg>

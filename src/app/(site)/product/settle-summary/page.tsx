@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Settle Summary",
   description: "One screen showing exactly who pays whom to clear all group debts. Share directly to WhatsApp in one tap.",
-  alternates: { canonical: "https://divisio.in/product/settle-summary" },
-  openGraph: { title: "Settle Summary | Divisio", description: "One screen. Everyone knows exactly what to do. Share to WhatsApp instantly.", url: "https://divisio.in/product/settle-summary" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/settle-summary" },
+  openGraph: { images: ["/opengraph-image"], title: "Settle Summary | Divisio", description: "One screen. Everyone knows exactly what to do. Share to WhatsApp instantly.", url: "https://divisio.neerajraisinghani.com/product/settle-summary" },
 };
 
 export default function SettleSummaryPage() {

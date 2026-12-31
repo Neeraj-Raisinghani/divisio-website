@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Activity Feed",
   description: "A chronological log of everything that's happened in a group, every expense added, edited, or paid back, visible to every active member.",
-  alternates: { canonical: "https://divisio.in/product/activity-feed" },
-  openGraph: { title: "Activity Feed | Divisio", description: "The group's own history, in order, without needing to reconstruct it from memory.", url: "https://divisio.in/product/activity-feed" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/activity-feed" },
+  openGraph: { images: ["/opengraph-image"], title: "Activity Feed | Divisio", description: "The group's own history, in order, without needing to reconstruct it from memory.", url: "https://divisio.neerajraisinghani.com/product/activity-feed" },
 };
 
 export default function ActivityFeedPage() {

@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Notifications & Activity Feed",
   description: "Get notified both ways, when an expense is added and when it's paid back, visible to the whole group as a live activity feed.",
-  alternates: { canonical: "https://divisio.in/product/notifications" },
-  openGraph: { title: "Notifications & Activity Feed | Divisio", description: "A shared activity feed and two-way notifications, so a balance change is never silent.", url: "https://divisio.in/product/notifications" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/notifications" },
+  openGraph: { images: ["/opengraph-image"], title: "Notifications & Activity Feed | Divisio", description: "A shared activity feed and two-way notifications, so a balance change is never silent.", url: "https://divisio.neerajraisinghani.com/product/notifications" },
 };
 
 export default function NotificationsPage() {

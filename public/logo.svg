@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="279 219 644 199" width="644" height="199">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="237" x2="0" y2="400">
+      <stop offset="0.2" stop-color="#ff7d1a"/><stop offset="1" stop-color="#ff8583"/>
+    </linearGradient>
+    <linearGradient id="o" gradientUnits="userSpaceOnUse" x1="0" y1="237" x2="0" y2="400">
+      <stop offset="0.2" stop-color="#f04a0e"/><stop offset="1" stop-color="#f4644f"/>
+    </linearGradient>
+    <clipPath id="left"><rect x="297" y="237" width="123" height="163" rx="58"/></clipPath>
+    <mask id="d" maskUnits="userSpaceOnUse" x="280" y="220" width="220" height="200">
+      <rect x="280" y="220" width="220" height="200" fill="#fff"/>
+      <path d="M361 283H378C402 283 420 299 420 319S402 355 378 355H361Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#d)">
+    <g fill="url(#g)"><rect x="297" y="237" width="123" height="163" rx="58"/><rect x="356" y="237" width="123" height="163" rx="58"/></g>
+    <g fill="url(#o)" clip-path="url(#left)"><rect x="356" y="237" width="123" height="163" rx="58"/></g>
+  </g>
+  <g fill="#232a36">
+    <path d="M616 288h16v69h-16Z M637 288h18l16 48 16-48h18l-26 69h-16Z M716 288h16v69h-16Z M808 288h16v69h-16Z"/>
+  </g>
+  <g fill="none" stroke="#232a36" stroke-width="16">
+    <path d="M528 274H557C583 274 601 290 601 311.5S583 349 557 349H528Z"/>
+    <path d="M793 301C787 297 779 296 770 296C757 296 749 301 749 309C749 318 759 320 771 322C785 324 793 327 793 336C793 345 783 349 770 349C760 349 751 347 744 342"/>
+    <ellipse cx="869" cy="322.5" rx="30" ry="26.5"/>
+  </g></svg>

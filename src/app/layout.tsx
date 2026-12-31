@@ -27,7 +27,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://divisio.in"),
+  metadataBase: new URL("https://divisio.neerajraisinghani.com"),
   title: {
     default: "Divisio | Split expenses, not friendships.",
     template: "%s | Divisio",
@@ -49,21 +49,21 @@ export const metadata: Metadata = {
   creator: "Neeraj Raisinghani",
   publisher: "Divisio",
   robots: {
-    index: false,
-    follow: false,
-    googleBot: { index: false, follow: false },
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
   },
   openGraph: {
     title: "Divisio | Split expenses, not friendships.",
     description:
       "Track shared expenses and settle up with the fewest transactions possible. Built for friend groups, trips, and flatmates.",
-    url: "https://divisio.in",
+    url: "https://divisio.neerajraisinghani.com",
     siteName: "Divisio",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Divisio | Split expenses, not friendships.",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title: "Divisio | Split expenses, not friendships.",
     description:
       "Track shared expenses and settle up with the fewest transactions possible. Built for friend groups, trips, and flatmates.",
-    images: ["/og-image.png"],
+    images: ["/opengraph-image"],
     creator: "@neerajraisinghani",
   },
   manifest: "/site.webmanifest",

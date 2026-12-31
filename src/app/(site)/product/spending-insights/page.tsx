@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Spending Insights",
   description: "Category breakdowns, spending trends, and who spends most on what, computed directly from the ledger for every group and every friend.",
-  alternates: { canonical: "https://divisio.in/product/spending-insights" },
-  openGraph: { title: "Spending Insights | Divisio", description: "The breakdown behind the balance: categories, trends, and top spenders, all computed exactly.", url: "https://divisio.in/product/spending-insights" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/spending-insights" },
+  openGraph: { images: ["/opengraph-image"], title: "Spending Insights | Divisio", description: "The breakdown behind the balance: categories, trends, and top spenders, all computed exactly.", url: "https://divisio.neerajraisinghani.com/product/spending-insights" },
 };
 
 export default function SpendingInsightsPage() {

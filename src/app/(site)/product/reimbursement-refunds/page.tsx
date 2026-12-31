@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Reimbursements & Refunds",
   description: "A merchant refund or an overcharge correction isn't a new expense and isn't a settle-up. Log it against the original bill instead.",
-  alternates: { canonical: "https://divisio.in/product/reimbursement-refunds" },
-  openGraph: { title: "Reimbursements & Refunds | Divisio", description: "Reverse part of a logged expense without touching the record of what actually happened.", url: "https://divisio.in/product/reimbursement-refunds" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/reimbursement-refunds" },
+  openGraph: { images: ["/opengraph-image"], title: "Reimbursements & Refunds | Divisio", description: "Reverse part of a logged expense without touching the record of what actually happened.", url: "https://divisio.neerajraisinghani.com/product/reimbursement-refunds" },
 };
 
 export default function ReimbursementRefundsPage() {

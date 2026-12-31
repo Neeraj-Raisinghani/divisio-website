@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Bills & Receipts",
   description: "Attach a photo of the bill to any expense. Everyone in the split can see it; only the original adder can edit or remove it.",
-  alternates: { canonical: "https://divisio.in/product/bills-receipts" },
-  openGraph: { title: "Bills & Receipts | Divisio", description: "The actual bill, attached to the expense, visible to everyone it's split with.", url: "https://divisio.in/product/bills-receipts" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/bills-receipts" },
+  openGraph: { images: ["/opengraph-image"], title: "Bills & Receipts | Divisio", description: "The actual bill, attached to the expense, visible to everyone it's split with.", url: "https://divisio.neerajraisinghani.com/product/bills-receipts" },
 };
 
 export default function BillsReceiptsPage() {

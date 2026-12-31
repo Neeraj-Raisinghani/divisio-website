@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Real-time Balances",
   description: "Add an expense and every group member sees their balance update instantly. No refresh needed.",
-  alternates: { canonical: "https://divisio.in/product/real-time-balances" },
-  openGraph: { title: "Real-time Balances | Divisio", description: "Live balance updates the moment an expense is added.", url: "https://divisio.in/product/real-time-balances" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/real-time-balances" },
+  openGraph: { images: ["/opengraph-image"], title: "Real-time Balances | Divisio", description: "Live balance updates the moment an expense is added.", url: "https://divisio.neerajraisinghani.com/product/real-time-balances" },
 };
 
 export default function RealTimeBalancesPage() {

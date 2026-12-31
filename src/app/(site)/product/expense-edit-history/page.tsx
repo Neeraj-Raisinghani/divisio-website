@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Expense Edit History",
   description: "Every change to an expense stays on the record, permanently. Nothing about a past edit is ever hidden or quietly removed.",
-  alternates: { canonical: "https://divisio.in/product/expense-edit-history" },
-  openGraph: { title: "Expense Edit History | Divisio", description: "A full, append-only history on every expense, visible to the whole group.", url: "https://divisio.in/product/expense-edit-history" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/expense-edit-history" },
+  openGraph: { images: ["/opengraph-image"], title: "Expense Edit History | Divisio", description: "A full, append-only history on every expense, visible to the whole group.", url: "https://divisio.neerajraisinghani.com/product/expense-edit-history" },
 };
 
 export default function ExpenseEditHistoryPage() {

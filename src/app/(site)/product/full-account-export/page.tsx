@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Full Account Export",
   description: "Download every group and every non-group expense in one go, before or during account deletion.",
-  alternates: { canonical: "https://divisio.in/product/full-account-export" },
-  openGraph: { title: "Full Account Export | Divisio", description: "One download covers every group's history at once, instead of one group at a time.", url: "https://divisio.in/product/full-account-export" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/full-account-export" },
+  openGraph: { images: ["/opengraph-image"], title: "Full Account Export | Divisio", description: "One download covers every group's history at once, instead of one group at a time.", url: "https://divisio.neerajraisinghani.com/product/full-account-export" },
 };
 
 export default function FullAccountExportPage() {

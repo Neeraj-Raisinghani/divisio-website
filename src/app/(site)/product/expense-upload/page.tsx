@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Expense Upload",
   description: "Upload a photo of a receipt and Divisio pulls the amount off it automatically, instead of typing it in by hand.",
-  alternates: { canonical: "https://divisio.in/product/expense-upload" },
-  openGraph: { title: "Expense Upload | Divisio", description: "Snap a receipt, skip the typing.", url: "https://divisio.in/product/expense-upload" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/expense-upload" },
+  openGraph: { images: ["/opengraph-image"], title: "Expense Upload | Divisio", description: "Snap a receipt, skip the typing.", url: "https://divisio.neerajraisinghani.com/product/expense-upload" },
 };
 
 export default function ExpenseUploadPage() {

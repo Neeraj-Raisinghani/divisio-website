@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Search",
   description: "Find any expense, group, friend, or amount instantly. Results populate as you type, no separate search step.",
-  alternates: { canonical: "https://divisio.in/product/search" },
-  openGraph: { title: "Search | Divisio", description: "Type-ahead search across every expense, group, and friend, no submit button needed.", url: "https://divisio.in/product/search" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/search" },
+  openGraph: { images: ["/opengraph-image"], title: "Search | Divisio", description: "Type-ahead search across every expense, group, and friend, no submit button needed.", url: "https://divisio.neerajraisinghani.com/product/search" },
 };
 
 export default function SearchPage() {

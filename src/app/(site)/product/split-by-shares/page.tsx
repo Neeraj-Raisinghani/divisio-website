@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Split By Shares",
   description: "Split a bill by weighted shares per person, like 2 shares vs 1, instead of working out percentages by hand.",
-  alternates: { canonical: "https://divisio.in/product/split-by-shares" },
-  openGraph: { title: "Split By Shares | Divisio", description: "Assign units, not percentages. Divisio converts the ratio and runs the math.", url: "https://divisio.in/product/split-by-shares" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/split-by-shares" },
+  openGraph: { images: ["/opengraph-image"], title: "Split By Shares | Divisio", description: "Assign units, not percentages. Divisio converts the ratio and runs the math.", url: "https://divisio.neerajraisinghani.com/product/split-by-shares" },
 };
 
 export default function SplitByShares() {

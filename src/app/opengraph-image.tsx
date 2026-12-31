@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const runtime = "nodejs";
 export const alt = "Divisio | Split expenses, not friendships.";
@@ -10,7 +12,8 @@ export const contentType = "image/png";
 // src/app/globals.css tokens (text/--color-primary-900, brand/--color-orange-500,
 // --color-primary-200, --color-primary-500, on-brand/--color-primary-50) so the
 // OG image stays visually in sync with the design system without using var().
-export default function OgImage() {
+export default async function OgImage() {
+  const logo = await readFile(join(process.cwd(), "public/logo-on-dark.png"), "base64");
   return new ImageResponse(
     (
       <div
@@ -26,9 +29,8 @@ export default function OgImage() {
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: "#FF5E1F", letterSpacing: "-0.02em", marginBottom: 36 }}>
-          divisio
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- satori needs a plain img */}
+        <img src={`data:image/png;base64,${logo}`} alt="" width={194} height={60} style={{ marginBottom: 36 }} />
 
         <div style={{ display: "flex", fontSize: 68, fontWeight: 800, color: "#EDEDED", letterSpacing: "-0.04em", lineHeight: 1.02, marginBottom: 28 }}>
           Split expenses, not friendships.
@@ -48,7 +50,7 @@ export default function OgImage() {
           fontSize: 18,
           fontWeight: 600,
         }}>
-          divisio.in
+          divisio.neerajraisinghani.com
         </div>
       </div>
     ),

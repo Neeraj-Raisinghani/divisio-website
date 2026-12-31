@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Group Dashboard",
   description: "Five stats, each one answering whether you need to act right now. Nothing on the dashboard is there just to look busy.",
-  alternates: { canonical: "https://divisio.in/product/group-dashboard" },
-  openGraph: { title: "Group Dashboard | Divisio", description: "Every group's top stats shown at a glance, filtered down to what's actually actionable.", url: "https://divisio.in/product/group-dashboard" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/group-dashboard" },
+  openGraph: { images: ["/opengraph-image"], title: "Group Dashboard | Divisio", description: "Every group's top stats shown at a glance, filtered down to what's actually actionable.", url: "https://divisio.neerajraisinghani.com/product/group-dashboard" },
 };
 
 export default function GroupDashboardPage() {

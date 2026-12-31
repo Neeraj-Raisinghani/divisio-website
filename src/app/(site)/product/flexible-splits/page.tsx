@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Flexible Splits",
   description: "Split expenses equally, by exact amount, percentage, shares, or line item. Divisio handles every real-world split scenario without workarounds.",
-  alternates: { canonical: "https://divisio.in/product/flexible-splits" },
-  openGraph: { title: "Flexible Splits | Divisio", description: "Equal, exact, percentage, shares, adjustment, or itemized. Every scenario covered.", url: "https://divisio.in/product/flexible-splits" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/flexible-splits" },
+  openGraph: { images: ["/opengraph-image"], title: "Flexible Splits | Divisio", description: "Equal, exact, percentage, shares, adjustment, or itemized. Every scenario covered.", url: "https://divisio.neerajraisinghani.com/product/flexible-splits" },
 };
 
 export default function FlexibleSplitsPage() {

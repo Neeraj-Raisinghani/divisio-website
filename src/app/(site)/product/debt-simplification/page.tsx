@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Debt Simplification",
   description: "Divisio's graph algorithm finds the minimum number of payments to clear all group debts. 10 people, at most 9 transfers, not 45.",
-  alternates: { canonical: "https://divisio.in/product/debt-simplification" },
-  openGraph: { title: "Debt Simplification | Divisio", description: "Minimum payments to settle all group debts. Every time.", url: "https://divisio.in/product/debt-simplification" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/debt-simplification" },
+  openGraph: { images: ["/opengraph-image"], title: "Debt Simplification | Divisio", description: "Minimum payments to settle all group debts. Every time.", url: "https://divisio.neerajraisinghani.com/product/debt-simplification" },
 };
 
 export default function DebtSimplificationPage() {

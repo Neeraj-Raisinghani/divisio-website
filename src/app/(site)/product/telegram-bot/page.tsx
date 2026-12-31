@@ -4,8 +4,8 @@ import ProductPageTemplate from "@/components/product/ProductPageTemplate";
 export const metadata: Metadata = {
   title: "Telegram Bot",
   description: "Text the Divisio bot in plain language and it logs the expense for you, no app open required.",
-  alternates: { canonical: "https://divisio.in/product/telegram-bot" },
-  openGraph: { title: "Telegram Bot | Divisio", description: "The fastest way to log an expense without opening a browser.", url: "https://divisio.in/product/telegram-bot" },
+  alternates: { canonical: "https://divisio.neerajraisinghani.com/product/telegram-bot" },
+  openGraph: { images: ["/opengraph-image"], title: "Telegram Bot | Divisio", description: "The fastest way to log an expense without opening a browser.", url: "https://divisio.neerajraisinghani.com/product/telegram-bot" },
 };
 
 export default function TelegramBotPage() {

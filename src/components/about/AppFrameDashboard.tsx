@@ -65,8 +65,9 @@ export default function AppFrameDashboard() {
           background: "var(--surface)",
         }}
       >
-        <div style={{ fontFamily: "var(--font-display)", fontWeight: "var(--font-weight-bold)", fontSize: 17, marginBottom: "var(--spacing-20)", color: "var(--text)" }}>
-          Divisio
+        <div style={{ marginBottom: "var(--spacing-20)" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG */}
+          <img src="/logo.svg" alt="Divisio" width={84} height={26} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
           {navItems.map((item) => (

@@ -25,14 +25,14 @@ Only the person who creates a group needs an account. Every other member joins b
 
 ## Links
 
-- Homepage: https://divisio.in
-- Product overview: https://divisio.in/product
-- About: https://divisio.in/about
-- FAQ: https://divisio.in/faq
-- Use cases: https://divisio.in/use-cases
-- Contact: https://divisio.in/contact
-- Privacy Policy: https://divisio.in/privacy
-- Terms of Service: https://divisio.in/terms
+- Homepage: https://divisio.neerajraisinghani.com
+- Product overview: https://divisio.neerajraisinghani.com/product
+- About: https://divisio.neerajraisinghani.com/about
+- FAQ: https://divisio.neerajraisinghani.com/faq
+- Use cases: https://divisio.neerajraisinghani.com/use-cases
+- Contact: https://divisio.neerajraisinghani.com/contact
+- Privacy Policy: https://divisio.neerajraisinghani.com/privacy
+- Terms of Service: https://divisio.neerajraisinghani.com/terms
 
 ## Contact
 
