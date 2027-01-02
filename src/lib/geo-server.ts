@@ -22,7 +22,7 @@ export async function getLocationFromIp(ip: string | null): Promise<IpLocation |
   if (!ip || LOCAL_IPS.some((local) => ip.startsWith(local))) return null;
 
   try {
-    const res = await fetch(`http://ip-api.com/json/${ip}`);
+    const res = await fetch(`http://ip-api.com/json/${ip}`, { signal: AbortSignal.timeout(2000) });
     if (!res.ok) return null;
     const data = await res.json();
     if (data.status !== "success") return null;

@@ -29,8 +29,9 @@ export async function sendEmail({ sender, to, replyTo, subject, htmlContent }: S
   let lastError: unknown;
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    let res: Response | undefined;
     try {
-      const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      res = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -39,15 +40,14 @@ export async function sendEmail({ sender, to, replyTo, subject, htmlContent }: S
         },
         body: JSON.stringify({ sender, to, replyTo, subject, htmlContent }),
       });
-
-      if (res.ok) return;
-
-      const body = await res.text();
-      const retryable = res.status === 429 || res.status >= 500;
-      lastError = new Error(`Brevo send failed (${res.status}): ${body}`);
-      if (!retryable) throw lastError;
     } catch (err) {
       lastError = err;
+    }
+
+    if (res) {
+      if (res.ok) return;
+      lastError = new Error(`Brevo send failed (${res.status}): ${await res.text()}`);
+      if (res.status !== 429 && res.status < 500) break;
     }
 
     if (attempt < MAX_ATTEMPTS) {

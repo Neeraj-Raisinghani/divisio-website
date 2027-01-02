@@ -7,7 +7,6 @@ import PhoneInput, { isValidPhoneNumber, getCountryCallingCode, type Country } f
 import { wrap, heroSection } from "@/lib/styles";
 import Button from "@/components/Button";
 import { prefetchCountry } from "@/lib/geo";
-import { enqueueSubmission, peekQueue, removeFromQueue } from "@/lib/contact-queue";
 
 gsap.registerPlugin(useGSAP);
 
@@ -156,6 +155,7 @@ export default function ContactPage() {
   const [phoneFocused, setPhoneFocused] = useState(false);
   const [defaultCountry, setDefaultCountry] = useState<Country>("IN");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     prefetchCountry().then((code) => {
@@ -193,8 +193,7 @@ export default function ContactPage() {
     });
   }
 
-  // One attempt: a fresh token every time, since reCAPTCHA tokens are single-use
-  // and expire after ~2 minutes — reusing one across retries would just fail.
+  // A fresh token on every attempt, since reCAPTCHA tokens are single-use.
   async function attemptSubmit(fields: { name: string; email: string; phone: string; message: string }): Promise<Response> {
     const recaptchaToken = await getFreshRecaptchaToken();
     const meta = {
@@ -213,41 +212,6 @@ export default function ContactPage() {
     });
   }
 
-  // Retries a submission a few times in the foreground, then — if still failing —
-  // hands it off to the durable localStorage queue instead of giving up outright.
-  async function submitWithRetries(fields: { name: string; email: string; phone: string; message: string }): Promise<boolean> {
-    const MAX_ATTEMPTS = 3;
-    let res: Response | undefined;
-    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-      try {
-        res = await attemptSubmit(fields);
-        // 4xx means the server rejected this request itself (bad input, failed
-        // bot check) — retrying the exact same submission won't change that.
-        if (res.ok || (res.status >= 400 && res.status < 500)) break;
-      } catch {
-        res = undefined;
-      }
-      if (attempt < MAX_ATTEMPTS) await new Promise((r) => setTimeout(r, 600 * attempt));
-    }
-    return !!res?.ok;
-  }
-
-  // Flushes anything sitting in the durable queue (from a previous failed visit).
-  // Silent either way — success removes it, failure just leaves it for next time.
-  async function flushQueue() {
-    for (const item of peekQueue()) {
-      const ok = await submitWithRetries(item);
-      if (ok) removeFromQueue(item.id);
-    }
-  }
-
-  useEffect(() => {
-    flushQueue();
-    const interval = setInterval(flushQueue, 60_000);
-    return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const nextErrors = validate();
@@ -255,18 +219,20 @@ export default function ContactPage() {
     if (Object.keys(nextErrors).length > 0) return;
 
     setSubmitting(true);
-    const fields = { ...form, phone: phone ?? "" };
-    const ok = await submitWithRetries(fields);
-
-    // The visitor never sees a failure state here. If every foreground retry
-    // failed, the submission is queued durably instead of lost — flushQueue()
-    // keeps trying it quietly on this and future visits.
-    if (!ok) {
-      enqueueSubmission(fields);
-      console.error("Contact form submission failed after retries — queued for background retry.");
+    setFailed(false);
+    let ok = false;
+    try {
+      ok = (await attemptSubmit({ ...form, phone: phone ?? "" })).ok;
+    } catch (err) {
+      console.error("Contact form submission failed:", err);
     }
-
     setSubmitting(false);
+
+    // On failure the form keeps everything typed, so the visitor can resend.
+    if (!ok) {
+      setFailed(true);
+      return;
+    }
     setSent(true);
     setTimeout(() => {
       setSent(false);
@@ -392,6 +358,11 @@ export default function ContactPage() {
                     <Button type="submit" size="md" hierarchy="primary" shape="rounded" disabled={submitting} style={{ width: "100%", justifyContent: "center" }}>
                       {submitting ? "Sending…" : "Submit form"}
                     </Button>
+                    {failed && (
+                      <p className="ct-error-text" role="alert" style={{ textAlign: "center" }}>
+                        Message not sent. Please try again, or email <a href="mailto:divisio@neerajraisinghani.com">divisio@neerajraisinghani.com</a>.
+                      </p>
+                    )}
                     <p className="ct-recaptcha-disclaimer">
                       This site is protected by reCAPTCHA and the Google{" "}
                       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>{" "}
